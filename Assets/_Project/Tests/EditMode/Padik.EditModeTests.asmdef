@@ -1,0 +1,12 @@
+{
+    "name": "Padik.EditModeTests",
+    "references": [
+        "Padik.Runtime"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ]
+}

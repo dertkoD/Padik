@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ea5cee942e48b548be10a0d9d998497, type: 3}
+  m_Name: PlayerHandsConfig
+  m_EditorClassIdentifier: Padik.Runtime::Padik.UI.PlayerHandsConfig
+  leftSprites:
+    Idle: {fileID: 21300000, guid: 127279d577f25ac4ea17dae3782e5074, type: 3}
+    Charging: {fileID: 0}
+    Blocking: {fileID: 0}
+    LightAttack: {fileID: 0}
+    HeavyAttack: {fileID: 0}
+  rightSprites:
+    Idle: {fileID: 21300000, guid: 127279d577f25ac4ea17dae3782e5074, type: 3}
+    Charging: {fileID: 0}
+    Blocking: {fileID: 0}
+    LightAttack: {fileID: 0}
+    HeavyAttack: {fileID: 0}
+  leftTint: {r: 0.29803923, g: 0.61960787, b: 0.59607846, a: 1}
+  rightTint: {r: 0.8, g: 0.49411765, b: 0.3019608, a: 1}
+  leftIdle: {x: -20, y: 76}
+  rightIdle: {x: 20, y: 76}
+  rightCharged: {x: 55, y: 34}
+  leftBlock: {x: 86, y: 169}
+  rightBlock: {x: -86, y: 169}
+  lightDisplacement: {x: 116, y: 106}
+  heavyDisplacement: {x: -175, y: 220}
+  handSize: {x: 132, y: 148}
+  visualScale: 1
+  lightDuration: 0.25
+  heavyDuration: 0.65
+  lightExtensionFraction: 0.32
+  heavyExtensionFraction: 0.28

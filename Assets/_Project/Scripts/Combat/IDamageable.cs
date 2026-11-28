@@ -1,0 +1,54 @@
+using UnityEngine;
+
+namespace Padik.Combat
+{
+    public enum AttackType { Light, Heavy }
+
+    public enum DamageOutcome { Rejected, Applied, Blocked }
+
+    public readonly struct DamageInfo
+    {
+        public float Amount { get; }
+        public AttackType AttackType { get; }
+        public Vector3 AttackerPosition { get; }
+        public Vector3 HitPosition { get; }
+        public Vector3 Direction { get; }
+        public bool BypassesBlock { get; }
+        public Transform Source { get; }
+        public bool IsValid => float.IsFinite(Amount) && Amount > 0f;
+
+        public DamageInfo(float amount, AttackType attackType, Vector3 attackerPosition,
+            Vector3 hitPosition, Vector3 direction, bool bypassesBlock, Transform source = null)
+        {
+            Amount = amount;
+            AttackType = attackType;
+            AttackerPosition = attackerPosition;
+            HitPosition = hitPosition;
+            Direction = direction;
+            BypassesBlock = bypassesBlock;
+            Source = source;
+        }
+    }
+
+    public readonly struct DamageResult
+    {
+        public DamageOutcome Outcome { get; }
+        public float AppliedDamage { get; }
+
+        private DamageResult(DamageOutcome outcome, float appliedDamage)
+        {
+            Outcome = outcome;
+            AppliedDamage = appliedDamage;
+        }
+
+        public static DamageResult Rejected => default;
+        public static DamageResult Blocked => new(DamageOutcome.Blocked, 0f);
+        public static DamageResult Applied(float amount) => new(DamageOutcome.Applied, amount);
+    }
+
+    public interface IDamageable
+    {
+        bool CanReceiveDamage { get; }
+        DamageResult ReceiveDamage(in DamageInfo damage);
+    }
+}

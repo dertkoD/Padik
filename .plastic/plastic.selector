@@ -1,0 +1,4 @@
+repository "Padik/Padik@10170675235777@cloud"
+  path "/"
+    br "/main"
+    co "/main"

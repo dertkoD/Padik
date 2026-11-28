@@ -1,0 +1,133 @@
+using UnityEngine;
+
+namespace Padik.Combat
+{
+    [DisallowMultipleComponent]
+    public sealed class MeleeHitDetector : MonoBehaviour
+    {
+        [SerializeField] private CombatConfig config;
+        [SerializeField] private Camera aimCamera;
+        [SerializeField] private Collider ownCollider;
+        [SerializeField] private DamageableRegistry registry;
+        [SerializeField] private LayerMask hitLayers = Physics.DefaultRaycastLayers;
+
+        private static readonly Vector3 ViewportCenter = new(0.5f, 0.5f);
+        private readonly Collider[] overlaps = new Collider[16];
+        private readonly RaycastHit[] sweepHits = new RaycastHit[16];
+        private readonly RaycastHit[] sightHits = new RaycastHit[16];
+        private Transform damageSource;
+
+        private void Awake() => damageSource = ownCollider.transform;
+
+        public bool TryStrike(AttackType attackType, float amount, bool bypassesBlock, out DamageResult result)
+        {
+            result = DamageResult.Rejected;
+            if (config.AttackRange <= 0f || config.AttackRadius <= 0f)
+                return false;
+
+            Ray ray = aimCamera.ViewportPointToRay(ViewportCenter);
+            Vector3 origin = aimCamera.transform.position;
+            ray.origin = origin;
+
+            // A sphere cast alone does not report all colliders already overlapping its start.
+            int overlapCount = Physics.OverlapSphereNonAlloc(origin, config.AttackRadius, overlaps,
+                hitLayers, QueryTriggerInteraction.Ignore);
+            int sweepCount = Physics.SphereCastNonAlloc(ray, config.AttackRadius, sweepHits,
+                config.AttackRange, hitLayers, QueryTriggerInteraction.Ignore);
+            if (overlapCount == overlaps.Length || sweepCount == sweepHits.Length)
+                return false;
+
+            IDamageable best = null;
+            Vector3 contact = default;
+            float bestDistanceSquared = config.AttackRange * config.AttackRange;
+            for (int i = 0; i < overlapCount; i++)
+            {
+                Collider collider = overlaps[i];
+                if (!Resolve(collider, out var target))
+                    continue;
+
+                Vector3 point = collider is MeshCollider mesh && !mesh.convex
+                    ? collider.bounds.center
+                    : collider.ClosestPoint(origin);
+                if ((point - origin).sqrMagnitude < 0.000001f)
+                    point = collider.bounds.center;
+                Choose(target, point, ray, ref best, ref contact, ref bestDistanceSquared);
+            }
+
+            for (int i = 0; i < sweepCount; i++)
+            {
+                RaycastHit hit = sweepHits[i];
+                if (hit.distance > 0f && Resolve(hit.collider, out var target))
+                    Choose(target, hit.point, ray, ref best, ref contact, ref bestDistanceSquared);
+            }
+
+            if (best == null || !HasLineOfSight(origin, contact, best))
+                return false;
+
+            result = best.ReceiveDamage(new DamageInfo(amount, attackType, origin, contact, ray.direction, bypassesBlock, damageSource));
+            return true;
+        }
+
+        private bool Resolve(Collider collider, out IDamageable target)
+        {
+            if (collider != ownCollider && registry.TryResolve(collider, out target))
+                return true;
+
+            target = null;
+            return false;
+        }
+
+        private static void Choose(IDamageable target, Vector3 point, Ray ray,
+            ref IDamageable best, ref Vector3 contact, ref float bestDistanceSquared)
+        {
+            Vector3 offset = point - ray.origin;
+            float distanceSquared = offset.sqrMagnitude;
+            if (distanceSquared > bestDistanceSquared || Vector3.Dot(offset, ray.direction) < 0f)
+                return;
+
+            best = target;
+            contact = point;
+            bestDistanceSquared = distanceSquared;
+        }
+
+        private bool HasLineOfSight(Vector3 origin, Vector3 contact, IDamageable target)
+        {
+            Vector3 offset = contact - origin;
+            float distance = offset.magnitude;
+            if (distance < 0.001f)
+                return false;
+
+            int count = Physics.RaycastNonAlloc(origin, offset / distance, sightHits,
+                distance + 0.01f, hitLayers, QueryTriggerInteraction.Ignore);
+            if (count == sightHits.Length)
+                return false;
+
+            Collider nearest = null;
+            float nearestDistance = float.PositiveInfinity;
+            for (int i = 0; i < count; i++)
+            {
+                var hit = sightHits[i];
+                if (hit.collider != ownCollider && hit.distance < nearestDistance)
+                {
+                    nearest = hit.collider;
+                    nearestDistance = hit.distance;
+                }
+            }
+
+            return nearest == null || (registry.TryResolve(nearest, out var resolved) && ReferenceEquals(target, resolved));
+        }
+
+        private void OnDrawGizmosSelected()
+        {
+            if (aimCamera == null || config == null)
+                return;
+
+            Vector3 start = aimCamera.transform.position;
+            Vector3 end = start + aimCamera.transform.forward * config.AttackRange;
+            Gizmos.color = new Color(1f, 0.7f, 0.2f);
+            Gizmos.DrawLine(start, end);
+            Gizmos.DrawWireSphere(start, config.AttackRadius);
+            Gizmos.DrawWireSphere(end, config.AttackRadius);
+        }
+    }
+}

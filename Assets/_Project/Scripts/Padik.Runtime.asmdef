@@ -1,0 +1,7 @@
+{
+    "name": "Padik.Runtime",
+    "references": [
+        "Unity.InputSystem",
+        "UnityEngine.UI"
+    ]
+}

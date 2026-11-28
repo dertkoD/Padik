@@ -1,0 +1,256 @@
+{
+    "name": "PlayerInputActions",
+    "maps": [
+        {
+            "name": "Gameplay",
+            "id": "54a3cd2f-3d99-4202-b34d-88f557242daa",
+            "actions": [
+                {
+                    "name": "Move",
+                    "type": "Value",
+                    "id": "cfafce87-da9d-4855-bc72-7dbf65870dc9",
+                    "expectedControlType": "Vector2",
+                    "initialStateCheck": true
+                },
+                {
+                    "name": "Look",
+                    "type": "Value",
+                    "id": "60d3bc55-fbd1-439b-8023-003bf3db48c5",
+                    "expectedControlType": "Vector2",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Interact",
+                    "type": "Button",
+                    "id": "c457354a-b477-4cdc-b441-a5e1b33b5da9",
+                    "expectedControlType": "Button",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "SelectSlot1",
+                    "type": "Button",
+                    "id": "9785dd1b-a110-4b5a-90c4-000000000700",
+                    "expectedControlType": "Button",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "SelectSlot2",
+                    "type": "Button",
+                    "id": "9785dd1b-a110-4b5a-90c4-000000000701",
+                    "expectedControlType": "Button",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "SelectSlot3",
+                    "type": "Button",
+                    "id": "9785dd1b-a110-4b5a-90c4-000000000702",
+                    "expectedControlType": "Button",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "SelectSlot4",
+                    "type": "Button",
+                    "id": "9785dd1b-a110-4b5a-90c4-000000000703",
+                    "expectedControlType": "Button",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "SelectSlot5",
+                    "type": "Button",
+                    "id": "9785dd1b-a110-4b5a-90c4-000000000704",
+                    "expectedControlType": "Button",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "SelectSlot6",
+                    "type": "Button",
+                    "id": "9785dd1b-a110-4b5a-90c4-000000000705",
+                    "expectedControlType": "Button",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "SelectSlot7",
+                    "type": "Button",
+                    "id": "9785dd1b-a110-4b5a-90c4-000000000706",
+                    "expectedControlType": "Button",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "SelectSlot8",
+                    "type": "Button",
+                    "id": "9785dd1b-a110-4b5a-90c4-000000000707",
+                    "expectedControlType": "Button",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "UseItem",
+                    "type": "Button",
+                    "id": "9785dd1b-a110-4b5a-90c4-000000000708",
+                    "expectedControlType": "Button",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Attack",
+                    "type": "PassThrough",
+                    "id": "716fef7e-4749-4e8e-90c6-13d0200c0991",
+                    "expectedControlType": "Button",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Block",
+                    "type": "PassThrough",
+                    "id": "fc361959-0f52-4e1a-ade8-477048e556af",
+                    "expectedControlType": "Button",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "WASD",
+                    "id": "787810ea-47d2-4994-9dd6-c468fa58e786",
+                    "path": "2DVector",
+                    "action": "Move",
+                    "isComposite": true,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "up",
+                    "id": "de088636-6141-409c-97dc-cb9c1935a57b",
+                    "path": "<Keyboard>/w",
+                    "action": "Move",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "down",
+                    "id": "ed9a8f5a-6080-4369-b94e-8fe97216334d",
+                    "path": "<Keyboard>/s",
+                    "action": "Move",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "left",
+                    "id": "d85aa046-dc3f-4910-8bd9-e223f29444f1",
+                    "path": "<Keyboard>/a",
+                    "action": "Move",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "right",
+                    "id": "c809ffdf-b24b-4603-b8cc-4431af5729bb",
+                    "path": "<Keyboard>/d",
+                    "action": "Move",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "",
+                    "id": "1f30d632-6d3a-4126-ac55-0f323ced6981",
+                    "path": "<Mouse>/delta",
+                    "action": "Look",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "aa920fa8-d9cb-4d8b-8fce-697d170a73a4",
+                    "path": "<Keyboard>/e",
+                    "action": "Interact",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "1603f54f-e880-4a5f-b692-000000000700",
+                    "path": "<Keyboard>/1",
+                    "action": "SelectSlot1",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "1603f54f-e880-4a5f-b692-000000000701",
+                    "path": "<Keyboard>/2",
+                    "action": "SelectSlot2",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "1603f54f-e880-4a5f-b692-000000000702",
+                    "path": "<Keyboard>/3",
+                    "action": "SelectSlot3",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "1603f54f-e880-4a5f-b692-000000000703",
+                    "path": "<Keyboard>/4",
+                    "action": "SelectSlot4",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "1603f54f-e880-4a5f-b692-000000000704",
+                    "path": "<Keyboard>/5",
+                    "action": "SelectSlot5",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "1603f54f-e880-4a5f-b692-000000000705",
+                    "path": "<Keyboard>/6",
+                    "action": "SelectSlot6",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "1603f54f-e880-4a5f-b692-000000000706",
+                    "path": "<Keyboard>/7",
+                    "action": "SelectSlot7",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "1603f54f-e880-4a5f-b692-000000000707",
+                    "path": "<Keyboard>/8",
+                    "action": "SelectSlot8",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "1603f54f-e880-4a5f-b692-000000000708",
+                    "path": "<Keyboard>/r",
+                    "action": "UseItem",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "973e0145-3cb5-457e-80e4-de385eb64a11",
+                    "path": "<Mouse>/leftButton",
+                    "action": "Attack",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "79174369-444e-4b3b-ba4d-a33d1e2ea972",
+                    "path": "<Mouse>/rightButton",
+                    "action": "Block",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}

@@ -4284,7 +4284,7 @@ MonoBehaviour:
   interactionDistance: 8
   collisionMask:
     serializedVersion: 2
-    m_Bits: 4294967291
+    m_Bits: 51
 --- !u!114 &3799685998912267147
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4370,7 +4370,7 @@ MonoBehaviour:
   registry: {fileID: 1576512378722114025}
   hitLayers:
     serializedVersion: 2
-    m_Bits: 4294967291
+    m_Bits: 51
 --- !u!114 &6491800989595564960
 MonoBehaviour:
   m_ObjectHideFlags: 0

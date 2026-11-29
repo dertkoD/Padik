@@ -25,6 +25,9 @@ namespace Padik.UI
 
         private void ShowPrompt(IInteractable target)
         {
+            if (target is NpcDialogue)
+                target = null;
+
             if (target != null)
                 promptLabel.text = "[E] " + target.Prompt;
             promptPanel.SetActive(target != null);

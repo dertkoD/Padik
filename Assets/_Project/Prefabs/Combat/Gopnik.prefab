@@ -318,7 +318,7 @@ MonoBehaviour:
   detectionOrigin: {fileID: 5234152251763416959}
   sightLayers:
     serializedVersion: 2
-    m_Bits: 4294967291
+    m_Bits: 51
 --- !u!114 &6096265825846553559
 MonoBehaviour:
   m_ObjectHideFlags: 0

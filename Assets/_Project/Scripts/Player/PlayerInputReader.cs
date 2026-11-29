@@ -28,7 +28,9 @@ namespace Padik.Player
         public Vector2 Move => moveAction != null ? moveAction.ReadValue<Vector2>() : Vector2.zero;
         public Vector2 Look => lookAction != null ? lookAction.ReadValue<Vector2>() : Vector2.zero;
         public bool InteractPressedThisFrame =>
-            interactAction != null && interactAction.enabled && interactAction.WasPressedThisFrame();
+            interactAction != null && interactAction.enabled && interactAction.WasPressedThisFrame(); 
+        public bool TalkPressedThisFrame =>
+            isActiveAndEnabled && Keyboard.current?.fKey.wasPressedThisFrame == true;
 
         public event Action<int> OnInventorySlotPressed;
         public event Action OnUseItemPressed;

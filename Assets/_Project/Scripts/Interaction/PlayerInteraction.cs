@@ -54,8 +54,15 @@ namespace Padik.Interaction
                 target = candidate;
 
             SetFocus(target);
-            if (FocusedTarget != null && input.InteractPressedThisFrame)
+            if (FocusedTarget is NpcDialogue)
+            {
+                if (input.TalkPressedThisFrame)
+                    FocusedTarget.Interact();
+            }
+            else if (FocusedTarget != null && input.InteractPressedThisFrame)
+            {
                 FocusedTarget.Interact();
+            }
         }
 
         private void ClearFocus()
@@ -68,7 +75,14 @@ namespace Padik.Interaction
             if (ReferenceEquals(FocusedTarget, target))
                 return;
 
+            if (FocusedTarget is NpcDialogue previousNpc)
+                previousNpc.SetFocused(false);
+
             FocusedTarget = target;
+
+            if (FocusedTarget is NpcDialogue currentNpc)
+                currentNpc.SetFocused(true);
+
             OnFocusChanged?.Invoke(target);
         }
     }

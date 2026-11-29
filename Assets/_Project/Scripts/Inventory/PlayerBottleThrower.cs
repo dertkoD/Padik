@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using Padik.Combat;
 
 namespace Padik.Inventory
 {
@@ -10,6 +11,8 @@ namespace Padik.Inventory
         [SerializeField] private Camera aimCamera;
         [SerializeField] private Collider playerCollider;
         [SerializeField, Min(0.1f)] private float throwSpeed = 22f;
+        [SerializeField] private DamageableRegistry damageables;
+        [SerializeField] private PlayerBurp burp;
         
         private BottleProjectile heldBottle;
 
@@ -17,7 +20,8 @@ namespace Padik.Inventory
         {
             if (!isActiveAndEnabled || heldBottle != null ||
                 bottlePrefab == null || bottleHoldPoint == null ||
-                aimCamera == null || playerCollider == null)
+                aimCamera == null || playerCollider == null
+                || (burp != null && burp.IsPending))
                 return false;
             
             heldBottle = Instantiate(bottlePrefab, bottleHoldPoint, false);
@@ -34,7 +38,8 @@ namespace Padik.Inventory
 
             BottleProjectile bottle = heldBottle;
             heldBottle = null;
-            bottle.Launch(aimCamera.transform.forward * throwSpeed, playerCollider);
+            bottle.Launch( aimCamera.transform.forward * throwSpeed, playerCollider, damageables);
+            burp?.StartCountdown();
             return true;
         }
 

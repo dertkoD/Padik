@@ -4,7 +4,8 @@ using UnityEngine;
 
 namespace Padik.Enemies
 {
-    public enum EnemyState { Idle, Alert, Chase, AttackWindup, Attack, Recovery, HitReaction, ReturnToSpawn, Defeated }
+    public enum EnemyState { Idle, Alert, Chase, AttackWindup, Attack,
+        Recovery, HitReaction, ReturnToSpawn, Defeated, Stunned }
 
     [DisallowMultipleComponent]
     public sealed class EnemyStateMachine : MonoBehaviour
@@ -26,6 +27,8 @@ namespace Padik.Enemies
         private float stalledFor;
         private bool autonomousCombat = true;
         private Vector3 committedDirection;
+        private double stunEnds;
+        private bool resumeCombatAfterStun;
 
         public EnemyState State { get; private set; }
         public bool IsAutomaticAggressionEnabled => automaticAggression;
@@ -43,6 +46,7 @@ namespace Padik.Enemies
             health.OnDamageApplied += ReactToDamage;
             health.OnDefeated += Defeat;
             health.OnHealthReset += ResetAfterDefeat;
+            health.OnControlApplied += ApplyControl;
         }
 
         private void OnDisable()
@@ -50,21 +54,31 @@ namespace Padik.Enemies
             health.OnDamageApplied -= ReactToDamage;
             health.OnDefeated -= Defeat;
             health.OnHealthReset -= ResetAfterDefeat;
+            health.OnControlApplied -= ApplyControl;
         }
 
         public void SetAutomaticAggression(bool enabled) => automaticAggression = enabled;
 
-        public void SetAutonomousCombatEnabled(bool enabled)
+        public void SetAutonomousCombatEnabled(bool enabled )
         {
             autonomousCombat = enabled;
-            if (!enabled && State != EnemyState.Idle && State != EnemyState.Defeated)
+            if (!enabled && State != EnemyState.Idle && State != EnemyState.Defeated & State != EnemyState.Stunned)
+            {
                 ChangeState(EnemyState.ReturnToSpawn, Time.timeAsDouble);
+            }
         }
 
         public void SetHostile(EnemyTarget newTarget)
         {
             if (!autonomousCombat || health.IsDefeated || newTarget == null || !newTarget.IsAvailable)
                 return;
+            
+            if (State == EnemyState.Stunned)
+            {
+                target = newTarget;
+                resumeCombatAfterStun = true;
+                return;
+            }
 
             if (target == newTarget && State != EnemyState.Idle && State != EnemyState.ReturnToSpawn)
                 return;
@@ -81,6 +95,18 @@ namespace Padik.Enemies
 
             double now = Time.timeAsDouble;
             bool canEngage = autonomousCombat && target != null && target.IsAvailable;
+            if (State == EnemyState.Stunned)
+            {
+                movement.Step(Time.deltaTime);
+                if (now >= stunEnds)
+                {
+                    ChangeState(canEngage && resumeCombatAfterStun
+                        ? EnemyState.Alert
+                        : EnemyState.ReturnToSpawn, now);
+                }
+
+                return;
+            }
             if (!canEngage && State != EnemyState.Idle && State != EnemyState.ReturnToSpawn)
                 ChangeState(EnemyState.ReturnToSpawn, now);
 
@@ -199,6 +225,18 @@ namespace Padik.Enemies
 
         private void ReactToDamage(DamageInfo damage)
         {
+            if (damage.StunDuration > 0f)
+            {
+                if (target != null && damage.Source == target.Identity &&
+                    (State == EnemyState.Idle || State == EnemyState.ReturnToSpawn))
+                {
+                    SetHostile(target);
+                }
+
+                ApplyStun(damage.StunDuration);
+                return;
+            }
+            
             if (!autonomousCombat || health.IsDefeated || target == null || !target.IsAvailable || damage.Source != target.Identity)
                 return;
 
@@ -232,6 +270,32 @@ namespace Padik.Enemies
             movement.SetPhysicalPresence(true);
             nextHitReaction = 0;
             ChangeState(EnemyState.ReturnToSpawn, Time.timeAsDouble);
+        }
+        
+        public void ApplyStun(float duration)
+        {
+            if (!isActiveAndEnabled || health.IsDefeated ||
+                !float.IsFinite(duration) || duration <= 0f)
+                return;
+
+            double now = Time.timeAsDouble;
+
+            if (State != EnemyState.Stunned)
+            {
+                resumeCombatAfterStun =
+                    State != EnemyState.Idle && State != EnemyState.ReturnToSpawn;
+
+                stunEnds = now;
+            }
+
+            stunEnds = Math.Max(stunEnds, now + duration);
+            ChangeState(EnemyState.Stunned, now);
+        }
+        
+        private void ApplyControl(float stunDuration, Vector3 pushDirection, float pushSpeed)
+        {
+            ApplyStun(stunDuration);
+            movement.ApplyKnockback(pushDirection, pushSpeed);
         }
 
         private void ChangeState(EnemyState next, double now)

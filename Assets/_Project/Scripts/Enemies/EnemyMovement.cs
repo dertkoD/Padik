@@ -9,10 +9,12 @@ namespace Padik.Enemies
         [SerializeField] private CharacterController body;
         [SerializeField] private Vector3 areaOffset = new(0f, 0.5f, 0f);
         [SerializeField] private Vector3 areaSize = new(5f, 3f, 12f);
+        [SerializeField, Min(0.1f)] private float pushDeceleration = 16f;
 
         private Transform root;
         private Bounds area;
         private float fallSpeed;
+        private Vector3 pushVelocity;
 
         public Vector3 SpawnPosition { get; private set; }
         public Quaternion SpawnRotation { get; private set; }
@@ -67,12 +69,30 @@ namespace Padik.Enemies
             }
 
             fallSpeed = body.isGrounded ? -2f : fallSpeed + Physics.gravity.y * deltaTime;
-            body.Move(horizontal + Vector3.up * (fallSpeed * deltaTime));
+            Vector3 push = pushVelocity * deltaTime;
+            pushVelocity = Vector3.MoveTowards(
+                pushVelocity, Vector3.zero, pushDeceleration * deltaTime);
+            
+            CollisionFlags collisions = body.Move(
+                horizontal + push + Vector3.up * (fallSpeed * deltaTime));
+            
+            if ((collisions & CollisionFlags.Sides) != 0)
+                pushVelocity = Vector3.zero;
+            
             return horizontal.sqrMagnitude > 0f ? Vector3.Dot(HorizontalOffset(start), -horizontal.normalized) : 0f;
+        }
+        
+        public void ApplyKnockback(Vector3 direction, float speed)
+        {
+            direction.y = 0f;
+
+            if (speed > 0f && direction.sqrMagnitude > 0.0001f)
+                pushVelocity = direction.normalized * speed;
         }
 
         public void SetPhysicalPresence(bool present)
         {
+            pushVelocity = Vector3.zero;
             body.enabled = present;
             fallSpeed = 0f;
         }

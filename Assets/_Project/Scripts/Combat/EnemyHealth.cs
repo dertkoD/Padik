@@ -19,6 +19,8 @@ namespace Padik.Combat
         public event Action OnDefeated;
         public event Action OnHealthReset;
         public event Action<DamageInfo> OnDamageApplied;
+        
+        public event Action<float, Vector3, float> OnControlApplied;
 
         private void Awake() => ResetHealth();
 
@@ -54,6 +56,12 @@ namespace Padik.Combat
 
             CurrentHealth = value;
             OnHealthChanged?.Invoke(value, MaxHealth);
+        }
+        
+        public void ApplyControl(float stunDuration, Vector3 pushDirection, float pushSpeed)
+        {
+            if (CanReceiveDamage)
+                OnControlApplied?.Invoke(stunDuration, pushDirection, pushSpeed);
         }
     }
 }

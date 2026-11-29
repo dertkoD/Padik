@@ -15,10 +15,13 @@ namespace Padik.Combat
         public Vector3 Direction { get; }
         public bool BypassesBlock { get; }
         public Transform Source { get; }
+        
+        public float StunDuration { get; }
         public bool IsValid => float.IsFinite(Amount) && Amount > 0f;
 
         public DamageInfo(float amount, AttackType attackType, Vector3 attackerPosition,
-            Vector3 hitPosition, Vector3 direction, bool bypassesBlock, Transform source = null)
+            Vector3 hitPosition, Vector3 direction, bool bypassesBlock,
+            Transform source = null, float stunDuration=0f)
         {
             Amount = amount;
             AttackType = attackType;
@@ -27,6 +30,7 @@ namespace Padik.Combat
             Direction = direction;
             BypassesBlock = bypassesBlock;
             Source = source;
+            StunDuration = stunDuration;
         }
     }
 

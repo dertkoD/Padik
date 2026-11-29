@@ -8,6 +8,7 @@ namespace Padik.Inventory
         [SerializeField] private Rigidbody body;
         [SerializeField] private Collider bottleCollider;
         [SerializeField, Min(0.1f)] private float lifetime = 4f;
+        [SerializeField] private GameObject breakEffect;
         
         private bool launched;
 
@@ -35,10 +36,19 @@ namespace Padik.Inventory
             Destroy(gameObject, lifetime);
         }
 
-        private void OncollisionEnter(Collision collision)
+        private void OnCollisionEnter(Collision collision)
         {
-            if (launched)
-                Destroy(gameObject);
+            if (!launched)
+                return;
+            
+            launched = false;
+
+            if (breakEffect != null && collision.contactCount > 0)
+            {
+                ContactPoint hit = collision.GetContact(0);
+                Instantiate(breakEffect, hit.point, Quaternion.LookRotation(hit.normal));
+            }
+            Destroy(gameObject);
         }
     }
 }

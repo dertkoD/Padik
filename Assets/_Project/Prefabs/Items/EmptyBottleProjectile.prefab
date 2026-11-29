@@ -191,6 +191,7 @@ MonoBehaviour:
   body: {fileID: -3577103450216574141}
   bottleCollider: {fileID: 1895493026677511496}
   lifetime: 4
+  breakEffect: {fileID: 3225006951998660932, guid: ea10884baff79c444806835921878476, type: 3}
 --- !u!1 &2885624377630481182
 GameObject:
   m_ObjectHideFlags: 0

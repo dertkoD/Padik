@@ -1,4 +1,5 @@
 using UnityEngine;
+using Padik.Combat;
 
 namespace Padik.Interaction
 {
@@ -7,11 +8,13 @@ namespace Padik.Interaction
         [SerializeField] private DialogueDefinition dialogue;
         [SerializeField] private DialoguePanel panel;
         [SerializeField] private GameObject talkPrompt;
+        [SerializeField] private EnemyHealth health;
 
         public string Prompt => "[F] Talk";
 
         public bool CanInteract =>
             isActiveAndEnabled
+            && (health == null || !health.IsDefeated)
             && dialogue != null
             && panel != null
             && !panel.IsOpen;

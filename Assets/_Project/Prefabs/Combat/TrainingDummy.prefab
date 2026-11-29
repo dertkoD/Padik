@@ -964,6 +964,7 @@ MonoBehaviour:
   dialogue: {fileID: 0}
   panel: {fileID: 0}
   talkPrompt: {fileID: 2626235487958918802}
+  health: {fileID: 960605273284295136}
 --- !u!114 &7951951049338562881
 MonoBehaviour:
   m_ObjectHideFlags: 0

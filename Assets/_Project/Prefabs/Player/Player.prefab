@@ -3374,7 +3374,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 2853244096396771889}
   m_Father: {fileID: 225198196848854388}
   m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
 --- !u!20 &5154847454183548839
@@ -4101,6 +4102,7 @@ GameObject:
   - component: {fileID: 4709261659682789751}
   - component: {fileID: 6165319474385123521}
   - component: {fileID: 6707933932496587378}
+  - component: {fileID: 4443577734174367524}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -4324,6 +4326,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Padik.Runtime::Padik.Inventory.PlayerItemUser
   inventory: {fileID: 3799685998912267147}
   energy: {fileID: 1468769861230164328}
+  beerItem: {fileID: 0}
+  bottleThrower: {fileID: 0}
 --- !u!114 &280278158613604272
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4388,6 +4392,7 @@ MonoBehaviour:
   energy: {fileID: 1468769861230164328}
   hitDetector: {fileID: 7252434253425187817}
   playerBlock: {fileID: 3144846136498453928}
+  bottleThrower: {fileID: 0}
 --- !u!114 &3144846136498453928
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4447,6 +4452,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Padik.Runtime::Padik.Enemies.EnemyTarget
   body: {fileID: 8604339750513734662}
   receiver: {fileID: 4709261659682789751}
+--- !u!114 &4443577734174367524
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5044319228636556357}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ecec9e6f16928b47838535101bd7d83, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Padik.Runtime::Padik.Inventory.PlayerBottleThrower
+  bottlePrefab: {fileID: 0}
+  bottleHoldPoint: {fileID: 0}
+  aimCamera: {fileID: 0}
+  playerCollider: {fileID: 0}
+  throwSpeed: 22
 --- !u!1 &5219582221065060338
 GameObject:
   m_ObjectHideFlags: 0
@@ -5768,6 +5790,37 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1 &7772137580652275022
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2853244096396771889}
+  m_Layer: 0
+  m_Name: BottleHoldPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2853244096396771889
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7772137580652275022}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.3, y: -0.35, z: 0.7}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2998478331209583557}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7963016366386836005
 GameObject:
   m_ObjectHideFlags: 0

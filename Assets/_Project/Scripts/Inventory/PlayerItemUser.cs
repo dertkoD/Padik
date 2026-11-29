@@ -8,6 +8,8 @@ namespace Padik.Inventory
     {
         [SerializeField] private PlayerInventory inventory;
         [SerializeField] private PlayerEnergy energy;
+        [SerializeField] private ItemDefinition beerItem;
+        [SerializeField] private PlayerBottleThrower bottleThrower;
 
         private bool usageEnabled = true;
         private bool useInProgress;
@@ -21,14 +23,18 @@ namespace Padik.Inventory
 
             int index = inventory.SelectedSlotIndex;
             var item = inventory.GetItem(index);
-            if (item == null || item.UseEffect == null)
+            if (item == null)
                 return false;
 
             uint version = inventory.GetSlotVersion(index);
             useInProgress = true;
             try
             {
-                if (!item.UseEffect.TryApply(new ItemUseContext(energy)))
+                bool used = item == beerItem
+                    ? bottleThrower != null && bottleThrower.TryEquip()
+                    : item.UseEffect != null && item.UseEffect.TryApply(new ItemUseContext(energy));
+
+                if (!used)
                     return false;
 
                 // An effect can raise events. Never remove a replacement added by a listener.

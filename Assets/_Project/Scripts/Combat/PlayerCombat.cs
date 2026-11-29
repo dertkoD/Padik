@@ -2,6 +2,7 @@ using System;
 using Padik.Energy;
 using Padik.Player;
 using UnityEngine;
+using Padik.Inventory;
 
 namespace Padik.Combat
 {
@@ -30,6 +31,7 @@ namespace Padik.Combat
         [SerializeField] private PlayerEnergy energy;
         [SerializeField] private MeleeHitDetector hitDetector;
         [SerializeField] private PlayerBlock playerBlock;
+        [SerializeField] private PlayerBottleThrower bottleThrower;
 
         private bool combatEnabled = true;
         private bool pendingBlock;
@@ -99,6 +101,9 @@ namespace Padik.Combat
         private void BeginCharge()
         {
             if (!CanFight || State != CombatState.Idle || Time.timeAsDouble < recoveryEnds)
+                return;
+            
+            if (bottleThrower != null && bottleThrower.TryThrow())
                 return;
 
             chargeStarted = Time.timeAsDouble;

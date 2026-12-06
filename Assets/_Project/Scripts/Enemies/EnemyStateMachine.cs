@@ -29,7 +29,6 @@ namespace Padik.Enemies
         private float stalledFor;
         private bool autonomousCombat = true;
         private bool attackIncapacitated;
-        private bool groupAlerted;
         private bool wantsAttackSlot;
         private bool needsFreshSighting;
         private double retryAt;
@@ -43,6 +42,7 @@ namespace Padik.Enemies
         public bool IsAlive => isActiveAndEnabled && !health.IsDefeated;
         public EnemyGroup Group { get; private set; }
         public bool HasAttackSlot { get; private set; }
+        public bool IsHostile { get; private set; }
         internal EnemyMovement Movement => movement;
         internal bool CanHoldAttackSlot => wantsAttackSlot && IsAlive && autonomousCombat && !attackIncapacitated && State != EnemyState.Stunned
             && target != null && target.IsAvailable && movement.Contains(target.GroundPosition);
@@ -136,8 +136,7 @@ namespace Padik.Enemies
 
         private void MakeHostile(EnemyTarget newTarget)
         {
-            if (Group != null)
-                groupAlerted = true;
+            IsHostile = true;
 
             if (State == EnemyState.Stunned)
             {
@@ -199,14 +198,14 @@ namespace Padik.Enemies
                 case EnemyState.Idle:
                     if (canEngage && movement.Contains(ground))
                     {
-                        if (groupAlerted)
+                        if (IsHostile)
                         {
                             if (CanResumeGroupPursuit(now))
                                 ChangeState(EnemyState.Alert, now);
                         }
                         else if (automaticAggression && Sample(now, true) && detection.IsVisible)
                         {
-                            groupAlerted = Group != null;
+                            IsHostile = true;
                             ChangeState(EnemyState.Alert, now);
                             Group?.AlertAllies(this, target);
                         }
@@ -424,7 +423,7 @@ namespace Padik.Enemies
             registration.enabled = true;
             movement.SetPhysicalPresence(true);
             nextHitReaction = 0;
-            groupAlerted = false;
+            IsHostile = false;
             attackIncapacitated = false;
             needsFreshSighting = false;
             resumeCombatAfterStun = false;

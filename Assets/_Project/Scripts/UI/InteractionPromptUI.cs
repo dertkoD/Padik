@@ -25,11 +25,11 @@ namespace Padik.UI
 
         private void ShowPrompt(IInteractable target)
         {
-            if (target is NpcDialogue)
+            if (target is NpcDialogue { HasWorldPrompt: true })
                 target = null;
 
             if (target != null)
-                promptLabel.text = "[E] " + target.Prompt;
+                promptLabel.text = target is NpcDialogue ? target.Prompt : "[E] " + target.Prompt;
             promptPanel.SetActive(target != null);
         }
     }

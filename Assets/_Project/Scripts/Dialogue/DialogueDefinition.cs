@@ -12,6 +12,9 @@ namespace Padik.Interaction
             public string text;
 
             public int nextLine = -1;
+
+            [Tooltip("Ends the conversation and starts combat when the speaker can become hostile.")]
+            public bool startsCombat;
         }
 
         [Serializable]

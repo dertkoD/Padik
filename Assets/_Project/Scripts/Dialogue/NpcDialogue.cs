@@ -11,15 +11,20 @@ namespace Padik.Interaction
         [SerializeField] private GameObject talkPrompt;
         [SerializeField] private EnemyHealth health;
         [SerializeField] private EnemyStateMachine enemy;
+        [SerializeField] private EnemyTarget enemyTarget;
+        [SerializeField, Tooltip("Optional speaker name shown instead of the name in the dialogue asset.")]
+        private string speakerName;
 
         private bool wasAutonomous;
         private bool participating;
 
         public string Prompt => "[F] Talk";
+        public bool HasWorldPrompt => talkPrompt != null;
 
         public bool CanInteract =>
             isActiveAndEnabled
             && (health == null || !health.IsDefeated)
+            && (enemy == null || (enemyTarget != null && !enemy.IsHostile))
             && dialogue != null
             && panel != null
             && !panel.IsOpen;
@@ -35,8 +40,7 @@ namespace Padik.Interaction
             if (!CanInteract)
                 return;
 
-            panel.Open(dialogue);
-            if (!panel.IsOpen)
+            if (!panel.Open(dialogue, speakerName, enemy != null ? StartCombat : null))
                 return;
 
             if (enemy != null)
@@ -62,6 +66,8 @@ namespace Padik.Interaction
             if (participating)
                 RestoreAutonomy();
         }
+
+        private void StartCombat() => enemy.SetHostile(enemyTarget);
 
         private void RestoreAutonomy()
         {

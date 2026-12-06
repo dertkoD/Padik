@@ -14,6 +14,7 @@ namespace Padik.Energy
         [SerializeField] private DeathzoneController deathzone;
         [SerializeField] private PlayerSafezone safezone;
         [SerializeField] private EnemyGroup enemyGroup;
+        [SerializeField] private EnemyGroup secondaryEnemyGroup;
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         private static readonly Rect Panel = new(12f, 78f, 245f, 194f);
@@ -49,15 +50,20 @@ namespace Padik.Energy
                     content.text += $"\nInside Safezone: {safezone.IsInside}\nSafezone active: {safezone.HasActiveZone}"
                         + $"\nAuto drain protected: {safezone.IsAutoDrainProtected}";
                 if (enemyGroup != null)
-                {
-                    enemyGroup.GetMemberCounts(out int alive, out int waiting);
-                    content.text += $"\nGroup enemies alive: {alive}\nActive attackers: {enemyGroup.ActiveAttackers}"
-                        + $"\nMax attackers: {enemyGroup.MaximumActiveAttackers}\nWaiting enemies: {waiting}";
-                }
+                    content.text += FormatGroup(enemyGroup);
+                if (secondaryEnemyGroup != null)
+                    content.text += FormatGroup(secondaryEnemyGroup);
             }
 
-            GUI.Box(enemyGroup != null ? GroupPanel : Panel, GUIContent.none);
-            GUI.Label(enemyGroup != null ? GroupLabel : Label, content);
+            bool showsGroups = enemyGroup != null || secondaryEnemyGroup != null;
+            GUI.Box(showsGroups ? GroupPanel : Panel, GUIContent.none);
+            GUI.Label(showsGroups ? GroupLabel : Label, content);
+        }
+
+        private static string FormatGroup(EnemyGroup group)
+        {
+            group.GetMemberCounts(out int alive, out int waiting);
+            return $"\n{group.name}\nAttacking: {group.ActiveAttackers}/{group.MaximumActiveAttackers}  Waiting: {waiting}  Alive: {alive}";
         }
 #endif
     }

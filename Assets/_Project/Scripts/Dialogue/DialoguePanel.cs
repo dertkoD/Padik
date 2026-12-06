@@ -23,9 +23,11 @@ namespace Padik.Interaction
         [SerializeField] private ScrollRect answerScroll;
 
         private readonly List<DialogueAnswerButton> buttons = new();
-        private readonly List<int> destinations = new();
+        private readonly List<DialogueDefinition.Answer> answers = new();
 
         private DialogueDefinition dialogue;
+        private string speakerOverride;
+        private Action onCombatSelected;
         private int selectedAnswer;
         private int handledFrame = -1;
         private bool gameplayInputWasEnabled;
@@ -48,12 +50,14 @@ namespace Padik.Interaction
             Close();
         }
 
-        public void Open(DialogueDefinition definition)
+        public bool Open(DialogueDefinition definition, string speakerName = null, Action combatSelected = null)
         {
             if (handledFrame == Time.frameCount || IsOpen || energy.IsDepleted || definition == null || definition.GetLine(0) == null)
-                return;
-            
+                return false;
+
             dialogue = definition;
+            speakerOverride = speakerName;
+            onCombatSelected = combatSelected;
             handledFrame = Time.frameCount;
             
             gameplayInputWasEnabled = gameplayInput.enabled;
@@ -66,6 +70,7 @@ namespace Padik.Interaction
             
             panelRoot.SetActive(true);
             ShowLine(0);
+            return true;
         }
 
         private void Update()
@@ -122,37 +127,37 @@ namespace Padik.Interaction
             }
 
             ClearAnswers();
-            speakerLabel.text = line.speaker;
+            speakerLabel.text = string.IsNullOrEmpty(speakerOverride) ? line.speaker : speakerOverride;
             lineLabel.text = line.text;
 
             if (line.answers == null || line.answers.Length == 0)
             {
-                AddAnswer("Close", -1);
+                AddAnswer("Close");
             }
             else
             {
                 foreach (var answer in line.answers)
                 {
                     if (answer != null)
-                        AddAnswer(answer.text, answer.nextLine);
+                        AddAnswer(answer.text, answer);
                 }
                 
                 if (buttons.Count == 0)
-                    AddAnswer("Close", -1);
+                    AddAnswer("Close");
             }
             
             LayoutRebuilder.ForceRebuildLayoutImmediate(answersRoot);
             Select(0);
         }
 
-        private void AddAnswer(string text, int nextLine)
+        private void AddAnswer(string text, DialogueDefinition.Answer answer = null)
         {
             int index = buttons.Count;
             var row = Instantiate(answerPrefab, answersRoot);
             row.Bind(index < 9 ? $"{index + 1}. {text}" : text, () => Choose(index));
             
             buttons.Add(row);
-            destinations.Add(nextLine);
+            answers.Add(answer);
             row.gameObject.SetActive(true);
         }
 
@@ -172,11 +177,20 @@ namespace Padik.Interaction
         private void Choose(int index)
         {
             if (!IsOpen || handledFrame == Time.frameCount ||
-                index < 0 || index >= destinations.Count)
+                index < 0 || index >= answers.Count)
                 return;
-            
+
             handledFrame = Time.frameCount;
-            ShowLine(destinations[index]);
+            DialogueDefinition.Answer answer = answers[index];
+            if (answer != null && answer.startsCombat && onCombatSelected != null)
+            {
+                Action startCombat = onCombatSelected;
+                Close();
+                startCombat();
+                return;
+            }
+
+            ShowLine(answer?.nextLine ?? -1);
         }
 
         private void ClearAnswers()
@@ -190,7 +204,7 @@ namespace Padik.Interaction
             }
             
             buttons.Clear();
-            destinations.Clear();
+            answers.Clear();
         }
 
         private void CloseOnDefeat() => Close();
@@ -202,6 +216,8 @@ namespace Padik.Interaction
             
             handledFrame = Time.frameCount;
             dialogue = null;
+            speakerOverride = null;
+            onCombatSelected = null;
             ClearAnswers();
             panelRoot.SetActive(false);
             

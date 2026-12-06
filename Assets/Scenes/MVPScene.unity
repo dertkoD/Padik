@@ -7287,6 +7287,10 @@ PrefabInstance:
       propertyPath: target
       value: 
       objectReference: {fileID: 1897332273}
+    - target: {fileID: 2579989616919536537, guid: 8db5499581f0c90478e562f0ef57a13e, type: 3}
+      propertyPath: automaticAggression
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4142725920332579246, guid: 8db5499581f0c90478e562f0ef57a13e, type: 3}
       propertyPath: targetCamera
       value: 
@@ -7342,7 +7346,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1917494467284545360, guid: 8db5499581f0c90478e562f0ef57a13e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2146356680}
+    - targetCorrespondingSourceObject: {fileID: 1917494467284545360, guid: 8db5499581f0c90478e562f0ef57a13e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2146356679}
   m_SourcePrefab: {fileID: 100100000, guid: 8db5499581f0c90478e562f0ef57a13e, type: 3}
 --- !u!1001 &1779020220
 PrefabInstance:
@@ -8786,7 +8796,7 @@ Transform:
   m_GameObject: {fileID: 2128863362}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.25, y: -52.33231, z: -0.42}
+  m_LocalPosition: {x: -18.62, y: -46.27, z: -13.85}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -8928,6 +8938,73 @@ Transform:
   - {fileID: 1584554231}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2146356668 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1917494467284545360, guid: 8db5499581f0c90478e562f0ef57a13e, type: 3}
+  m_PrefabInstance: {fileID: 1763574239}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2146356675 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4451476809174962577, guid: 8db5499581f0c90478e562f0ef57a13e, type: 3}
+  m_PrefabInstance: {fileID: 1763574239}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2146356668}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e086beda0cb05f4c8754caa237b3edc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Padik.Runtime::Padik.Combat.EnemyHealth
+--- !u!114 &2146356676 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2579989616919536537, guid: 8db5499581f0c90478e562f0ef57a13e, type: 3}
+  m_PrefabInstance: {fileID: 1763574239}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2146356668}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d64fdd3cc577a6469f5620189004c51, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Padik.Runtime::Padik.Enemies.EnemyStateMachine
+--- !u!143 &2146356677 stripped
+CharacterController:
+  m_CorrespondingSourceObject: {fileID: 7511645047250068519, guid: 8db5499581f0c90478e562f0ef57a13e, type: 3}
+  m_PrefabInstance: {fileID: 1763574239}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2146356679
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2146356668}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c1141149f2a1c4ba382cf50ffb9116, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Padik.Runtime::Padik.Interaction.InteractableRegistration
+  registry: {fileID: 8245284404894558308}
+  interactable: {fileID: 2146356680}
+  colliders:
+  - {fileID: 2146356677}
+--- !u!114 &2146356680
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2146356668}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8d2815461ef3d84bb1d462423cb9849, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Padik.Runtime::Padik.Interaction.NpcDialogue
+  dialogue: {fileID: 11400000, guid: df5545f2856b6854a9e4f2b2463bd3a9, type: 2}
+  panel: {fileID: 735556988}
+  talkPrompt: {fileID: 0}
+  health: {fileID: 2146356675}
+  enemy: {fileID: 2146356676}
+  enemyTarget: {fileID: 1897332273}
+  speakerName: "\u0413\u043E\u043F\u043D\u0438\u043A"
 --- !u!1001 &8245284404894558306
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9256,6 +9333,7 @@ MonoBehaviour:
   deathzone: {fileID: 346628249}
   safezone: {fileID: 8245284404894558336}
   enemyGroup: {fileID: 160364259}
+  secondaryEnemyGroup: {fileID: 1944773923}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -28,6 +28,7 @@ namespace Padik.Interaction
         private DialogueDefinition dialogue;
         private string speakerOverride;
         private Action onCombatSelected;
+        private Action onOpenDoorSelected;
         private int selectedAnswer;
         private int handledFrame = -1;
         private bool gameplayInputWasEnabled;
@@ -50,7 +51,8 @@ namespace Padik.Interaction
             Close();
         }
 
-        public bool Open(DialogueDefinition definition, string speakerName = null, Action combatSelected = null)
+        public bool Open(DialogueDefinition definition, string speakerName = null, Action combatSelected = null,
+            Action openDoorSelected = null)
         {
             if (handledFrame == Time.frameCount || IsOpen || energy.IsDepleted || definition == null || definition.GetLine(0) == null)
                 return false;
@@ -58,6 +60,7 @@ namespace Padik.Interaction
             dialogue = definition;
             speakerOverride = speakerName;
             onCombatSelected = combatSelected;
+            onOpenDoorSelected = openDoorSelected;
             handledFrame = Time.frameCount;
             
             gameplayInputWasEnabled = gameplayInput.enabled;
@@ -190,6 +193,14 @@ namespace Padik.Interaction
                 return;
             }
 
+            if (answer != null && answer.opensDoor && onOpenDoorSelected != null)
+            {
+                Action openDoor = onOpenDoorSelected;
+                Close();
+                openDoor();
+                return;
+            }
+
             ShowLine(answer?.nextLine ?? -1);
         }
 
@@ -218,6 +229,7 @@ namespace Padik.Interaction
             dialogue = null;
             speakerOverride = null;
             onCombatSelected = null;
+            onOpenDoorSelected = null;
             ClearAnswers();
             panelRoot.SetActive(false);
             

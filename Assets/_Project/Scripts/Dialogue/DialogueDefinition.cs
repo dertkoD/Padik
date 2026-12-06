@@ -15,6 +15,9 @@ namespace Padik.Interaction
 
             [Tooltip("Ends the conversation and starts combat when the speaker can become hostile.")]
             public bool startsCombat;
+
+            [Tooltip("Closes the dialogue and open the door.")]
+            public bool opensDoor;
         }
 
         [Serializable]

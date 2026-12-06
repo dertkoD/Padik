@@ -61,7 +61,7 @@ namespace Padik.Inventory
                     damageables.TryResolve(collision.collider, out var target))
                 {
                     target.ReceiveDamage(new DamageInfo(
-                        config.DirectDamage, AttackType.Light, throwOrigin, hit.point,
+                        config.DirectDamage, AttackType.Projectile, throwOrigin, hit.point,
                         throwDirection, false, damageSource, config.DirectStunDuration));
                 }
 

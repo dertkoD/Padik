@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Padik.Combat
 {
-    public enum AttackType { Light, Heavy }
+    public enum AttackType { Light, Heavy, Projectile }
 
     public enum DamageOutcome { Rejected, Applied, Blocked }
 

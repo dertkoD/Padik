@@ -16,12 +16,15 @@ namespace Padik.Enemies
         private Transform root;
         private Bounds area;
         private float fallSpeed;
-        private float bodyRadius;
+        private EnemyGroup group;
 
         public Vector3 SpawnPosition { get; private set; }
         public Quaternion SpawnRotation { get; private set; }
         public Bounds PursuitArea => area;
         public bool AtSpawn => HorizontalOffset(SpawnPosition).sqrMagnitude <= 0.09f;
+        internal Vector3 Position => root.position;
+        internal float BodyRadius { get; private set; }
+        internal float BodyHeight { get; private set; }
 
         private void Awake()
         {
@@ -29,8 +32,11 @@ namespace Padik.Enemies
             SpawnPosition = root.position;
             SpawnRotation = root.rotation;
             area = new Bounds(SpawnPosition + areaOffset, areaSize);
-            bodyRadius = body.radius + body.skinWidth;
+            BodyRadius = body.radius + body.skinWidth;
+            BodyHeight = body.height;
         }
+
+        internal void SetGroup(EnemyGroup enemyGroup) => group = enemyGroup;
 
         public bool Contains(Vector3 ground)
         {
@@ -67,9 +73,17 @@ namespace Padik.Enemies
                 if (offset.sqrMagnitude > 0.001f)
                 {
                     horizontal = Vector3.ClampMagnitude(offset, config.MovementSpeed * deltaTime);
+                    if (group != null)
+                    {
+                        horizontal = group.SeparateStep(this, start, horizontal);
+                        Vector3 end = start + horizontal;
+                        horizontal.x = Mathf.Clamp(end.x, min.x, max.x) - start.x;
+                        horizontal.z = Mathf.Clamp(end.z, min.z, max.z) - start.z;
+                    }
+
                     foreach (Safezone safezone in safezones)
                     {
-                        if (!safezone.BlocksEnemyStep(start, horizontal, bodyRadius))
+                        if (!safezone.BlocksEnemyStep(start, horizontal, BodyRadius))
                             continue;
 
                         horizontal = Vector3.zero;

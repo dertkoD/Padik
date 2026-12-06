@@ -28,6 +28,7 @@ namespace Padik.UI
         {
             enemy.OnStateChanged += ShowState;
             enemy.OnPerceptionSampled += UpdatePerception;
+            enemy.OnAttackSlotChanged += RenderLabel;
             health.OnHealthChanged += UpdateHealth;
             health.OnDamageApplied += FlashHit;
             ShowState(enemy.State);
@@ -37,6 +38,7 @@ namespace Padik.UI
         {
             enemy.OnStateChanged -= ShowState;
             enemy.OnPerceptionSampled -= UpdatePerception;
+            enemy.OnAttackSlotChanged -= RenderLabel;
             health.OnHealthChanged -= UpdateHealth;
             health.OnDamageApplied -= FlashHit;
         }
@@ -52,8 +54,9 @@ namespace Padik.UI
                 EnemyState.Recovery => EnemySpriteState.Recovery,
                 EnemyState.HitReaction => EnemySpriteState.Hit,
                 EnemyState.Defeated => EnemySpriteState.Defeated,
+                EnemyState.WaitingForAttack => EnemySpriteState.WaitingForAttack,
                 _ => EnemySpriteState.Idle
-            });
+            }, enemy.Group != null ? enemy.Group.Config.WaitingColor : default);
             Vector3 position = normalDisplayPosition;
             if (state == EnemyState.Defeated)
                 position.y = defeatedDisplayHeight;
@@ -79,9 +82,12 @@ namespace Padik.UI
         {
             displayedSight = detection.IsVisible;
             displayedDistance = showDiagnostics ? Mathf.RoundToInt(enemy.TargetDistance) : 0;
-            healthLabel.text = showDiagnostics
+            string label = showDiagnostics
                 ? $"Gopnik  {health.CurrentHealth:0.#}/{health.MaxHealth:0.#} HP\n{enemy.State}  {displayedDistance}m  LOS {(displayedSight ? "Yes" : "No")}"
                 : $"Gopnik  {health.CurrentHealth:0.#}/{health.MaxHealth:0.#} HP";
+            if (showDiagnostics && enemy.Group != null)
+                label += $"\n{enemy.Group.name}\nHas attack slot: {enemy.HasAttackSlot}";
+            healthLabel.text = label;
         }
     }
 }

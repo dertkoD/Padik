@@ -1,4 +1,5 @@
 using Padik.Deathzone;
+using Padik.Enemies;
 using Padik.Interaction;
 using Padik.Safezones;
 using UnityEngine;
@@ -12,10 +13,13 @@ namespace Padik.Energy
         [SerializeField] private MailboxInteractionProbe mailbox;
         [SerializeField] private DeathzoneController deathzone;
         [SerializeField] private PlayerSafezone safezone;
+        [SerializeField] private EnemyGroup enemyGroup;
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         private static readonly Rect Panel = new(12f, 78f, 245f, 194f);
         private static readonly Rect Label = new(22f, 86f, 225f, 178f);
+        private static readonly Rect GroupPanel = new(12f, 78f, 245f, 254f);
+        private static readonly Rect GroupLabel = new(22f, 86f, 225f, 238f);
         private readonly GUIContent content = new();
         private double nextRefresh;
 
@@ -44,10 +48,16 @@ namespace Padik.Energy
                 if (safezone != null)
                     content.text += $"\nInside Safezone: {safezone.IsInside}\nSafezone active: {safezone.HasActiveZone}"
                         + $"\nAuto drain protected: {safezone.IsAutoDrainProtected}";
+                if (enemyGroup != null)
+                {
+                    enemyGroup.GetMemberCounts(out int alive, out int waiting);
+                    content.text += $"\nGroup enemies alive: {alive}\nActive attackers: {enemyGroup.ActiveAttackers}"
+                        + $"\nMax attackers: {enemyGroup.MaximumActiveAttackers}\nWaiting enemies: {waiting}";
+                }
             }
 
-            GUI.Box(Panel, GUIContent.none);
-            GUI.Label(Label, content);
+            GUI.Box(enemyGroup != null ? GroupPanel : Panel, GUIContent.none);
+            GUI.Label(enemyGroup != null ? GroupLabel : Label, content);
         }
 #endif
     }

@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Padik.Enemies
 {
-    public enum EnemyState { Idle, Alert, Chase, AttackWindup, Attack, Recovery, HitReaction, ReturnToSpawn, Defeated }
+    public enum EnemyState { Idle, Alert, Chase, AttackWindup, Attack, Recovery, HitReaction, ReturnToSpawn, Defeated, WaitingForAttack }
 
     [DisallowMultipleComponent]
     public sealed class EnemyStateMachine : MonoBehaviour
@@ -25,16 +25,28 @@ namespace Padik.Enemies
         private double lastVisible;
         private float stalledFor;
         private bool autonomousCombat = true;
+        private bool attackIncapacitated;
+        private bool groupAlerted;
+        private bool wantsAttackSlot;
+        private bool needsFreshSighting;
+        private double retryAt;
         private Vector3 committedDirection;
 
         public EnemyState State { get; private set; }
         public bool IsAutomaticAggressionEnabled => automaticAggression;
         public bool IsAutonomousCombatEnabled => autonomousCombat;
+        public bool IsAlive => isActiveAndEnabled && !health.IsDefeated;
+        public EnemyGroup Group { get; private set; }
+        public bool HasAttackSlot { get; private set; }
+        internal EnemyMovement Movement => movement;
+        internal bool CanHoldAttackSlot => wantsAttackSlot && IsAlive && autonomousCombat && !attackIncapacitated
+            && target != null && target.IsAvailable && movement.Contains(target.GroundPosition);
         public float TargetDistance => target != null && target.IsAvailable
             ? Vector3.Distance(root.position, target.GroundPosition) : 0f;
         public event Action<EnemyState> OnStateChanged;
         public event Action OnPerceptionSampled;
         public event Action<DamageResult> OnAttackResolved;
+        public event Action OnAttackSlotChanged;
 
         private void Awake() => root = transform;
 
@@ -43,6 +55,7 @@ namespace Padik.Enemies
             health.OnDamageApplied += ReactToDamage;
             health.OnDefeated += Defeat;
             health.OnHealthReset += ResetAfterDefeat;
+            Group?.RefreshAttackSlots();
         }
 
         private void OnDisable()
@@ -50,6 +63,12 @@ namespace Padik.Enemies
             health.OnDamageApplied -= ReactToDamage;
             health.OnDefeated -= Defeat;
             health.OnHealthReset -= ResetAfterDefeat;
+            if (Group != null)
+            {
+                RequestAttackSlot(false);
+                if (State != EnemyState.Idle && State != EnemyState.Defeated)
+                    ChangeState(EnemyState.ReturnToSpawn, Time.timeAsDouble);
+            }
         }
 
         public void SetAutomaticAggression(bool enabled) => automaticAggression = enabled;
@@ -66,12 +85,60 @@ namespace Padik.Enemies
             if (!autonomousCombat || health.IsDefeated || newTarget == null || !newTarget.IsAvailable)
                 return;
 
+            MakeHostile(newTarget);
+            Group?.AlertAllies(this, newTarget);
+        }
+
+        public void SetAttackIncapacitated(bool incapacitated)
+        {
+            if (attackIncapacitated == incapacitated)
+                return;
+
+            attackIncapacitated = incapacitated;
+            if (incapacitated && State != EnemyState.Idle && State != EnemyState.ReturnToSpawn && State != EnemyState.Defeated)
+                ChangeState(EnemyState.HitReaction, Time.timeAsDouble);
+        }
+
+        internal bool TryJoinGroup(EnemyGroup group)
+        {
+            if (Group != null)
+                return false;
+
+            Group = group;
+            movement.SetGroup(group);
+            OnAttackSlotChanged?.Invoke();
+            return true;
+        }
+
+        internal void AcceptGroupAlert(EnemyTarget newTarget)
+        {
+            if (autonomousCombat)
+                MakeHostile(newTarget);
+        }
+
+        internal void SetAttackSlot(bool assigned)
+        {
+            if (HasAttackSlot == assigned)
+                return;
+
+            HasAttackSlot = assigned;
+            OnAttackSlotChanged?.Invoke();
+        }
+
+        private void MakeHostile(EnemyTarget newTarget)
+        {
+            if (Group != null)
+                groupAlerted = true;
+
             if (target == newTarget && State != EnemyState.Idle && State != EnemyState.ReturnToSpawn)
                 return;
 
+            if (target != newTarget)
+                needsFreshSighting = false;
             target = newTarget;
             detection.Clear();
-            ChangeState(EnemyState.Alert, Time.timeAsDouble);
+            if (!needsFreshSighting && !attackIncapacitated)
+                ChangeState(EnemyState.Alert, Time.timeAsDouble);
         }
 
         private void Update()
@@ -80,16 +147,42 @@ namespace Padik.Enemies
                 return;
 
             double now = Time.timeAsDouble;
+            if (attackIncapacitated)
+            {
+                movement.Step(Time.deltaTime);
+                return;
+            }
+
             bool canEngage = autonomousCombat && target != null && target.IsAvailable;
             if (!canEngage && State != EnemyState.Idle && State != EnemyState.ReturnToSpawn)
                 ChangeState(EnemyState.ReturnToSpawn, now);
 
             Vector3 ground = canEngage ? target.GroundPosition : default;
+            if (Group != null && IsAttackingState(State))
+            {
+                if (!movement.Contains(ground))
+                    ChangeState(EnemyState.ReturnToSpawn, now);
+                else if (!HasAttackSlot)
+                    ChangeState(EnemyState.WaitingForAttack, now);
+            }
+
             switch (State)
             {
                 case EnemyState.Idle:
-                    if (canEngage && automaticAggression && movement.Contains(ground) && Sample(now, true) && detection.IsVisible)
-                        ChangeState(EnemyState.Alert, now);
+                    if (canEngage && movement.Contains(ground))
+                    {
+                        if (groupAlerted)
+                        {
+                            if (CanResumeGroupPursuit(now))
+                                ChangeState(EnemyState.Alert, now);
+                        }
+                        else if (automaticAggression && Sample(now, true) && detection.IsVisible)
+                        {
+                            groupAlerted = Group != null;
+                            ChangeState(EnemyState.Alert, now);
+                            Group?.AlertAllies(this, target);
+                        }
+                    }
                     movement.Step(Time.deltaTime);
                     break;
                 case EnemyState.Alert:
@@ -100,6 +193,9 @@ namespace Padik.Enemies
                     break;
                 case EnemyState.Chase:
                     Chase(now, ground);
+                    break;
+                case EnemyState.WaitingForAttack:
+                    WaitForAttack(now, ground);
                     break;
                 case EnemyState.AttackWindup:
                     movement.Step(Time.deltaTime);
@@ -149,6 +245,11 @@ namespace Padik.Enemies
             Sample(now, false);
             if (!movement.Contains(ground) || now - lastVisible >= config.UnreachableTimeout || stalledFor >= config.UnreachableTimeout)
             {
+                if (Group != null && movement.Contains(ground))
+                {
+                    needsFreshSighting = true;
+                    retryAt = now + Group.Config.SlotRetryDelay;
+                }
                 ChangeState(EnemyState.ReturnToSpawn, now);
                 return;
             }
@@ -169,8 +270,18 @@ namespace Padik.Enemies
         {
             if (!movement.Contains(ground))
             {
-                ChangeState(EnemyState.ReturnToSpawn, now);
+                ChangeState(Group == null ? EnemyState.ReturnToSpawn : EnemyState.WaitingForAttack, now);
                 return;
+            }
+
+            if (Group != null)
+            {
+                RequestAttackSlot(true);
+                if (!HasAttackSlot)
+                {
+                    ChangeState(EnemyState.WaitingForAttack, now);
+                    return;
+                }
             }
 
             Sample(now, false);
@@ -179,6 +290,52 @@ namespace Padik.Enemies
             else
                 ChangeState(EnemyState.Chase, now);
         }
+
+        private bool CanResumeGroupPursuit(double now)
+        {
+            if (!needsFreshSighting)
+                return true;
+
+            if (now < retryAt || !Sample(now, true) || !detection.IsVisible)
+                return false;
+
+            needsFreshSighting = false;
+            return true;
+        }
+
+        private void WaitForAttack(double now, Vector3 ground)
+        {
+            if (!movement.Contains(ground))
+            {
+                RequestAttackSlot(false);
+                movement.Step(Time.deltaTime, movement.SpawnPosition);
+                movement.Face(ground);
+                return;
+            }
+
+            if (HasAttackSlot)
+            {
+                ResumePursuit(now, ground);
+                return;
+            }
+
+            RequestAttackSlot(CanResumeGroupPursuit(now));
+            Vector3 waitingPosition = Group.GetWaitingPosition(this, ground, root.position, movement.SpawnPosition);
+            movement.Step(Time.deltaTime, waitingPosition);
+            movement.Face(ground);
+        }
+
+        private void RequestAttackSlot(bool request)
+        {
+            if (Group == null || wantsAttackSlot == request)
+                return;
+
+            wantsAttackSlot = request;
+            Group.RefreshAttackSlots();
+        }
+
+        private static bool IsAttackingState(EnemyState state) =>
+            state is EnemyState.Chase or EnemyState.AttackWindup or EnemyState.Attack or EnemyState.Recovery;
 
         private void StartWindup(double now, Vector3 ground)
         {
@@ -192,6 +349,7 @@ namespace Padik.Enemies
             recoveryEnds = now + config.AttackRecovery;
             ChangeState(EnemyState.Attack, now);
             var result = State == EnemyState.Attack && !health.IsDefeated && movement.Contains(ground)
+                && (Group == null || HasAttackSlot)
                 ? attack.Execute(target, committedDirection)
                 : DamageResult.Rejected;
             OnAttackResolved?.Invoke(result);
@@ -208,6 +366,7 @@ namespace Padik.Enemies
                 return;
             }
 
+            Group?.AlertAllies(this, target);
             double now = Time.timeAsDouble;
             if (State == EnemyState.Chase && now >= nextHitReaction)
             {
@@ -231,6 +390,9 @@ namespace Padik.Enemies
             registration.enabled = true;
             movement.SetPhysicalPresence(true);
             nextHitReaction = 0;
+            groupAlerted = false;
+            attackIncapacitated = false;
+            needsFreshSighting = false;
             ChangeState(EnemyState.ReturnToSpawn, Time.timeAsDouble);
         }
 
@@ -260,10 +422,19 @@ namespace Padik.Enemies
                     break;
                 case EnemyState.HitReaction:
                     phaseEnds = now + config.HitReactionDuration;
+                    RequestAttackSlot(false);
                     break;
                 case EnemyState.ReturnToSpawn:
                 case EnemyState.Defeated:
                     detection.Clear();
+                    RequestAttackSlot(false);
+                    break;
+                case EnemyState.Chase:
+                    if (Group != null)
+                    {
+                        lastVisible = now;
+                        stalledFor = 0f;
+                    }
                     break;
             }
             OnStateChanged?.Invoke(next);

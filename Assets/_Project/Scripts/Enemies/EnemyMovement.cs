@@ -1,3 +1,5 @@
+using System;
+using Padik.Safezones;
 using UnityEngine;
 
 namespace Padik.Enemies
@@ -9,17 +11,21 @@ namespace Padik.Enemies
         [SerializeField] private CharacterController body;
         [SerializeField] private Vector3 areaOffset = new(0f, 0.5f, 0f);
         [SerializeField] private Vector3 areaSize = new(5f, 3f, 12f);
-        [SerializeField, Min(0.1f)] private float pushDeceleration = 16f;
+        [SerializeField] private Safezone[] safezones = Array.Empty<Safezone>();
 
         private Transform root;
         private Bounds area;
         private float fallSpeed;
         private Vector3 pushVelocity;
+        private EnemyGroup group;
 
         public Vector3 SpawnPosition { get; private set; }
         public Quaternion SpawnRotation { get; private set; }
         public Bounds PursuitArea => area;
         public bool AtSpawn => HorizontalOffset(SpawnPosition).sqrMagnitude <= 0.09f;
+        internal Vector3 Position => root.position;
+        internal float BodyRadius { get; private set; }
+        internal float BodyHeight { get; private set; }
 
         private void Awake()
         {
@@ -27,7 +33,11 @@ namespace Padik.Enemies
             SpawnPosition = root.position;
             SpawnRotation = root.rotation;
             area = new Bounds(SpawnPosition + areaOffset, areaSize);
+            BodyRadius = body.radius + body.skinWidth;
+            BodyHeight = body.height;
         }
+
+        internal void SetGroup(EnemyGroup enemyGroup) => group = enemyGroup;
 
         public bool Contains(Vector3 ground)
         {
@@ -56,10 +66,6 @@ namespace Padik.Enemies
             Vector3 horizontal = Vector3.zero;
             if (destination is { } point)
             {
-                Vector3 min = area.min;
-                Vector3 max = area.max;
-                point.x = Mathf.Clamp(point.x, min.x, max.x);
-                point.z = Mathf.Clamp(point.z, min.z, max.z);
                 Vector3 offset = HorizontalOffset(point);
                 if (offset.sqrMagnitude > 0.001f)
                 {
@@ -68,25 +74,45 @@ namespace Padik.Enemies
                 }
             }
 
+            Vector3 step = horizontal + pushVelocity * deltaTime;
+            pushVelocity = Vector3.MoveTowards(pushVelocity, Vector3.zero, config.KnockbackDeceleration * deltaTime);
+            if (step.sqrMagnitude > 0f)
+            {
+                if (group != null)
+                    step = group.SeparateStep(this, start, step);
+
+                Vector3 end = start + step;
+                Vector3 min = area.min;
+                Vector3 max = area.max;
+                // An actor just outside the bounds can retreat at its normal step speed.
+                end.x = Mathf.Clamp(end.x, Mathf.Min(start.x, min.x), Mathf.Max(start.x, max.x));
+                end.z = Mathf.Clamp(end.z, Mathf.Min(start.z, min.z), Mathf.Max(start.z, max.z));
+                step = end - start;
+
+                foreach (Safezone safezone in safezones)
+                {
+                    if (safezone == null || !safezone.BlocksEnemyStep(start, step, BodyRadius))
+                        continue;
+
+                    step = Vector3.zero;
+                    pushVelocity = Vector3.zero;
+                    break;
+                }
+            }
+
             fallSpeed = body.isGrounded ? -2f : fallSpeed + Physics.gravity.y * deltaTime;
-            Vector3 push = pushVelocity * deltaTime;
-            pushVelocity = Vector3.MoveTowards(
-                pushVelocity, Vector3.zero, pushDeceleration * deltaTime);
-            
-            CollisionFlags collisions = body.Move(
-                horizontal + push + Vector3.up * (fallSpeed * deltaTime));
-            
+            CollisionFlags collisions = body.Move(step + Vector3.up * (fallSpeed * deltaTime));
             if ((collisions & CollisionFlags.Sides) != 0)
                 pushVelocity = Vector3.zero;
-            
+
             return horizontal.sqrMagnitude > 0f ? Vector3.Dot(HorizontalOffset(start), -horizontal.normalized) : 0f;
         }
-        
+
         public void ApplyKnockback(Vector3 direction, float speed)
         {
             direction.y = 0f;
 
-            if (speed > 0f && direction.sqrMagnitude > 0.0001f)
+            if (float.IsFinite(speed) && speed > 0f && direction.sqrMagnitude > 0.0001f)
                 pushVelocity = direction.normalized * speed;
         }
 

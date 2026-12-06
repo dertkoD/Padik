@@ -190,10 +190,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Padik.Runtime::Padik.Inventory.BottleProjectile
   body: {fileID: -3577103450216574141}
   bottleCollider: {fileID: 1895493026677511496}
-  lifetime: 4
+  config: {fileID: 11400000, guid: f0a9f0174d86d734ea0a4e32bfc7de43, type: 2}
   breakEffect: {fileID: 3225006951998660932, guid: ea10884baff79c444806835921878476, type: 3}
-  hitDamage: 4
-  stunDuration: 2
 --- !u!1 &2885624377630481182
 GameObject:
   m_ObjectHideFlags: 0

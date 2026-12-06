@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using Padik.Energy;
 using Padik.Player;
 using TMPro;
 using UnityEngine;
@@ -11,6 +13,7 @@ namespace Padik.Interaction
     public sealed class DialoguePanel : MonoBehaviour
     {
         [SerializeField] private PlayerInputReader gameplayInput;
+        [SerializeField] private PlayerEnergy energy;
         [SerializeField] private GameObject panelRoot;
         [SerializeField] private TMP_Text speakerLabel;
         [SerializeField] private TMP_Text lineLabel;
@@ -30,15 +33,24 @@ namespace Padik.Interaction
         private CursorLockMode previousCursorLock;
         
         public bool IsOpen => dialogue != null;
+        public event Action OnClosed;
 
         private void Awake()
         {
             panelRoot.SetActive(false);
         }
 
+        private void OnEnable() => energy.OnEnergyDepleted += CloseOnDefeat;
+
+        private void OnDisable()
+        {
+            energy.OnEnergyDepleted -= CloseOnDefeat;
+            Close();
+        }
+
         public void Open(DialogueDefinition definition)
         {
-            if (IsOpen || definition == null || definition.GetLine(0) == null)
+            if (handledFrame == Time.frameCount || IsOpen || energy.IsDepleted || definition == null || definition.GetLine(0) == null)
                 return;
             
             dialogue = definition;
@@ -181,21 +193,24 @@ namespace Padik.Interaction
             destinations.Clear();
         }
 
+        private void CloseOnDefeat() => Close();
+
         private void Close()
         {
             if (!IsOpen)
                 return;
             
+            handledFrame = Time.frameCount;
             dialogue = null;
             ClearAnswers();
             panelRoot.SetActive(false);
             
             Cursor.lockState = previousCursorLock;
             Cursor.visible = cursorWasVisible;
-            gameplayInput.enabled = gameplayInputWasEnabled;
+            if (!energy.IsDepleted)
+                gameplayInput.enabled = gameplayInputWasEnabled;
+            OnClosed?.Invoke();
         }
-
-        private void OnDisable() => Close();
         
             
         

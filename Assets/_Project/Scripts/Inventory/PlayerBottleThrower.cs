@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using Padik.Combat;
 
@@ -10,7 +9,7 @@ namespace Padik.Inventory
         [SerializeField] private Transform bottleHoldPoint;
         [SerializeField] private Camera aimCamera;
         [SerializeField] private Collider playerCollider;
-        [SerializeField, Min(0.1f)] private float throwSpeed = 22f;
+        [SerializeField] private BeerCombatConfig config;
         [SerializeField] private DamageableRegistry damageables;
         [SerializeField] private PlayerBurp burp;
         
@@ -20,7 +19,7 @@ namespace Padik.Inventory
         {
             if (!isActiveAndEnabled || heldBottle != null ||
                 bottlePrefab == null || bottleHoldPoint == null ||
-                aimCamera == null || playerCollider == null
+                aimCamera == null || playerCollider == null || config == null
                 || (burp != null && burp.IsPending))
                 return false;
             
@@ -38,7 +37,7 @@ namespace Padik.Inventory
 
             BottleProjectile bottle = heldBottle;
             heldBottle = null;
-            bottle.Launch( aimCamera.transform.forward * throwSpeed, playerCollider, damageables);
+            bottle.Launch(aimCamera.transform.forward * config.ThrowSpeed, playerCollider, damageables);
             burp?.StartCountdown();
             return true;
         }

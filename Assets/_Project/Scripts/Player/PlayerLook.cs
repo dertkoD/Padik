@@ -38,7 +38,7 @@ namespace Padik.Player
 
         private void OnApplicationFocus(bool hasFocus)
         {
-            if (hasFocus && isActiveAndEnabled)
+            if (hasFocus && isActiveAndEnabled && input.isActiveAndEnabled)
                 LockCursor();
         }
 

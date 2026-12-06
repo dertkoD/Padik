@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Padik.UI
 {
-    public enum EnemySpriteState { Idle, Moving, AttackWindup, Attacking, Blocking, Hit, Stunned, Defeated, Alert, Recovery }
+    public enum EnemySpriteState { Idle, Moving, AttackWindup, Attacking, Blocking, Hit, Stunned, Defeated, Alert, Recovery, WaitingForAttack }
 
     [DisallowMultipleComponent]
     public sealed class EnemySpriteView : MonoBehaviour
@@ -36,6 +36,7 @@ namespace Padik.UI
         private Transform spritePose;
         private Vector3 uprightPosition;
         private Vector3 uprightScale;
+        private Color waitingTint;
 
         private void Awake()
         {
@@ -47,12 +48,16 @@ namespace Padik.UI
         private void OnEnable() => Render(baseState);
         private void OnDisable() => StopReaction();
 
-        public void SetState(EnemySpriteState state)
+        public void SetState(EnemySpriteState state) => SetState(state, default);
+
+        internal void SetState(EnemySpriteState state, Color tint)
         {
             if (state == baseState)
                 return;
 
             baseState = state;
+            if (state == EnemySpriteState.WaitingForAttack)
+                waitingTint = tint;
             if (state == EnemySpriteState.Defeated)
                 StopReaction();
 
@@ -107,6 +112,7 @@ namespace Padik.UI
                 EnemySpriteState.Defeated => defeated,
                 EnemySpriteState.Alert => alert,
                 EnemySpriteState.Recovery => recovery,
+                EnemySpriteState.WaitingForAttack => new Appearance { Sprite = idle.Sprite, Tint = waitingTint },
                 _ => idle
             };
 

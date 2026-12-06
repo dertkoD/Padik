@@ -4103,6 +4103,7 @@ GameObject:
   - component: {fileID: 6165319474385123521}
   - component: {fileID: 6707933932496587378}
   - component: {fileID: 4443577734174367524}
+  - component: {fileID: 6715127492430256553}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -4326,8 +4327,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Padik.Runtime::Padik.Inventory.PlayerItemUser
   inventory: {fileID: 3799685998912267147}
   energy: {fileID: 1468769861230164328}
-  beerItem: {fileID: 0}
-  bottleThrower: {fileID: 0}
+  beerItem: {fileID: 11400000, guid: 6b643a4576b347742a5072d18d11721b, type: 2}
+  bottleThrower: {fileID: 4443577734174367524}
 --- !u!114 &280278158613604272
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4392,7 +4393,7 @@ MonoBehaviour:
   energy: {fileID: 1468769861230164328}
   hitDetector: {fileID: 7252434253425187817}
   playerBlock: {fileID: 3144846136498453928}
-  bottleThrower: {fileID: 0}
+  bottleThrower: {fileID: 4443577734174367524}
 --- !u!114 &3144846136498453928
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4422,6 +4423,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Padik.Runtime::Padik.Combat.PlayerDamageReceiver
   energy: {fileID: 1468769861230164328}
   playerBlock: {fileID: 3144846136498453928}
+  safezone: {fileID: 0}
 --- !u!114 &6165319474385123521
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4464,11 +4466,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ecec9e6f16928b47838535101bd7d83, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Padik.Runtime::Padik.Inventory.PlayerBottleThrower
-  bottlePrefab: {fileID: 0}
-  bottleHoldPoint: {fileID: 0}
-  aimCamera: {fileID: 0}
-  playerCollider: {fileID: 0}
-  throwSpeed: 22
+  bottlePrefab: {fileID: 6263562328272218292, guid: 6b932b2b6540876469ff921b2c8dc201, type: 3}
+  bottleHoldPoint: {fileID: 2853244096396771889}
+  aimCamera: {fileID: 5154847454183548839}
+  playerCollider: {fileID: 8604339750513734662}
+  config: {fileID: 11400000, guid: f0a9f0174d86d734ea0a4e32bfc7de43, type: 2}
+  damageables: {fileID: 1576512378722114025}
+  burp: {fileID: 6715127492430256553}
+--- !u!114 &6715127492430256553
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5044319228636556357}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3af9012a4a2ff9946a70c97f43fca773, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Padik.Runtime::Padik.Inventory.PlayerBurp
+  energy: {fileID: 1468769861230164328}
+  playerBody: {fileID: 8604339750513734662}
+  damageables: {fileID: 1576512378722114025}
+  audioSource: {fileID: 0}
+  burpSound: {fileID: 0}
+  config: {fileID: 11400000, guid: f0a9f0174d86d734ea0a4e32bfc7de43, type: 2}
 --- !u!1 &5219582221065060338
 GameObject:
   m_ObjectHideFlags: 0

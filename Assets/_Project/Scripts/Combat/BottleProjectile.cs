@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using Padik.Combat;
 
@@ -8,10 +7,8 @@ namespace Padik.Inventory
     {
         [SerializeField] private Rigidbody body;
         [SerializeField] private Collider bottleCollider;
-        [SerializeField, Min(0.1f)] private float lifetime = 4f;
+        [SerializeField] private BeerCombatConfig config;
         [SerializeField] private GameObject breakEffect;
-        [SerializeField, Min(0.1f)] private float hitDamage = 4f;
-        [SerializeField, Min(0f)] private float stunDuration = 0.3f;
         
         private bool launched;
         private DamageableRegistry damageables;
@@ -46,7 +43,7 @@ namespace Padik.Inventory
             body.linearVelocity = velocity;
             body.angularVelocity = transform.right * 8f;
             
-            Destroy(gameObject, lifetime);
+            Destroy(gameObject, config.BottleLifetime);
         }
 
         private void OnCollisionEnter(Collision collision)
@@ -64,8 +61,8 @@ namespace Padik.Inventory
                     damageables.TryResolve(collision.collider, out var target))
                 {
                     target.ReceiveDamage(new DamageInfo(
-                        hitDamage, AttackType.Light, throwOrigin, hit.point,
-                        throwDirection, false, damageSource, stunDuration));
+                        config.DirectDamage, AttackType.Light, throwOrigin, hit.point,
+                        throwDirection, false, damageSource, config.DirectStunDuration));
                 }
 
                 if (breakEffect != null)

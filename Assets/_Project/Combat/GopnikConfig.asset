@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Padik.Runtime::Padik.Enemies.EnemyConfig
   <MaxHealth>k__BackingField: 30
   <MovementSpeed>k__BackingField: 7
+  <KnockbackDeceleration>k__BackingField: 16
   <DetectionDistance>k__BackingField: 20
   <FieldOfView>k__BackingField: 120
   <DetectionInterval>k__BackingField: 0.15

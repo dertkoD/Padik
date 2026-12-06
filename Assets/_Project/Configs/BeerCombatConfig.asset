@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8df8b5943930d64e912b7859fc63f96, type: 3}
+  m_Name: BeerCombatConfig
+  m_EditorClassIdentifier: Padik.Runtime::Padik.Inventory.BeerCombatConfig
+  <ThrowSpeed>k__BackingField: 22
+  <BottleLifetime>k__BackingField: 4
+  <DirectDamage>k__BackingField: 4
+  <DirectStunDuration>k__BackingField: 2
+  <BurpDelay>k__BackingField: 0.5
+  <BurpRadius>k__BackingField: 6
+  <BurpVerticalRange>k__BackingField: 2.5
+  <BurpStunDuration>k__BackingField: 3
+  <BurpPushSpeed>k__BackingField: 18

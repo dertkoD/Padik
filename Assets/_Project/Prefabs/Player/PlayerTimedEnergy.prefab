@@ -89,9 +89,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Padik.Runtime::Padik.Energy.EnergyAutoDrain
   energy: {fileID: 8742822465361179089}
-  drainAmount: 1
-  drainInterval: 2
-  enabledAtRunStart: 1
+  config: {fileID: 11400000, guid: 3b8425759f359f2418b70ea244cec11a, type: 2}
 --- !u!114 &3151118882887024180
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -106,6 +104,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Padik.Runtime::Padik.Energy.EnergyAutoDrainDebugDisplay
   autoDrain: {fileID: 521500562773147528}
   mailbox: {fileID: 0}
+  deathzone: {fileID: 0}
 --- !u!114 &8742822465361179089 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1468769861230164328, guid: 88f1388ab4cd41741a69ba6d97d69801, type: 3}

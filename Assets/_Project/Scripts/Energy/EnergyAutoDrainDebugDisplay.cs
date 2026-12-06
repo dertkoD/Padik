@@ -1,3 +1,4 @@
+using Padik.Deathzone;
 using Padik.Interaction;
 using UnityEngine;
 
@@ -8,10 +9,11 @@ namespace Padik.Energy
     {
         [SerializeField] private EnergyAutoDrain autoDrain;
         [SerializeField] private MailboxInteractionProbe mailbox;
+        [SerializeField] private DeathzoneController deathzone;
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
-        private static readonly Rect Panel = new(12f, 78f, 245f, 100f);
-        private static readonly Rect Label = new(22f, 86f, 225f, 84f);
+        private static readonly Rect Panel = new(12f, 78f, 245f, 150f);
+        private static readonly Rect Label = new(22f, 86f, 225f, 134f);
         private readonly GUIContent content = new();
         private double nextRefresh;
 
@@ -34,6 +36,9 @@ namespace Padik.Energy
                     + $"\nDrain interval: {autoDrain.DrainInterval:0.##} s\nNext drain: {nextDrain}";
                 if (mailbox != null)
                     content.text += $"\nMailbox searches: {mailbox.InteractionCount}";
+                if (deathzone != null)
+                    content.text += $"\nDeathzone active: {deathzone.IsActive}\nCurrent checkpoint: {deathzone.CurrentCheckpoint}"
+                        + $"\nHighest checkpoint reached: {deathzone.HighestCheckpointReached}";
             }
 
             GUI.Box(Panel, GUIContent.none);

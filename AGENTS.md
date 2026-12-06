@@ -8,6 +8,14 @@
 - Prefer straightforward code and Inspector-tunable gameplay values. Verify compilation and test functionality in Unity after each task.
 - Do not commit or push changes without the user's approval.
 
+## Gameplay configuration
+
+- Store new tunable gameplay balance parameters in the relevant ScriptableObject configuration.
+- Add clear English tooltips to configuration fields.
+- Update `Documentation/GameplayConfigs.md` when adding or changing a gameplay configuration.
+- Keep mutable runtime state outside ScriptableObjects.
+- Use a single source of truth for each configuration value.
+
 ## Runtime performance
 
 - Gameplay code requires the project owner's explicit approval to use `GetComponent`, `TryGetComponent`, `GetComponents` or their parent/child variants, including `GetComponentInChildren` and `GetComponentInParent`.

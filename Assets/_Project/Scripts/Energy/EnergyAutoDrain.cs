@@ -6,14 +6,8 @@ namespace Padik.Energy
     [DisallowMultipleComponent]
     public sealed class EnergyAutoDrain : MonoBehaviour
     {
-        private const float DefaultAmount = 1f;
-        private const float DefaultInterval = 2f;
-        private const float MinimumInterval = 0.01f;
-
         [SerializeField] private PlayerEnergy energy;
-        [SerializeField, Min(0f)] private float drainAmount = DefaultAmount;
-        [SerializeField, Min(MinimumInterval)] private float drainInterval = DefaultInterval;
-        [SerializeField] private bool enabledAtRunStart = true;
+        [SerializeField] private EnergyAutoDrainConfig config;
 
         private bool enabledForRun;
         private double remaining;
@@ -43,9 +37,9 @@ namespace Padik.Energy
 
         private void ResetRun()
         {
-            DrainAmount = float.IsFinite(drainAmount) ? Mathf.Max(0f, drainAmount) : DefaultAmount;
-            DrainInterval = float.IsFinite(drainInterval) ? Mathf.Max(MinimumInterval, drainInterval) : DefaultInterval;
-            enabledForRun = enabledAtRunStart;
+            DrainAmount = config.DrainAmount;
+            DrainInterval = config.DrainInterval;
+            enabledForRun = config.EnabledAtRunStart;
             remaining = DrainInterval;
         }
 

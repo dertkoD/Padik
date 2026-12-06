@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using Padik.Energy;
+using Padik.Safezones;
 using UnityEngine;
 
 namespace Padik.Deathzone
@@ -9,31 +11,28 @@ namespace Padik.Deathzone
         [SerializeField] private PlayerEnergy energy;
         [SerializeField] private Collider playerCollider;
         [SerializeField] private DeathzoneConfig config;
+        [SerializeField] private PlayerSafezone safezone;
 
+        private readonly HashSet<DeathzoneHazard> contacts = new();
         private DeathzoneCheckpoint current;
-        private bool playerProtected;
 
         public bool IsActive => current != null;
         public int CurrentCheckpoint => IsActive ? current.Index : 0;
         public int HighestCheckpointReached { get; private set; }
 
-        private void OnEnable() => energy.OnRunStarted += ResetProgress;
+        private void OnEnable()
+        {
+            energy.OnRunStarted += ResetProgress;
+            if (safezone != null)
+                safezone.OnDeathzoneProtectionChanged += RecheckContacts;
+        }
 
         private void OnDisable()
         {
             energy.OnRunStarted -= ResetProgress;
+            if (safezone != null)
+                safezone.OnDeathzoneProtectionChanged -= RecheckContacts;
             ResetProgress();
-        }
-
-        /// <summary>Suspends lethal contacts while retaining the active boundary and its progress.</summary>
-        public void SetPlayerProtected(bool isProtected)
-        {
-            if (playerProtected == isProtected)
-                return;
-
-            playerProtected = isProtected;
-            if (current != null)
-                current.SetHazardsEnabled(!playerProtected);
         }
 
         internal void Reach(DeathzoneCheckpoint checkpoint, Collider other)
@@ -42,27 +41,57 @@ namespace Padik.Deathzone
                 return;
 
             if (current != null)
-                current.SetActive(false, false, config);
+                current.SetActive(false, config);
 
+            contacts.Clear();
             current = checkpoint;
             HighestCheckpointReached = checkpoint.Index;
-            current.SetActive(true, !playerProtected, config);
+            current.SetActive(true, config);
         }
 
-        internal void Contact(DeathzoneCheckpoint checkpoint, Collider other)
+        internal void Contact(DeathzoneCheckpoint checkpoint, DeathzoneHazard hazard, Collider other)
         {
-            if (checkpoint == current && other == playerCollider && !playerProtected && !energy.IsDepleted)
+            if (other != playerCollider || checkpoint != current || energy.IsDepleted)
+                return;
+
+            if (hazard.AllowsSafezoneShelter && safezone != null && safezone.ProtectsFromDeathzoneAtPlayer())
+            {
+                contacts.Add(hazard);
+                return;
+            }
+
+            energy.Drain(energy.CurrentEnergy);
+        }
+
+        internal void Exit(DeathzoneHazard hazard, Collider other)
+        {
+            if (other == playerCollider)
+                contacts.Remove(hazard);
+        }
+
+        private void RecheckContacts()
+        {
+            if (contacts.Count == 0 || !isActiveAndEnabled || energy.IsDepleted || safezone.ProtectsFromDeathzoneAtPlayer())
+                return;
+
+            foreach (DeathzoneHazard hazard in contacts)
+            {
+                if (!hazard.Overlaps(playerCollider))
+                    continue;
+
                 energy.Drain(energy.CurrentEnergy);
+                return;
+            }
         }
 
         private void ResetProgress()
         {
             if (current != null)
-                current.SetActive(false, false, config);
+                current.SetActive(false, config);
 
             current = null;
             HighestCheckpointReached = 0;
-            playerProtected = false;
+            contacts.Clear();
         }
     }
 }

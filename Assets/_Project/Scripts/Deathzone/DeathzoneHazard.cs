@@ -7,7 +7,14 @@ namespace Padik.Deathzone
     {
         [SerializeField] private DeathzoneController controller;
         [SerializeField] private DeathzoneCheckpoint checkpoint;
+        [SerializeField] private Collider volume;
+        [SerializeField] private bool allowsSafezoneShelter;
 
-        private void OnTriggerEnter(Collider other) => controller.Contact(checkpoint, other);
+        internal bool AllowsSafezoneShelter => allowsSafezoneShelter;
+
+        internal bool Overlaps(Collider other) => isActiveAndEnabled && volume.bounds.Intersects(other.bounds);
+
+        private void OnTriggerEnter(Collider other) => controller.Contact(checkpoint, this, other);
+        private void OnTriggerExit(Collider other) => controller.Exit(this, other);
     }
 }

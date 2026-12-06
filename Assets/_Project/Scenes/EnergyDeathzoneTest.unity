@@ -390,8 +390,8 @@ Transform:
   m_GameObject: {fileID: 125529107}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 2.2200012, z: 0}
-  m_LocalScale: {x: 5.5262938, y: 4.6, z: 0.14}
+  m_LocalPosition: {x: -0.0000019073486, y: 7.5, z: -0.00000047683716}
+  m_LocalScale: {x: 6.2, y: 15.5, z: 0.14}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 786956867}
@@ -480,8 +480,8 @@ Transform:
   m_GameObject: {fileID: 194459529}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 13.796335, y: 50.70372, z: -0.0000021457672}
-  m_LocalScale: {x: 5.5262976, y: 4.6, z: 0.14}
+  m_LocalPosition: {x: 13.796335, y: 56.23372, z: -0.0000021457672}
+  m_LocalScale: {x: 6.95, y: 16, z: 0.14}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1449622405}
@@ -534,6 +534,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Padik.Runtime::Padik.Deathzone.DeathzoneHazard
   controller: {fileID: 346628249}
   checkpoint: {fileID: 1297837678}
+  volume: {fileID: 198711213}
+  allowsSafezoneShelter: 1
 --- !u!54 &198711212
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -751,6 +753,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Padik.Runtime::Padik.Deathzone.DeathzoneHazard
   controller: {fileID: 346628249}
   checkpoint: {fileID: 680218890}
+  volume: {fileID: 213490023}
+  allowsSafezoneShelter: 1
 --- !u!54 &213490022
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1121,8 +1125,8 @@ Transform:
   m_GameObject: {fileID: 328325932}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 2.2200012, z: 0}
-  m_LocalScale: {x: 5.5262976, y: 4.6, z: 0.14}
+  m_LocalPosition: {x: -0.0000019073486, y: 5.5250015, z: 0}
+  m_LocalScale: {x: 6, y: 11.55, z: 0.14}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1040048412}
@@ -1159,6 +1163,7 @@ MonoBehaviour:
   energy: {fileID: 8245284404894558321}
   playerCollider: {fileID: 8245284404894558314}
   config: {fileID: 11400000, guid: 804b360b37fd9c445ad760a5f883b5e5, type: 2}
+  safezone: {fileID: 8245284404894558337}
 --- !u!4 &346628250
 Transform:
   m_ObjectHideFlags: 0
@@ -1341,7 +1346,7 @@ Transform:
   m_GameObject: {fileID: 374702765}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 13.796335, y: 50.70372, z: -0.0000021457672}
+  m_LocalPosition: {x: 13.796335, y: 56.23372, z: -0.0000021457672}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1361,6 +1366,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Padik.Runtime::Padik.Deathzone.DeathzoneHazard
   controller: {fileID: 346628249}
   checkpoint: {fileID: 680218890}
+  volume: {fileID: 374702769}
+  allowsSafezoneShelter: 0
 --- !u!54 &374702768
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1407,7 +1414,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 6.246298, y: 4.76, z: 0.24000001}
+  m_Size: {x: 6.95, y: 16, z: 0.14}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &410087039
 GameObject:
@@ -1704,7 +1711,7 @@ Transform:
   m_GameObject: {fileID: 579437179}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 2.2200012, z: 0}
+  m_LocalPosition: {x: -0.0000019073486, y: 5.5250015, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1724,6 +1731,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Padik.Runtime::Padik.Deathzone.DeathzoneHazard
   controller: {fileID: 346628249}
   checkpoint: {fileID: 363701440}
+  volume: {fileID: 579437183}
+  allowsSafezoneShelter: 0
 --- !u!54 &579437182
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1770,7 +1779,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 6.246296, y: 4.76, z: 0.24000001}
+  m_Size: {x: 6, y: 11.55, z: 0.14}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &580143267
 PrefabInstance:
@@ -2004,8 +2013,8 @@ Transform:
   m_GameObject: {fileID: 656233043}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 2.2200012, z: 0}
-  m_LocalScale: {x: 5.5262938, y: 4.6, z: 0.14}
+  m_LocalPosition: {x: -0.0000019073486, y: 5.5250015, z: -0.0000009536743}
+  m_LocalScale: {x: 6.1, y: 11.55, z: 0.14}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8412223}
@@ -2992,8 +3001,8 @@ Transform:
   m_GameObject: {fileID: 1050140226}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 2.2200012, z: 0}
-  m_LocalScale: {x: 5.5262957, y: 4.6, z: 0.14}
+  m_LocalPosition: {x: -0.0000019073486, y: 5.5250015, z: 0}
+  m_LocalScale: {x: 6, y: 11.55, z: 0.14}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 682229748}
@@ -3299,6 +3308,83 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1163758841}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &1187645150
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2128863365}
+    m_Modifications:
+    - target: {fileID: 641121354639937058, guid: c4b485d35cc08ed42ac2e3fb716a11e5, type: 3}
+      propertyPath: targetCamera
+      value: 
+      objectReference: {fileID: 1817984585}
+    - target: {fileID: 2479348866316585866, guid: c4b485d35cc08ed42ac2e3fb716a11e5, type: 3}
+      propertyPath: m_Name
+      value: SafezoneCat
+      objectReference: {fileID: 0}
+    - target: {fileID: 5651891988735774205, guid: c4b485d35cc08ed42ac2e3fb716a11e5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.85999995
+      objectReference: {fileID: 0}
+    - target: {fileID: 5651891988735774205, guid: c4b485d35cc08ed42ac2e3fb716a11e5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5651891988735774205, guid: c4b485d35cc08ed42ac2e3fb716a11e5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5651891988735774205, guid: c4b485d35cc08ed42ac2e3fb716a11e5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5651891988735774205, guid: c4b485d35cc08ed42ac2e3fb716a11e5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5651891988735774205, guid: c4b485d35cc08ed42ac2e3fb716a11e5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5651891988735774205, guid: c4b485d35cc08ed42ac2e3fb716a11e5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5651891988735774205, guid: c4b485d35cc08ed42ac2e3fb716a11e5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5651891988735774205, guid: c4b485d35cc08ed42ac2e3fb716a11e5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5651891988735774205, guid: c4b485d35cc08ed42ac2e3fb716a11e5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c4b485d35cc08ed42ac2e3fb716a11e5, type: 3}
+--- !u!114 &1187645151 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8657265729441136837, guid: c4b485d35cc08ed42ac2e3fb716a11e5, type: 3}
+  m_PrefabInstance: {fileID: 1187645150}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29fa2be98301c5e4380d75d33a0228b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Padik.Runtime::Padik.Safezones.SafezoneMarker
+--- !u!4 &1187645152 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5651891988735774205, guid: c4b485d35cc08ed42ac2e3fb716a11e5, type: 3}
+  m_PrefabInstance: {fileID: 1187645150}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1269724891
 GameObject:
   m_ObjectHideFlags: 0
@@ -3327,7 +3413,7 @@ Transform:
   m_GameObject: {fileID: 1269724891}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 2.2200012, z: 0}
+  m_LocalPosition: {x: -0.0000019073486, y: 5.5250015, z: -0.0000009536743}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3347,6 +3433,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Padik.Runtime::Padik.Deathzone.DeathzoneHazard
   controller: {fileID: 346628249}
   checkpoint: {fileID: 1297837678}
+  volume: {fileID: 1269724895}
+  allowsSafezoneShelter: 0
 --- !u!54 &1269724894
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -3393,7 +3481,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 6.246294, y: 4.76, z: 0.24000001}
+  m_Size: {x: 6.1, y: 11.55, z: 0.14}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &1292496228
 PrefabInstance:
@@ -3730,6 +3818,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Padik.Runtime::Padik.Deathzone.DeathzoneHazard
   controller: {fileID: 346628249}
   checkpoint: {fileID: 363701440}
+  volume: {fileID: 1337500242}
+  allowsSafezoneShelter: 1
 --- !u!54 &1337500241
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -4283,7 +4373,7 @@ Transform:
   m_GameObject: {fileID: 1516007506}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 2.2200012, z: 0}
+  m_LocalPosition: {x: -0.0000019073486, y: 5.5250015, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4303,6 +4393,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Padik.Runtime::Padik.Deathzone.DeathzoneHazard
   controller: {fileID: 346628249}
   checkpoint: {fileID: 1509939391}
+  volume: {fileID: 1516007510}
+  allowsSafezoneShelter: 0
 --- !u!54 &1516007509
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -4349,7 +4441,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 6.246298, y: 4.76, z: 0.24000001}
+  m_Size: {x: 6, y: 11.55, z: 0.14}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1592262678
 GameObject:
@@ -4441,6 +4533,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1040048412}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1593454536 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3114139366239888636, guid: 774986c7f927c5748ad6e3a885057a1a, type: 3}
+  m_PrefabInstance: {fileID: 8245284404894558306}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1625473640
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4686,7 +4783,7 @@ Transform:
   m_GameObject: {fileID: 1761170959}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 2.2200012, z: 0}
+  m_LocalPosition: {x: -0.0000019073486, y: 7.5, z: -0.00000047683716}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4706,6 +4803,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Padik.Runtime::Padik.Deathzone.DeathzoneHazard
   controller: {fileID: 346628249}
   checkpoint: {fileID: 303536816}
+  volume: {fileID: 1761170963}
+  allowsSafezoneShelter: 0
 --- !u!54 &1761170962
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -4752,7 +4851,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 6.246294, y: 4.76, z: 0.24000001}
+  m_Size: {x: 6.2, y: 15.5, z: 0.14}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &1763574239
 PrefabInstance:
@@ -4762,6 +4861,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2732359120330296656, guid: 4aff73c8d26da8f478f3cd4fd4795034, type: 3}
+      propertyPath: safezones.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2732359120330296656, guid: 4aff73c8d26da8f478f3cd4fd4795034, type: 3}
+      propertyPath: 'safezones.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2128863363}
     - target: {fileID: 4828657799964550712, guid: 4aff73c8d26da8f478f3cd4fd4795034, type: 3}
       propertyPath: m_Name
       value: Gopnik
@@ -4960,7 +5067,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3468333025748288203, guid: 774986c7f927c5748ad6e3a885057a1a, type: 3}
   m_PrefabInstance: {fileID: 8245284404894558306}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1593454536}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ca897c0317f95664291742e14aabd5d3, type: 3}
@@ -5503,6 +5610,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Padik.Runtime::Padik.Deathzone.DeathzoneHazard
   controller: {fileID: 346628249}
   checkpoint: {fileID: 1509939391}
+  volume: {fileID: 2088986795}
+  allowsSafezoneShelter: 1
 --- !u!54 &2088986794
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -5619,6 +5728,76 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 9.894056, y: 1, z: 5.446293}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &2128863362
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2128863365}
+  - component: {fileID: 2128863364}
+  - component: {fileID: 2128863363}
+  m_Layer: 0
+  m_Name: Safezone - East landing
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2128863363
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2128863362}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d98a128b9c1e8947b3243ae0d4cdf4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Padik.Runtime::Padik.Safezones.Safezone
+  volume: {fileID: 2128863364}
+  config: {fileID: 11400000, guid: 6097fbd7809a1e640a37d3e624f6a75c, type: 2}
+  marker: {fileID: 1187645151}
+--- !u!65 &2128863364
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2128863362}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 4.4, y: 4.4, z: 4.4}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!4 &2128863365
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2128863362}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.1, y: -64.10635, z: -14.03}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1187645152}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2141662741
 GameObject:
   m_ObjectHideFlags: 0
@@ -5667,6 +5846,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Padik.Runtime::Padik.Deathzone.DeathzoneHazard
   controller: {fileID: 346628249}
   checkpoint: {fileID: 303536816}
+  volume: {fileID: 2141662745}
+  allowsSafezoneShelter: 1
 --- !u!54 &2141662744
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -5766,9 +5947,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 411280808}
     - target: {fileID: 3151118882887024180, guid: 774986c7f927c5748ad6e3a885057a1a, type: 3}
+      propertyPath: safezone
+      value: 
+      objectReference: {fileID: 8245284404894558337}
+    - target: {fileID: 3151118882887024180, guid: 774986c7f927c5748ad6e3a885057a1a, type: 3}
       propertyPath: deathzone
       value: 
       objectReference: {fileID: 346628249}
+    - target: {fileID: 3200942620050608590, guid: 774986c7f927c5748ad6e3a885057a1a, type: 3}
+      propertyPath: safezone
+      value: 
+      objectReference: {fileID: 8245284404894558337}
     - target: {fileID: 4242058282758248075, guid: 774986c7f927c5748ad6e3a885057a1a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 14.41
@@ -5816,14 +6005,17 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3114139366239888636, guid: 774986c7f927c5748ad6e3a885057a1a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8245284404894558337}
   m_SourcePrefab: {fileID: 100100000, guid: 774986c7f927c5748ad6e3a885057a1a, type: 3}
 --- !u!114 &8245284404894558307 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1684224731240590931, guid: 774986c7f927c5748ad6e3a885057a1a, type: 3}
   m_PrefabInstance: {fileID: 8245284404894558306}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1593454536}
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ef813343700f1cf4fb773b78c790d219, type: 3}
@@ -5834,7 +6026,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6362878117899909439, guid: 774986c7f927c5748ad6e3a885057a1a, type: 3}
   m_PrefabInstance: {fileID: 8245284404894558306}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1593454536}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9c1af0c098df8704da59ceff7cd6592c, type: 3}
@@ -5845,7 +6037,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6860761335951807529, guid: 774986c7f927c5748ad6e3a885057a1a, type: 3}
   m_PrefabInstance: {fileID: 8245284404894558306}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1593454536}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e9539154045013344b5bfb7039f45cbf, type: 3}
@@ -5856,7 +6048,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6452975010049223474, guid: 774986c7f927c5748ad6e3a885057a1a, type: 3}
   m_PrefabInstance: {fileID: 8245284404894558306}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1593454536}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2d78360f76c729d4c8396c5e9ef26f09, type: 3}
@@ -5867,7 +6059,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8707223319872065872, guid: 774986c7f927c5748ad6e3a885057a1a, type: 3}
   m_PrefabInstance: {fileID: 8245284404894558306}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1593454536}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9d0a33dfa4c7d3347b8562245f42e428, type: 3}
@@ -5878,7 +6070,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3200942620050608590, guid: 774986c7f927c5748ad6e3a885057a1a, type: 3}
   m_PrefabInstance: {fileID: 8245284404894558306}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1593454536}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 89c3ef45b80a904449bd089936e91763, type: 3}
@@ -5894,12 +6086,52 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8742822465361179089, guid: 774986c7f927c5748ad6e3a885057a1a, type: 3}
   m_PrefabInstance: {fileID: 8245284404894558306}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1593454536}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 732130ac65d4f854cb0c37817c8ba6f4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Padik.Runtime::Padik.Energy.PlayerEnergy
+--- !u!114 &8245284404894558329 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 521500562773147528, guid: 774986c7f927c5748ad6e3a885057a1a, type: 3}
+  m_PrefabInstance: {fileID: 8245284404894558306}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1593454536}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e489718ef91bd7e4d82e4a5ca8e94c9f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Padik.Runtime::Padik.Energy.EnergyAutoDrain
+--- !u!114 &8245284404894558336 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9020006053699945746, guid: 774986c7f927c5748ad6e3a885057a1a, type: 3}
+  m_PrefabInstance: {fileID: 8245284404894558306}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1593454536}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 376a6fcacc5ed664aa5f2c5c46db1d03, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Padik.Player.PlayerMovement
+--- !u!114 &8245284404894558337
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1593454536}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da74077134e3e1741956e5ca04cfb0aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Padik.Runtime::Padik.Safezones.PlayerSafezone
+  energy: {fileID: 8245284404894558321}
+  autoDrain: {fileID: 8245284404894558329}
+  movement: {fileID: 8245284404894558336}
+  body: {fileID: 8245284404894558314}
+  zones:
+  - {fileID: 2128863363}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -5915,3 +6147,4 @@ SceneRoots:
   - {fileID: 2064279079}
   - {fileID: 1763574239}
   - {fileID: 346628250}
+  - {fileID: 2128863365}

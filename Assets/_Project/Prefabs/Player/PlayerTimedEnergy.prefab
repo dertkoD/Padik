@@ -70,6 +70,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5044319228636556357, guid: 88f1388ab4cd41741a69ba6d97d69801, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3151118882887024180}
+    - targetCorrespondingSourceObject: {fileID: 5044319228636556357, guid: 88f1388ab4cd41741a69ba6d97d69801, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4563525947624611067}
   m_SourcePrefab: {fileID: 100100000, guid: 88f1388ab4cd41741a69ba6d97d69801, type: 3}
 --- !u!1 &3114139366239888636 stripped
 GameObject:
@@ -105,6 +108,20 @@ MonoBehaviour:
   autoDrain: {fileID: 521500562773147528}
   mailbox: {fileID: 0}
   deathzone: {fileID: 0}
+  safezone: {fileID: 0}
+--- !u!114 &4563525947624611067
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3114139366239888636}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b7bf1c8a203fdc4fba8aae58d34613e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Padik.Runtime::Padik.Energy.SceneRestartOnDepletion
+  energy: {fileID: 8742822465361179089}
 --- !u!114 &8742822465361179089 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1468769861230164328, guid: 88f1388ab4cd41741a69ba6d97d69801, type: 3}

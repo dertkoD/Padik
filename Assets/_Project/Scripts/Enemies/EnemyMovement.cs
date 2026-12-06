@@ -1,3 +1,5 @@
+using System;
+using Padik.Safezones;
 using UnityEngine;
 
 namespace Padik.Enemies
@@ -9,10 +11,12 @@ namespace Padik.Enemies
         [SerializeField] private CharacterController body;
         [SerializeField] private Vector3 areaOffset = new(0f, 0.5f, 0f);
         [SerializeField] private Vector3 areaSize = new(5f, 3f, 12f);
+        [SerializeField] private Safezone[] safezones = Array.Empty<Safezone>();
 
         private Transform root;
         private Bounds area;
         private float fallSpeed;
+        private float bodyRadius;
 
         public Vector3 SpawnPosition { get; private set; }
         public Quaternion SpawnRotation { get; private set; }
@@ -25,6 +29,7 @@ namespace Padik.Enemies
             SpawnPosition = root.position;
             SpawnRotation = root.rotation;
             area = new Bounds(SpawnPosition + areaOffset, areaSize);
+            bodyRadius = body.radius + body.skinWidth;
         }
 
         public bool Contains(Vector3 ground)
@@ -62,6 +67,14 @@ namespace Padik.Enemies
                 if (offset.sqrMagnitude > 0.001f)
                 {
                     horizontal = Vector3.ClampMagnitude(offset, config.MovementSpeed * deltaTime);
+                    foreach (Safezone safezone in safezones)
+                    {
+                        if (!safezone.BlocksEnemyStep(start, horizontal, bodyRadius))
+                            continue;
+
+                        horizontal = Vector3.zero;
+                        break;
+                    }
                     Face(point);
                 }
             }

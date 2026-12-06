@@ -15,12 +15,10 @@ namespace Padik.Deathzone
 
         private void OnTriggerEnter(Collider other) => controller.Reach(this, other);
 
-        internal void SetActive(bool visible, bool lethal, DeathzoneConfig config)
+        internal void SetActive(bool active, DeathzoneConfig config)
         {
-            view.SetVisible(visible, config);
-            SetHazardsEnabled(lethal);
+            view.SetVisible(active, config);
+            hazards.SetActive(active);
         }
-
-        internal void SetHazardsEnabled(bool enabled) => hazards.SetActive(enabled);
     }
 }

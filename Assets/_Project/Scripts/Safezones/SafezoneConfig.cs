@@ -7,7 +7,7 @@ namespace Padik.Safezones
     {
         [Header("Protection")]
         [SerializeField, Min(0f), Tooltip("Energy units restored once per entry. PlayerEnergy caps the result at its maximum.")]
-        private float energyRestore = 100f;
+         private float energyRestore = 100f;
         [SerializeField, Tooltip("Suspends automatic energy drain while the player is inside this active zone.")]
         private bool suspendAutoDrain = true;
         [SerializeField, Tooltip("Blocks enemy movement into this active zone and protects a player inside it from enemy attacks.")]
@@ -30,7 +30,13 @@ namespace Padik.Safezones
         private float lightRange = 4.5f;
         [SerializeField, Tooltip("Enables soft shadows for the point light. Leave disabled to avoid shadow-rendering cost.")]
         private bool castShadows;
+        
+        [SerializeField, Min(0f)]
+        [Tooltip("Energy restored the first time the player pets this cat.")]
+        private float petEnergyRestore = 25f;
 
+        
+        public float PetEnergyRestore => petEnergyRestore;
         public float EnergyRestore => energyRestore;
         public bool SuspendAutoDrain => suspendAutoDrain;
         public bool ProtectFromEnemies => protectFromEnemies;

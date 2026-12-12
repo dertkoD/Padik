@@ -23,6 +23,7 @@ namespace Padik.Combat
         }
     }
 
+    [DefaultExecutionOrder(20)]
     [DisallowMultipleComponent]
     public sealed class PlayerCombat : MonoBehaviour
     {

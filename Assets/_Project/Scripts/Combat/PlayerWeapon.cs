@@ -8,7 +8,7 @@ namespace Padik.Combat
     public sealed class PlayerWeapon : MonoBehaviour
     {
         [SerializeField] private PlayerHealth health;
-        [SerializeField] private Camera aimCamera;
+        [SerializeField] private Transform aimPivot;
         [SerializeField] private DamageableRegistry damageables;
 
         private BottleProjectile projectile;
@@ -41,11 +41,12 @@ namespace Padik.Combat
             if (Equipped == null || health.IsDead || projectile == null)
                 return false;
 
-            var aim = aimCamera.transform;
+            Vector3 origin = aimPivot.position;
+            Vector3 direction = aimPivot.forward;
             var thrown = projectile;
             var config = Equipped;
             Clear();
-            thrown.Launch(aim.position, aim.forward, Body, damageables, config);
+            thrown.Launch(origin, direction, Body, damageables, config);
             return true;
         }
 

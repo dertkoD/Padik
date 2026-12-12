@@ -1,10 +1,12 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
 
 namespace Padik.Player
 {
+    [DefaultExecutionOrder(10)]
     [DisallowMultipleComponent]
     public sealed class PlayerInputReader : MonoBehaviour
     {
@@ -17,6 +19,8 @@ namespace Padik.Player
         private InputAction interactAction;
         private InputAction attackAction;
         private InputAction blockAction;
+        private enum CombatButton { Attack, Block }
+        private readonly List<(CombatButton Button, bool Pressed, double Time)> combatChanges = new(16);
         private InputControl heldAttack;
         private InputControl heldBlock;
         private InputControl suppressedAttack;
@@ -70,18 +74,30 @@ namespace Padik.Player
         private void ReadAttack(InputAction.CallbackContext context)
         {
             if (ReadCombatButton(context, ref heldAttack, ref suppressedAttack, out bool pressed))
-            {
-                if (pressed)
-                    OnAttackPressed?.Invoke(context.time);
-                else
-                    OnAttackReleased?.Invoke(context.time);
-            }
+                combatChanges.Add((CombatButton.Attack, pressed, context.time));
         }
 
         private void ReadBlock(InputAction.CallbackContext context)
         {
             if (ReadCombatButton(context, ref heldBlock, ref suppressedBlock, out bool pressed))
-                OnBlockChanged?.Invoke(pressed, context.time);
+                combatChanges.Add((CombatButton.Block, pressed, context.time));
+        }
+
+        private void Update()
+        {
+            // Input System callbacks arrive before Update. Resolve combat after look and movement.
+            for (int i = 0; i < combatChanges.Count; i++)
+            {
+                var change = combatChanges[i];
+                if (change.Button == CombatButton.Block)
+                    OnBlockChanged?.Invoke(change.Pressed, change.Time);
+                else if (change.Pressed)
+                    OnAttackPressed?.Invoke(change.Time);
+                else
+                    OnAttackReleased?.Invoke(change.Time);
+            }
+
+            combatChanges.Clear();
         }
 
         private bool ReadCombatButton(InputAction.CallbackContext context, ref InputControl held,
@@ -145,6 +161,7 @@ namespace Padik.Player
 
         private void CancelCombatInput(bool suppressHeld)
         {
+            combatChanges.Clear();
             suppressedAttack = suppressHeld ? heldAttack ?? suppressedAttack : null;
             suppressedBlock = suppressHeld ? heldBlock ?? suppressedBlock : null;
             heldAttack = null;

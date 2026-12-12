@@ -8,14 +8,13 @@ namespace Padik.Interaction
     [DisallowMultipleComponent]
     public sealed class PlayerInteraction : MonoBehaviour
     {
-        [SerializeField] private Camera aimCamera;
+        [SerializeField] private Transform aimPivot;
         [SerializeField] private PlayerInputReader input;
         [SerializeField] private PlayerHealth health;
         [SerializeField] private InteractionRegistry registry;
         [SerializeField, Min(0f)] private float interactionDistance = 8f;
         [SerializeField] private LayerMask collisionMask = Physics.DefaultRaycastLayers;
 
-        private static readonly Vector3 ViewportCenter = new(0.5f, 0.5f, 0f);
         private bool interactionEnabled = true;
 
         public IInteractable FocusedTarget { get; private set; }
@@ -48,7 +47,7 @@ namespace Padik.Interaction
             }
 
             IInteractable target = null;
-            Ray ray = aimCamera.ViewportPointToRay(ViewportCenter);
+            Ray ray = new(aimPivot.position, aimPivot.forward);
             if (Physics.Raycast(ray, out var hit, interactionDistance, collisionMask, QueryTriggerInteraction.Ignore)
                 && registry.TryResolve(hit.collider, out var candidate) && candidate.CanInteract)
                 target = candidate;

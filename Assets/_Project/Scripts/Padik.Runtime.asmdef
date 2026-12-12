@@ -2,6 +2,7 @@
     "name": "Padik.Runtime",
     "rootNamespace": "",
     "references": [
+        "Unity.Cinemachine",
         "Unity.InputSystem",
         "UnityEngine.UI",
         "Unity.TextMeshPro"

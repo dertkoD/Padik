@@ -6,12 +6,11 @@ namespace Padik.Combat
     public sealed class MeleeHitDetector : MonoBehaviour
     {
         [SerializeField] private CombatConfig config;
-        [SerializeField] private Camera aimCamera;
+        [SerializeField] private Transform aimPivot;
         [SerializeField] private Collider ownCollider;
         [SerializeField] private DamageableRegistry registry;
         [SerializeField] private LayerMask hitLayers = Physics.DefaultRaycastLayers;
 
-        private static readonly Vector3 ViewportCenter = new(0.5f, 0.5f);
         private readonly Collider[] overlaps = new Collider[16];
         private readonly RaycastHit[] sweepHits = new RaycastHit[16];
         private readonly RaycastHit[] sightHits = new RaycastHit[16];
@@ -33,9 +32,8 @@ namespace Padik.Combat
             if (config.AttackRange <= 0f || config.AttackRadius <= 0f)
                 return false;
 
-            Ray ray = aimCamera.ViewportPointToRay(ViewportCenter);
-            Vector3 origin = aimCamera.transform.position;
-            ray.origin = origin;
+            Vector3 origin = aimPivot.position;
+            Ray ray = new(origin, aimPivot.forward);
 
             // A sphere cast alone does not report all colliders already overlapping its start.
             int overlapCount = Physics.OverlapSphereNonAlloc(origin, config.AttackRadius, overlaps,
@@ -135,11 +133,11 @@ namespace Padik.Combat
 
         private void OnDrawGizmosSelected()
         {
-            if (aimCamera == null || config == null)
+            if (aimPivot == null || config == null)
                 return;
 
-            Vector3 start = aimCamera.transform.position;
-            Vector3 end = start + aimCamera.transform.forward * config.AttackRange;
+            Vector3 start = aimPivot.position;
+            Vector3 end = start + aimPivot.forward * config.AttackRange;
             Gizmos.color = new Color(1f, 0.7f, 0.2f);
             Gizmos.DrawLine(start, end);
             Gizmos.DrawWireSphere(start, config.AttackRadius);

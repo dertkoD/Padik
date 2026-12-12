@@ -8,9 +8,7 @@ namespace Padik.Player
     {
         [SerializeField] private PlayerInputReader input;
         [SerializeField] private Transform cameraPivot;
-        [SerializeField, Min(0f)] private float mouseSensitivity = 0.12f;
-        [SerializeField, Range(-89f, 0f)] private float minimumPitch = -85f;
-        [SerializeField, Range(0f, 89f)] private float maximumPitch = 85f;
+        [SerializeField] private PlayerCameraConfig config;
 
         private bool lookEnabled = true;
         private float pitch;
@@ -47,9 +45,9 @@ namespace Padik.Player
             if (!lookEnabled)
                 return;
 
-            Vector2 mouseDelta = input.Look * mouseSensitivity;
+            Vector2 mouseDelta = input.Look * config.MouseSensitivity;
             transform.Rotate(Vector3.up, mouseDelta.x, Space.World);
-            pitch = Mathf.Clamp(pitch - mouseDelta.y, minimumPitch, maximumPitch);
+            pitch = Mathf.Clamp(pitch - mouseDelta.y, config.MinimumPitch, config.MaximumPitch);
             cameraPivot.localRotation = Quaternion.Euler(pitch, 0f, 0f);
         }
 

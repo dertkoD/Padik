@@ -483,7 +483,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1005, guid: 6ebac1d5c84c4a55a846e5817cd51331, type: 3}
       propertyPath: player
-      value:
+      value: 
       objectReference: {fileID: 8245284404894558321}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -521,7 +521,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1005, guid: 6ebac1d5c84c4a55a846e5817cd51331, type: 3}
       propertyPath: player
-      value:
+      value: 
       objectReference: {fileID: 8245284404894558321}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4141,7 +4141,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 742472585755551307, guid: 0fb44a55b0c031f469843dc531e40f4c, type: 3}
       propertyPath: player
-      value:
+      value: 
       objectReference: {fileID: 8245284404894558307}
     - target: {fileID: 5571645844817059969, guid: 0fb44a55b0c031f469843dc531e40f4c, type: 3}
       propertyPath: m_Name
@@ -4914,7 +4914,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 742472585755551307, guid: 0fb44a55b0c031f469843dc531e40f4c, type: 3}
       propertyPath: player
-      value:
+      value: 
       objectReference: {fileID: 8245284404894558307}
     - target: {fileID: 5571645844817059969, guid: 0fb44a55b0c031f469843dc531e40f4c, type: 3}
       propertyPath: m_Name
@@ -5528,7 +5528,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 742472585755551307, guid: 0fb44a55b0c031f469843dc531e40f4c, type: 3}
       propertyPath: player
-      value:
+      value: 
       objectReference: {fileID: 8245284404894558307}
     - target: {fileID: 5571645844817059969, guid: 0fb44a55b0c031f469843dc531e40f4c, type: 3}
       propertyPath: m_Name
@@ -5593,7 +5593,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0d64fdd3cc577a6469f5620189004c51, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Padik.Runtime::Padik.Enemies.EnemyStateMachine
 --- !u!4 &1263446644 stripped
 Transform:
@@ -5826,7 +5826,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8719140337127105063, guid: afff00f6668f78644a05f935b81a197f, type: 3}
       propertyPath: registry
-      value:
+      value: 
       objectReference: {fileID: 8245284404894558311}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -10630,6 +10630,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 5154847454183548839, guid: 88f1388ab4cd41741a69ba6d97d69801, type: 3}
+      propertyPath: field of view
+      value: 80
+      objectReference: {fileID: 0}
     - target: {fileID: 6334437488887275058, guid: 88f1388ab4cd41741a69ba6d97d69801, type: 3}
       propertyPath: m_LocalPosition.x
       value: 14.41
@@ -10670,6 +10674,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7180609163614928052, guid: 88f1388ab4cd41741a69ba6d97d69801, type: 3}
+      propertyPath: Lens.FieldOfView
+      value: 80
+      objectReference: {fileID: 0}
     - target: {fileID: 7252434253425187817, guid: 88f1388ab4cd41741a69ba6d97d69801, type: 3}
       propertyPath: hitLayers.m_Bits
       value: 51
@@ -10701,7 +10709,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e852032a51a252f47bdfa843cc6d60ae, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Padik.Runtime::Padik.Combat.PlayerWeapon
 --- !u!114 &8245284404894558308 stripped
 MonoBehaviour:

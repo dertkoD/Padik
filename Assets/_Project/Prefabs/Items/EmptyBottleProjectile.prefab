@@ -99,8 +99,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6473344511831732428}
-  - component: {fileID: 1895493026677511496}
-  - component: {fileID: -3577103450216574141}
   - component: {fileID: 6263562328272218292}
   m_Layer: 0
   m_Name: EmptyBottleProjectile
@@ -128,54 +126,6 @@ Transform:
   - {fileID: 5406399418669243969}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &1895493026677511496
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1934987247575608381}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.49, y: 1.15, z: 0.49}
-  m_Center: {x: 0, y: 0.575, z: 0}
---- !u!54 &-3577103450216574141
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1934987247575608381}
-  serializedVersion: 5
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
-  m_Interpolate: 0
-  m_Constraints: 0
-  m_CollisionDetection: 0
 --- !u!114 &6263562328272218292
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -187,11 +137,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6bda6863211140e4bb5226bfa183d10c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Padik.Runtime::Padik.Inventory.BottleProjectile
-  body: {fileID: -3577103450216574141}
-  bottleCollider: {fileID: 1895493026677511496}
-  config: {fileID: 11400000, guid: f0a9f0174d86d734ea0a4e32bfc7de43, type: 2}
-  breakEffect: {fileID: 3225006951998660932, guid: ea10884baff79c444806835921878476, type: 3}
+  m_EditorClassIdentifier: Padik.Runtime::Padik.Combat.BottleProjectile
 --- !u!1 &2885624377630481182
 GameObject:
   m_ObjectHideFlags: 0

@@ -15,8 +15,6 @@ namespace Padik.Player
         private InputAction moveAction;
         private InputAction lookAction;
         private InputAction interactAction;
-        private readonly InputAction[] slotActions = new InputAction[8];
-        private InputAction useItemAction;
         private InputAction attackAction;
         private InputAction blockAction;
         private InputControl heldAttack;
@@ -33,11 +31,9 @@ namespace Padik.Player
         public bool IsAttackHeld => combatInputFocused && attackAction.enabled
             && heldAttack is ButtonControl { isPressed: true };
 
-        public event Action<int> OnInventorySlotPressed;
-        public event Action OnUseItemPressed;
         public event Action<double> OnAttackPressed;
         public event Action<double> OnAttackReleased;
-        public event Action<bool> OnBlockChanged;
+        public event Action<bool, double> OnBlockChanged;
         public event Action OnCombatInputCancelled;
 
         private void Awake()
@@ -47,18 +43,12 @@ namespace Padik.Player
             moveAction = gameplay.FindAction("Move", throwIfNotFound: true);
             lookAction = gameplay.FindAction("Look", throwIfNotFound: true);
             interactAction = gameplay.FindAction("Interact", throwIfNotFound: true);
-            for (int i = 0; i < slotActions.Length; i++)
-                slotActions[i] = gameplay.FindAction($"SelectSlot{i + 1}", throwIfNotFound: true);
-            useItemAction = gameplay.FindAction("UseItem", throwIfNotFound: true);
             attackAction = gameplay.FindAction("Attack", throwIfNotFound: true);
             blockAction = gameplay.FindAction("Block", throwIfNotFound: true);
         }
 
         private void OnEnable()
         {
-            foreach (var action in slotActions)
-                action.performed += SelectSlot;
-            useItemAction.performed += UseItem;
             attackAction.performed += ReadAttack;
             blockAction.performed += ReadBlock;
             InputSystem.onActionChange += HandleActionChange;
@@ -72,26 +62,9 @@ namespace Padik.Player
             InputSystem.onDeviceChange -= HandleDeviceChange;
             CancelCombatInput(false);
             gameplay.Disable();
-            foreach (var action in slotActions)
-                action.performed -= SelectSlot;
-            useItemAction.performed -= UseItem;
             attackAction.performed -= ReadAttack;
             blockAction.performed -= ReadBlock;
         }
-
-        private void SelectSlot(InputAction.CallbackContext context)
-        {
-            for (int i = 0; i < slotActions.Length; i++)
-            {
-                if (slotActions[i] != context.action)
-                    continue;
-
-                OnInventorySlotPressed?.Invoke(i);
-                return;
-            }
-        }
-
-        private void UseItem(InputAction.CallbackContext context) => OnUseItemPressed?.Invoke();
 
         // Pass-through bindings report both button values. Cancellation has its own path.
         private void ReadAttack(InputAction.CallbackContext context)
@@ -108,7 +81,7 @@ namespace Padik.Player
         private void ReadBlock(InputAction.CallbackContext context)
         {
             if (ReadCombatButton(context, ref heldBlock, ref suppressedBlock, out bool pressed))
-                OnBlockChanged?.Invoke(pressed);
+                OnBlockChanged?.Invoke(pressed, context.time);
         }
 
         private bool ReadCombatButton(InputAction.CallbackContext context, ref InputControl held,

@@ -19,9 +19,17 @@ namespace Padik.Combat
 
         private void Awake() => damageSource = ownCollider.transform;
 
-        public bool TryStrike(AttackType attackType, out DamageResult result)
+        public bool TryStrike(AttackType attackType, out DamageResult result) =>
+            TryStrike(attackType, null, out result, out _);
+
+        public bool TryWeaponStrike(WeaponConfig weapon, out DamageResult result, out bool successfulEnemyHit) =>
+            TryStrike(AttackType.WeaponMelee, weapon, out result, out successfulEnemyHit);
+
+        private bool TryStrike(AttackType attackType, WeaponConfig weapon, out DamageResult result,
+            out bool successfulEnemyHit)
         {
             result = DamageResult.Rejected;
+            successfulEnemyHit = false;
             if (config.AttackRange <= 0f || config.AttackRadius <= 0f)
                 return false;
 
@@ -65,8 +73,11 @@ namespace Padik.Combat
                 return false;
 
             bool kick = attackType == AttackType.Kick;
-            result = best.ReceiveDamage(new DamageInfo(kick ? config.KickDamage : config.LightDamage,
-                attackType, origin, contact, ray.direction, kick, damageSource));
+            float damage = weapon != null ? weapon.MeleeDamage : kick ? config.KickDamage : config.LightDamage;
+            float stunDuration = weapon != null ? weapon.MeleeStunDuration : 0f;
+            result = best.ReceiveDamage(new DamageInfo(damage, attackType, origin, contact, ray.direction,
+                kick, damageSource, stunDuration));
+            successfulEnemyHit = result.Outcome == DamageOutcome.Applied && best is EnemyHealth;
             if (kick && result.Outcome == DamageOutcome.Applied && best is EnemyHealth enemy)
                 enemy.ApplyControl(config.KickStunDuration, contact - damageSource.position, config.KickKnockbackSpeed);
 

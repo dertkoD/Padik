@@ -3,7 +3,6 @@ using Padik.Health;
 using Padik.Player;
 using UnityEngine;
 using UnityEngine.InputSystem.LowLevel;
-using Padik.Inventory;
 
 namespace Padik.Combat
 {
@@ -32,23 +31,21 @@ namespace Padik.Combat
         [SerializeField] private PlayerHealth health;
         [SerializeField] private MeleeHitDetector hitDetector;
         [SerializeField] private PlayerBlock playerBlock;
-        [SerializeField] private PlayerBottleThrower bottleThrower;
+        [SerializeField] private PlayerWeapon weapon;
 
         private bool combatEnabled = true;
         private bool pendingBlock;
         private double chargeStarted;
         private double recoveryEnds;
         private double blockStunEnds;
+        private double throwInputTime = double.NegativeInfinity;
 
         public CombatState State { get; private set; }
-        public float ChargeProgress { get; private set; }
         public AttackReport? LastAttack { get; private set; }
         private bool IsBlockStunned => Time.timeAsDouble < blockStunEnds;
         private bool CanFight => isActiveAndEnabled && combatEnabled && !health.IsDead && !IsBlockStunned;
 
         public event Action<CombatState> OnStateChanged;
-        public event Action OnAttackChargeStarted;
-        public event Action<float> OnChargeProgress;
         public event Action<AttackType> OnAttackExecuted;
         public event Action<AttackReport> OnAttackResolved;
         public event Action OnCombatReset;
@@ -62,22 +59,24 @@ namespace Padik.Combat
 
         private void OnEnable()
         {
-            input.OnAttackPressed += BeginCharge;
+            input.OnAttackPressed += PressAttack;
             input.OnAttackReleased += ReleaseCharge;
             input.OnBlockChanged += ChangeBlock;
             input.OnCombatInputCancelled += CancelActiveInput;
             health.OnDied += CancelActiveInput;
             playerBlock.OnBlockBroken += BreakBlock;
+            weapon.OnEquipmentChanged += ChangeEquipment;
         }
 
         private void OnDisable()
         {
-            input.OnAttackPressed -= BeginCharge;
+            input.OnAttackPressed -= PressAttack;
             input.OnAttackReleased -= ReleaseCharge;
             input.OnBlockChanged -= ChangeBlock;
             input.OnCombatInputCancelled -= CancelActiveInput;
             health.OnDied -= CancelActiveInput;
             playerBlock.OnBlockBroken -= BreakBlock;
+            weapon.OnEquipmentChanged -= ChangeEquipment;
             CancelActiveInput();
         }
 
@@ -102,18 +101,19 @@ namespace Padik.Combat
             }
         }
 
-        private void BeginCharge(double pressedAt)
+        private void PressAttack(double pressedAt)
         {
-            if (!CanFight || State != CombatState.Idle || Time.timeAsDouble < recoveryEnds)
+            if (!CanFight || State != CombatState.Idle || Time.timeAsDouble < recoveryEnds || pressedAt == throwInputTime)
                 return;
 
-            if (bottleThrower != null && bottleThrower.TryThrow())
+            if (weapon.Equipped != null)
+            {
+                ExecuteAttack(AttackType.WeaponMelee, weapon.Equipped);
                 return;
+            }
 
             chargeStarted = pressedAt;
-            ChargeProgress = 0f;
             SetState(CombatState.Charging);
-            OnAttackChargeStarted?.Invoke();
         }
 
         private void UpdateCharge()
@@ -124,19 +124,8 @@ namespace Padik.Combat
                 return;
             }
 
-            double elapsed = InputState.currentTime - chargeStarted;
-            if (elapsed >= config.KickCharge)
-            {
+            if (InputState.currentTime - chargeStarted >= config.KickCharge)
                 ExecuteAttack(AttackType.Kick);
-                return;
-            }
-
-            float fraction = Mathf.Clamp01((float)(elapsed / config.KickCharge));
-            if (fraction == ChargeProgress)
-                return;
-
-            ChargeProgress = fraction;
-            OnChargeProgress?.Invoke(fraction);
         }
 
         private void ReleaseCharge(double releasedAt)
@@ -154,12 +143,14 @@ namespace Padik.Combat
             ExecuteAttack(heldFor >= config.KickCharge ? AttackType.Kick : AttackType.Light);
         }
 
-        private void ExecuteAttack(AttackType type)
+        private void ExecuteAttack(AttackType type, WeaponConfig equipped = null)
         {
-            if (!CanFight || State != CombatState.Charging)
+            if (!CanFight || State != (equipped != null ? CombatState.Idle : CombatState.Charging))
                 return;
 
-            recoveryEnds = Time.timeAsDouble + (type == AttackType.Kick ? config.KickRecovery : config.LightRecovery);
+            float recovery = equipped != null ? equipped.MeleeRecovery
+                : type == AttackType.Kick ? config.KickRecovery : config.LightRecovery;
+            recoveryEnds = Time.timeAsDouble + recovery;
             SetState(CombatState.Recovery);
             if (!CanFight || State != CombatState.Recovery)
             {
@@ -174,8 +165,14 @@ namespace Padik.Combat
                 return;
             }
 
-            bool connected = hitDetector.TryStrike(type, out var result);
-            playerBlock.RestoreCharges();
+            bool successfulEnemyHit = false;
+            bool connected = equipped != null
+                ? hitDetector.TryWeaponStrike(equipped, out var result, out successfulEnemyHit)
+                : hitDetector.TryStrike(type, out result);
+            if (successfulEnemyHit)
+                weapon.SpendMeleeUse();
+            if (equipped == null || (connected && result.Outcome == DamageOutcome.Applied))
+                playerBlock.RestoreCharges();
             if (!connected)
             {
                 Report(new AttackReport(type, AttackOutcome.Missed));
@@ -191,8 +188,18 @@ namespace Padik.Combat
             Report(new AttackReport(type, outcome, result.AppliedDamage));
         }
 
-        private void ChangeBlock(bool held)
+        private void ChangeBlock(bool held, double inputTime)
         {
+            if (held && weapon.Equipped != null)
+            {
+                if (CanFight && State == CombatState.Idle && Time.timeAsDouble >= recoveryEnds && weapon.TryThrow())
+                {
+                    throwInputTime = inputTime;
+                    OnAttackExecuted?.Invoke(AttackType.Projectile);
+                }
+                return;
+            }
+
             pendingBlock = held && CanFight;
             if (!pendingBlock)
             {
@@ -205,6 +212,16 @@ namespace Padik.Combat
                 SetState(CombatState.Blocking);
         }
 
+        private void ChangeEquipment()
+        {
+            if (weapon.Equipped == null)
+                return;
+
+            pendingBlock = false;
+            if (State is CombatState.Charging or CombatState.Blocking)
+                SetState(CombatState.Idle);
+        }
+
         private void BreakBlock()
         {
             pendingBlock = false;
@@ -215,7 +232,6 @@ namespace Padik.Combat
         private void CancelActiveInput()
         {
             pendingBlock = false;
-            ChargeProgress = 0f;
             SetState(IsBlockStunned && !health.IsDead ? CombatState.Stunned : CombatState.Idle);
         }
 
@@ -234,10 +250,7 @@ namespace Padik.Combat
 
             State = state;
             if (state != CombatState.Charging)
-            {
                 chargeStarted = 0d;
-                ChargeProgress = 0f;
-            }
             playerBlock.SetBlocking(state == CombatState.Blocking);
             OnStateChanged?.Invoke(state);
         }

@@ -15,6 +15,8 @@ namespace Padik.UI
         [SerializeField] private Image leftHand;
         [SerializeField] private Image rightHand;
         [SerializeField] private Image kickLeg;
+        [SerializeField] private PlayerWeapon weapon;
+        [SerializeField] private GameObject weaponVisual;
 
         private RectTransform leftRect;
         private RectTransform rightRect;
@@ -50,6 +52,7 @@ namespace Padik.UI
             combat.OnAttackExecuted += PlayAttack;
             combat.OnCombatReset += ResetAppearance;
             health.OnDied += HideHands;
+            weapon.OnEquipmentChanged += RefreshWeapon;
             ShowCombatState(combat.State);
         }
 
@@ -59,6 +62,7 @@ namespace Padik.UI
             combat.OnAttackExecuted -= PlayAttack;
             combat.OnCombatReset -= ResetAppearance;
             health.OnDied -= HideHands;
+            weapon.OnEquipmentChanged -= RefreshWeapon;
             HideHands();
         }
 
@@ -101,6 +105,7 @@ namespace Padik.UI
             SetTransform(rightRect, 0f, 1f);
             leftHand.sprite = config.LeftSprites.Idle;
             rightHand.sprite = config.RightSprites.Idle;
+            RefreshWeapon();
 
             if (state == CombatState.Blocking)
             {
@@ -119,6 +124,12 @@ namespace Padik.UI
             if (type == AttackType.Kick)
             {
                 PlayKick();
+                return;
+            }
+
+            if (type is AttackType.WeaponMelee or AttackType.Projectile)
+            {
+                PlayWeaponGesture(type == AttackType.Projectile);
                 return;
             }
 
@@ -160,11 +171,28 @@ namespace Padik.UI
             SetTransform(kickRect, 0f, 1f);
         }
 
+        private void PlayWeaponGesture(bool throwing)
+        {
+            animatedHand = rightRect;
+            attackStart = attackRest = config.RightIdle;
+            attackPeak = attackStart + (throwing ? config.WeaponThrowDisplacement : config.WeaponSwingDisplacement);
+            attackDuration = throwing ? config.WeaponThrowDuration : Mathf.Max(0.01f, weapon.Equipped.MeleeRecovery);
+            extensionFraction = config.LightExtensionFraction;
+            attackStartTilt = 0f;
+            attackPeakTilt = throwing ? -28f : -48f;
+            attackPeakScale = 1.07f;
+            rightRect.anchoredPosition = attackStart;
+            SetTransform(rightRect, attackStartTilt, 1f);
+        }
+
+        private void RefreshWeapon() => weaponVisual.SetActive(!health.IsDead && weapon.Equipped != null);
+
         private void HideHands()
         {
             animatedHand = null;
             leftHand.enabled = rightHand.enabled = false;
             kickLeg.enabled = false;
+            weaponVisual.SetActive(false);
         }
 
         private void ResetAppearance()

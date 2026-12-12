@@ -9,8 +9,6 @@ namespace Padik.UI
     {
         [SerializeField] private PlayerCombat combat;
         [SerializeField] private PlayerDamageReceiver damageReceiver;
-        [SerializeField] private GameObject chargePanel;
-        [SerializeField] private RectTransform chargeFill;
         [SerializeField] private Text debugLabel;
 
         private DamageResult? incomingHit;
@@ -18,7 +16,6 @@ namespace Padik.UI
         private void OnEnable()
         {
             combat.OnStateChanged += ChangeState;
-            combat.OnChargeProgress += ChangeProgress;
             combat.OnAttackResolved += ResolveAttack;
             combat.OnCombatReset += ResetHistory;
             damageReceiver.OnDamageReceived += ShowIncoming;
@@ -28,23 +25,12 @@ namespace Padik.UI
         private void OnDisable()
         {
             combat.OnStateChanged -= ChangeState;
-            combat.OnChargeProgress -= ChangeProgress;
             combat.OnAttackResolved -= ResolveAttack;
             combat.OnCombatReset -= ResetHistory;
             damageReceiver.OnDamageReceived -= ShowIncoming;
-            chargePanel.SetActive(false);
         }
 
-        private void ChangeState(CombatState state)
-        {
-            bool charging = state == CombatState.Charging;
-            chargePanel.SetActive(charging);
-            if (charging)
-                ChangeProgress(combat.ChargeProgress);
-            RenderDebug();
-        }
-
-        private void ChangeProgress(float progress) => chargeFill.anchorMax = new Vector2(progress, 1f);
+        private void ChangeState(CombatState state) => RenderDebug();
         private void ResolveAttack(AttackReport report) => RenderDebug();
 
         private void ShowIncoming(DamageInfo damage, DamageResult result)
@@ -70,7 +56,7 @@ namespace Padik.UI
             string incoming = incomingHit is { } hit
                 ? $"{hit.Outcome} / {hit.AppliedDamage:0.##}"
                 : "—";
-            string state = combat.State == CombatState.Charging ? "Wind-up" : combat.State.ToString();
+            string state = combat.State == CombatState.Charging ? "Idle" : combat.State.ToString();
             debugLabel.text = $"Combat {state}\nBlock {(combat.State == CombatState.Blocking ? "On" : "Off")}\n"
                 + $"Last attack {last}\nIncoming {incoming}";
         }

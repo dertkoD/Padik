@@ -41,6 +41,13 @@ namespace Padik.UI
         [SerializeField, Tooltip("Kick leg position at full extension in reference canvas pixels.")] private Vector2 kickLegExtended = new(-15f, 172f);
         [SerializeField, Tooltip("Kick animation duration in scaled seconds, capped by the kick recovery."), Min(0.01f)] private float kickDuration = 0.32f;
         [SerializeField, Tooltip("Fraction of the kick animation spent extending the leg."), Range(0.05f, 0.95f)] private float kickExtensionFraction = 0.3f;
+        [Header("Weapon")]
+        [SerializeField, Tooltip("Right hand X/Y offset in reference canvas pixels at the peak of a weapon melee swing.")]
+        private Vector2 weaponSwingDisplacement = new(-158f, 82f);
+        [SerializeField, Tooltip("Right hand X/Y offset in reference canvas pixels at the release of a thrown weapon.")]
+        private Vector2 weaponThrowDisplacement = new(-98f, 126f);
+        [SerializeField, Min(0.01f), Tooltip("Duration of the right hand throw gesture in scaled seconds.")]
+        private float weaponThrowDuration = 0.18f;
 
         public HandSprites LeftSprites => leftSprites;
         public HandSprites RightSprites => rightSprites;
@@ -61,5 +68,8 @@ namespace Padik.UI
         public Vector2 KickLegExtended => kickLegExtended;
         public float KickDuration => kickDuration;
         public float KickExtensionFraction => kickExtensionFraction;
+        public Vector2 WeaponSwingDisplacement => weaponSwingDisplacement;
+        public Vector2 WeaponThrowDisplacement => weaponThrowDisplacement;
+        public float WeaponThrowDuration => weaponThrowDuration;
     }
 }

@@ -38,3 +38,6 @@ MonoBehaviour:
   kickLegExtended: {x: -15, y: 172}
   kickDuration: 0.32
   kickExtensionFraction: 0.3
+  weaponSwingDisplacement: {x: -158, y: 82}
+  weaponThrowDisplacement: {x: -98, y: 126}
+  weaponThrowDuration: 0.18

@@ -5,8 +5,15 @@
 - Avoid unnecessary singletons and external architecture frameworks. Use C# events for meaningful notifications and ScriptableObjects for configuration when they provide a clear benefit.
 - Use the New Input System for gameplay input. Keep input, movement, and camera logic in separate components.
 - Keep project-owned assets under `Assets/_Project` and add folders as needed. Preserve imported source assets and existing scene content. Limit changes to the requested task.
-- Prefer straightforward code and Inspector-tunable gameplay values. Verify compilation and test functionality in Unity after each task.
+- Prefer straightforward code and Inspector-tunable gameplay values.
+- Keep the primary working directory at `D:\programs\Padik`. Create project working copies and backups on drive D.
 - Do not commit or push changes without the user's approval.
+
+## Verification
+
+- Run the full automated regression suite only at the start or end of a development phase, with the project owner's approval.
+- For intermediate tasks, check Unity compilation, inspect the Console for errors, and verify new or changed functionality with focused tests or a short smoke test.
+- Skip repeat checks of unchanged systems that the task does not affect.
 
 ## Gameplay configuration
 

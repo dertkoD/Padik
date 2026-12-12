@@ -19,6 +19,7 @@ namespace Padik.Player
         private InputAction interactAction;
         private InputAction attackAction;
         private InputAction blockAction;
+        private InputAction toggleFisheyeAction;
         private enum CombatButton { Attack, Block }
         private readonly List<(CombatButton Button, bool Pressed, double Time)> combatChanges = new(16);
         private InputControl heldAttack;
@@ -39,6 +40,7 @@ namespace Padik.Player
         public event Action<double> OnAttackReleased;
         public event Action<bool, double> OnBlockChanged;
         public event Action OnCombatInputCancelled;
+        public event Action OnToggleFisheye;
 
         private void Awake()
         {
@@ -49,12 +51,14 @@ namespace Padik.Player
             interactAction = gameplay.FindAction("Interact", throwIfNotFound: true);
             attackAction = gameplay.FindAction("Attack", throwIfNotFound: true);
             blockAction = gameplay.FindAction("Block", throwIfNotFound: true);
+            toggleFisheyeAction = gameplay.FindAction("ToggleFisheye", throwIfNotFound: true);
         }
 
         private void OnEnable()
         {
             attackAction.performed += ReadAttack;
             blockAction.performed += ReadBlock;
+            toggleFisheyeAction.performed += ReadToggleFisheye;
             InputSystem.onActionChange += HandleActionChange;
             InputSystem.onDeviceChange += HandleDeviceChange;
             gameplay.Enable();
@@ -68,7 +72,10 @@ namespace Padik.Player
             gameplay.Disable();
             attackAction.performed -= ReadAttack;
             blockAction.performed -= ReadBlock;
+            toggleFisheyeAction.performed -= ReadToggleFisheye;
         }
+
+        private void ReadToggleFisheye(InputAction.CallbackContext context) => OnToggleFisheye?.Invoke();
 
         // Pass-through bindings report both button values. Cancellation has its own path.
         private void ReadAttack(InputAction.CallbackContext context)

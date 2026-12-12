@@ -47,7 +47,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 30649d3a9faa99c48a7b1166b86bf2a0, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.HorizontalLayoutGroup
   m_Padding:
     m_Left: 0
@@ -73,7 +73,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ContentSizeFitter
   m_HorizontalFit: 2
   m_VerticalFit: 2
@@ -126,7 +126,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 30649d3a9faa99c48a7b1166b86bf2a0, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.HorizontalLayoutGroup
   m_Padding:
     m_Left: 0
@@ -152,7 +152,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ContentSizeFitter
   m_HorizontalFit: 2
   m_VerticalFit: 2
@@ -166,7 +166,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8a6ae88005394ae99f2d8eb747fb09d2, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Padik.Runtime::Padik.UI.BlockChargesHud
   playerBlock: {fileID: 3144846136498453928}
   cellPrefab: {fileID: 1004, guid: f8fc899e925a46368d6305a57291261d, type: 3}
@@ -228,7 +228,7 @@ MonoBehaviour:
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.25, g: 0.29, b: 0.38, a: 1}
@@ -341,7 +341,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.18, g: 0.53, b: 0.3, a: 1}
@@ -441,7 +441,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
   m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
@@ -464,7 +464,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3146387c8c3fcf24aa103eedf2bef833, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Padik.Runtime::Padik.UI.HealthHud
   health: {fileID: 1468769861230164328}
   row: {fileID: 99999102}
@@ -481,7 +481,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ebd1f730e8ac18f4faee44e7ce907866, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Padik.Runtime::Padik.UI.InteractionPromptUI
   interaction: {fileID: 3661589266759294076}
   promptPanel: {fileID: 5219582221065060338}
@@ -496,7 +496,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 00155d98997ecd343a1e2ea0f56e60fa, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Padik.Runtime::Padik.UI.CombatHudView
   combat: {fileID: 6491800989595564960}
   damageReceiver: {fileID: 4709261659682789751}
@@ -556,7 +556,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 0.76, b: 0.24, a: 1}
@@ -619,7 +619,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
   m_IsGlobal: 1
   priority: 100
@@ -636,11 +636,76 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6dacd576adffa3547a3518526787aefa, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Padik.Runtime::Padik.Health.PlayerDamageVignette
   config: {fileID: 11400000, guid: 568c4f21b3134ea47a9c65c9a5cd2657, type: 2}
   health: {fileID: 1468769861230164328}
   volume: {fileID: 4913822225079720704}
+--- !u!1 &569613549289151654
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 932183147642343437}
+  - component: {fileID: 9145403136099649765}
+  - component: {fileID: 6113242106877147233}
+  m_Layer: 0
+  m_Name: Fisheye Distortion Volume
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &932183147642343437
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 569613549289151654}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6334437488887275058}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &9145403136099649765
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 569613549289151654}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
+  m_IsGlobal: 1
+  priority: 110
+  blendDistance: 0
+  weight: 0
+  sharedProfile: {fileID: 11400000, guid: 942ae1fd817c2704b86bd1625070a893, type: 2}
+--- !u!114 &6113242106877147233
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 569613549289151654}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21121497b72b8734cb564f6f92ad94c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Padik.Runtime::Padik.Player.PlayerFisheye
+  config: {fileID: 11400000, guid: 4dde026aa76ad824e9890dae88efa2bf, type: 2}
+  input: {fileID: 4670871690535315880}
+  distortionVolume: {fileID: 9145403136099649765}
 --- !u!1 &591391213283995272
 GameObject:
   m_ObjectHideFlags: 0
@@ -697,7 +762,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.8, g: 0.49411765, b: 0.3019608, a: 1}
@@ -772,7 +837,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.99607843, g: 0.96862745, b: 0.8901961, a: 0.99607843}
@@ -850,7 +915,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.12, g: 0.105, b: 0.085, a: 0.92}
@@ -880,7 +945,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 306cc8c2b49d7114eaa3623786fc2126, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
   m_IgnoreLayout: 1
   m_MinWidth: -1
@@ -900,7 +965,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c0b00803c21b4b2418f3dc0981da742c, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Padik.Runtime::Padik.UI.KickChargeHud
   combat: {fileID: 6491800989595564960}
   fill: {fileID: 3175372724873529807}
@@ -990,7 +1055,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.14, g: 0.43, b: 0.25, a: 1}
@@ -1066,7 +1131,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.10980392, g: 0.09411765, b: 0.078431375, a: 0.92941177}
@@ -1134,7 +1199,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4bec784f65603c041b6617dcd8d528ec, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Padik.Runtime::Padik.UI.PlayerHandsView
   combat: {fileID: 6491800989595564960}
   health: {fileID: 1468769861230164328}
@@ -1200,7 +1265,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.29803923, g: 0.61960787, b: 0.59607846, a: 1}
@@ -1275,7 +1340,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.101960786, g: 0.09019608, b: 0.07450981, a: 0.8627451}
@@ -1399,8 +1464,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   m_RenderShadows: 1
   m_RequiresDepthTextureOption: 2
   m_RequiresOpaqueTextureOption: 2
@@ -1443,7 +1508,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 72ece51f2901e7445ab60da3685d6b5f, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineBrain
   ShowDebugText: 0
   ShowCameraFrustum: 1
@@ -1516,6 +1581,7 @@ Transform:
   - {fileID: 2998478331209583557}
   - {fileID: 9069164375345056843}
   - {fileID: 1628544408251329081}
+  - {fileID: 932183147642343437}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!143 &8604339750513734662
@@ -1553,7 +1619,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dc5b6a2a4f82330439753af4985c57e3, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Padik.Player.PlayerInputReader
   inputActions: {fileID: -944628639613478452, guid: 33315adc330333247a394a46dae537a3, type: 3}
 --- !u!114 &1160766979161492907
@@ -1566,7 +1632,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 376a6fcacc5ed664aa5f2c5c46db1d03, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Padik.Player.PlayerMovement
   input: {fileID: 4670871690535315880}
   characterController: {fileID: 8604339750513734662}
@@ -1581,7 +1647,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 28b006dcc7b0a1348a191bdbdbab922f, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Padik.Player.PlayerLook
   input: {fileID: 4670871690535315880}
   cameraPivot: {fileID: 225198196848854388}
@@ -1596,7 +1662,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 732130ac65d4f854cb0c37817c8ba6f4, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Padik.Runtime::Padik.Health.PlayerHealth
   config: {fileID: 11400000, guid: 35a5bbd372b94555bcedcdd1b4ddd2ab, type: 2}
   body: {fileID: 8604339750513734662}
@@ -1610,7 +1676,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f2af1e7a2675d684782c09a7a7142754, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Padik.Runtime::Padik.Health.PlayerDeathResponse
   health: {fileID: 1468769861230164328}
   movement: {fileID: 1160766979161492907}
@@ -1625,7 +1691,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9c1af0c098df8704da59ceff7cd6592c, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Padik.Runtime::Padik.Interaction.InteractionRegistry
 --- !u!114 &3661589266759294076
 MonoBehaviour:
@@ -1637,7 +1703,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bde1c67453554fd458a976bf9cece6fc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Padik.Runtime::Padik.Interaction.PlayerInteraction
   aimPivot: {fileID: 225198196848854388}
   input: {fileID: 4670871690535315880}
@@ -1657,7 +1723,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9d0a33dfa4c7d3347b8562245f42e428, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Padik.Runtime::Padik.Combat.DamageableRegistry
 --- !u!114 &7252434253425187817
 MonoBehaviour:
@@ -1669,7 +1735,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c4d11bb48fb53724ab0fbd8819927abb, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Padik.Runtime::Padik.Combat.MeleeHitDetector
   config: {fileID: 11400000, guid: 9c2432acffaf24944bdd9740e201c126, type: 2}
   aimPivot: {fileID: 225198196848854388}
@@ -1688,7 +1754,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 734da49c7c02fa94b95411bbe6bf71db, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Padik.Runtime::Padik.Combat.PlayerCombat
   config: {fileID: 11400000, guid: 9c2432acffaf24944bdd9740e201c126, type: 2}
   input: {fileID: 4670871690535315880}
@@ -1706,7 +1772,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d3bce470ee3f50f408e4f622b3ee3f42, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Padik.Runtime::Padik.Combat.PlayerBlock
   config: {fileID: 11400000, guid: 9c2432acffaf24944bdd9740e201c126, type: 2}
   facing: {fileID: 6334437488887275058}
@@ -1720,7 +1786,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 89c3ef45b80a904449bd089936e91763, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Padik.Runtime::Padik.Combat.PlayerDamageReceiver
   health: {fileID: 1468769861230164328}
   playerBlock: {fileID: 3144846136498453928}
@@ -1734,7 +1800,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5eac910ad9d2e8847a11da5c4789e7f1, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Padik.Runtime::Padik.Combat.DamageableRegistration
   registry: {fileID: 1576512378722114025}
   receiver: {fileID: 4709261659682789751}
@@ -1750,7 +1816,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ca897c0317f95664291742e14aabd5d3, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Padik.Runtime::Padik.Enemies.EnemyTarget
   body: {fileID: 8604339750513734662}
   receiver: {fileID: 4709261659682789751}
@@ -1764,7 +1830,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e852032a51a252f47bdfa843cc6d60ae, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Padik.Runtime::Padik.Combat.PlayerWeapon
   health: {fileID: 1468769861230164328}
   aimPivot: {fileID: 225198196848854388}
@@ -1779,7 +1845,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 442310f62b48e294aaf9c0b8f94c641f, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Padik.Runtime::Padik.Player.PlayerCombatImpulse
   config: {fileID: 11400000, guid: 568c4f21b3134ea47a9c65c9a5cd2657, type: 2}
   combat: {fileID: 6491800989595564960}
@@ -1843,7 +1909,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.11764706, g: 0.105882354, b: 0.08627451, a: 0.8784314}
@@ -1918,7 +1984,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.81, g: 0.71, b: 0.43, a: 1}
@@ -1993,7 +2059,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.101960786, g: 0.09019608, b: 0.07450981, a: 0.8627451}
@@ -2059,7 +2125,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f9dfa5b682dcd46bda6128250e975f58, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCamera
   Priority:
     Enabled: 0
@@ -2102,7 +2168,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 36d1163fa822e8b418a0a603ec078d5c, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineHardLockToTarget
   Damping: 0
 --- !u!114 &5368801594326064738
@@ -2115,7 +2181,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4afa82ae3200b82408d605c3dbdd1e38, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineRotateWithFollowTarget
   Damping: 0
 --- !u!114 &7808942931516166428
@@ -2128,13 +2194,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 743f686732f9e494e8ac6dca3018e4ed, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Padik.Runtime::Padik.Player.PlayerCameraLens
   config: {fileID: 11400000, guid: 7f7b9555cc5667b46a6d735943a99283, type: 2}
   gameFeel: {fileID: 11400000, guid: 568c4f21b3134ea47a9c65c9a5cd2657, type: 2}
   firstPersonCamera: {fileID: 7180609163614928052}
   movement: {fileID: 1160766979161492907}
   handBobRoot: {fileID: 6654986489768700870}
+  fisheye: {fileID: 6113242106877147233}
 --- !u!114 &3262030809548960081
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2145,7 +2212,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 00b2d199b96b516448144ab30fb26aed, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineImpulseListener
   ApplyAfter: 2
   ChannelMask: 2
@@ -2251,7 +2318,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
   m_Color: {r: 0.99607843, g: 0.96862745, b: 0.8901961, a: 0.99607843}
@@ -2274,7 +2341,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text:
+  m_Text: 
 --- !u!1 &8060844239093457854
 GameObject:
   m_ObjectHideFlags: 0
@@ -2330,7 +2397,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.99607843, g: 0.96862745, b: 0.8901961, a: 0.99607843}
@@ -2405,7 +2472,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
   m_Color: {r: 0.99215686, g: 0.9372549, b: 0.827451, a: 1}

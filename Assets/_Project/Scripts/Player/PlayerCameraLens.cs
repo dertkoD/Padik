@@ -12,6 +12,7 @@ namespace Padik.Player
         [SerializeField] private CinemachineCamera firstPersonCamera;
         [SerializeField] private PlayerMovement movement;
         [SerializeField] private RectTransform handBobRoot;
+        [SerializeField] private PlayerFisheye fisheye;
 
         private const float FullSwayCycle = 4f * Mathf.PI;
         private float phase;
@@ -47,7 +48,9 @@ namespace Padik.Player
             float targetFov = gameFeel.DynamicFovEnabled && forwardSpeed > gameFeel.MovementDeadZone
                 ? Mathf.Clamp01(forwardSpeed / movement.MovementSpeed) : 0f;
             fovAmount = Mathf.MoveTowards(fovAmount, targetFov, deltaTime / gameFeel.FovTransitionDuration);
-            firstPersonCamera.Lens.FieldOfView = Mathf.Lerp(config.BaseFieldOfView, gameFeel.ForwardFieldOfView, fovAmount);
+            float normalFieldOfView = Mathf.Lerp(config.BaseFieldOfView, gameFeel.ForwardFieldOfView, fovAmount);
+            firstPersonCamera.Lens.FieldOfView = fisheye != null
+                ? fisheye.BlendFieldOfView(normalFieldOfView, fovAmount) : normalFieldOfView;
         }
 
         protected override void PostPipelineStageCallback(CinemachineVirtualCameraBase vcam, CinemachineCore.Stage stage,

@@ -30,45 +30,45 @@ namespace Padik.Player
         [field: SerializeField, Min(0.01f), Tooltip("Scaled seconds for the bob amplitude to return from full strength to zero.")]
         public float BobSettleDuration { get; private set; } = 0.12f;
         [field: SerializeField, Min(0f), Tooltip("Vertical bob cycles per scaled second at full movement speed. Horizontal sway runs at half that rate.")]
-        public float BobFrequency { get; private set; } = 2.5f;
+        public float BobFrequency { get; private set; } = 2.8f;
 
         [field: Header("Head bob")]
         [field: SerializeField, Tooltip("Apply movement bob to the first-person view.")]
         public bool HeadBobEnabled { get; private set; } = true;
         [field: SerializeField, Min(0f), Tooltip("Maximum vertical camera bob in Unity units at full grounded speed.")]
-        public float VerticalHeadBob { get; private set; } = 0.035f;
+        public float VerticalHeadBob { get; private set; } = 0.065f;
         [field: SerializeField, Min(0f), Tooltip("Maximum sideways camera bob in Unity units at full grounded speed.")]
-        public float HorizontalHeadBob { get; private set; } = 0.015f;
+        public float HorizontalHeadBob { get; private set; } = 0.03f;
         [field: SerializeField, Min(0f), Tooltip("Maximum combined view translation from bob and impulses in Unity units. Keep it within the player's camera clearance.")]
-        public float MaximumCameraOffset { get; private set; } = 0.09f;
+        public float MaximumCameraOffset { get; private set; } = 0.13f;
 
         [field: Header("Hands and weapon bob")]
         [field: SerializeField, Tooltip("Bob the hands and held weapon using a parent offset separate from attack poses.")]
         public bool HandsBobEnabled { get; private set; } = true;
         [field: SerializeField, Tooltip("Maximum sideways and vertical hand bob in reference Canvas pixels at full grounded speed.")]
-        public Vector2 HandsBobAmplitude { get; private set; } = new(3f, 5f);
+        public Vector2 HandsBobAmplitude { get; private set; } = new(4.8f, 8f);
 
         [field: Header("Movement FOV")]
         [field: SerializeField, Tooltip("Widen the Cinemachine lens during forward movement.")]
         public bool DynamicFovEnabled { get; private set; } = true;
         [field: SerializeField, Range(1f, 179f), Tooltip("Vertical FOV in degrees at full forward speed. The idle FOV comes from PlayerCameraConfig.")]
-        public float ForwardFieldOfView { get; private set; } = 66f;
+        public float ForwardFieldOfView { get; private set; } = 74f;
         [field: SerializeField, Min(0.01f), Tooltip("Scaled seconds to transition between the base and full forward field of view.")]
         public float FovTransitionDuration { get; private set; } = 0.15f;
 
         [field: Header("Combat impulses")]
         [field: SerializeField, Tooltip("Camera reaction to a successful light attack.")]
-        public CombatImpulse LightHit { get; private set; } = new(0.08f, new Vector3(0f, -0.009f, -0.027f));
+        public CombatImpulse LightHit { get; private set; } = new(0.08f, new Vector3(0f, -0.0135f, -0.0405f));
         [field: SerializeField, Tooltip("Camera reaction to a successful kick, including a door break.")]
-        public CombatImpulse KickHit { get; private set; } = new(0.15f, new Vector3(0f, 0.025f, -0.065f));
+        public CombatImpulse KickHit { get; private set; } = new(0.15f, new Vector3(0f, 0.045f, -0.117f));
         [field: SerializeField, Tooltip("Camera reaction to a successful melee hit with the bottle.")]
-        public CombatImpulse BottleHit { get; private set; } = new(0.12f, new Vector3(0.027f, -0.010f, -0.037f));
+        public CombatImpulse BottleHit { get; private set; } = new(0.12f, new Vector3(0.0432f, -0.016f, -0.0592f));
         [field: SerializeField, Tooltip("Camera reaction when a block prevents all incoming damage.")]
-        public CombatImpulse Block { get; private set; } = new(0.09f, new Vector3(0f, 0.012f, -0.027f));
+        public CombatImpulse Block { get; private set; } = new(0.09f, new Vector3(0f, 0.018f, -0.0405f));
         [field: SerializeField, Tooltip("Camera reaction when an incoming hit breaks the block. Takes priority over same-frame damage shake.")]
-        public CombatImpulse BlockBreak { get; private set; } = new(0.16f, new Vector3(0f, -0.026f, -0.059f));
+        public CombatImpulse BlockBreak { get; private set; } = new(0.16f, new Vector3(0f, -0.0468f, -0.1062f));
         [field: SerializeField, Tooltip("Camera reaction to health loss. The lateral displacement alternates between left and right.")]
-        public CombatImpulse IncomingDamage { get; private set; } = new(0.18f, new Vector3(0.048f, -0.013f, -0.014f));
+        public CombatImpulse IncomingDamage { get; private set; } = new(0.18f, new Vector3(0.0768f, -0.0208f, -0.0224f));
 
         [field: Header("Damage vignette")]
         [field: SerializeField, Tooltip("Flash the screen edges only when the player loses health.")]

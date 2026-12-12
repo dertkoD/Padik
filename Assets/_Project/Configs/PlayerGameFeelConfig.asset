@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3ae43c8f70e82147b7747d7818f53e7, type: 3}
+  m_Name: PlayerGameFeelConfig
+  m_EditorClassIdentifier: Padik.Runtime::Padik.Player.PlayerGameFeelConfig
+  <MovementDeadZone>k__BackingField: 0.1
+  <BobSettleDuration>k__BackingField: 0.12
+  <BobFrequency>k__BackingField: 2.5
+  <HeadBobEnabled>k__BackingField: 1
+  <VerticalHeadBob>k__BackingField: 0.035
+  <HorizontalHeadBob>k__BackingField: 0.015
+  <MaximumCameraOffset>k__BackingField: 0.09
+  <HandsBobEnabled>k__BackingField: 1
+  <HandsBobAmplitude>k__BackingField: {x: 3, y: 5}
+  <DynamicFovEnabled>k__BackingField: 1
+  <ForwardFieldOfView>k__BackingField: 66
+  <FovTransitionDuration>k__BackingField: 0.15
+  <LightHit>k__BackingField:
+    Enabled: 1
+    Duration: 0.08
+    Displacement: {x: 0, y: -0.009, z: -0.027}
+  <KickHit>k__BackingField:
+    Enabled: 1
+    Duration: 0.15
+    Displacement: {x: 0, y: 0.025, z: -0.065}
+  <BottleHit>k__BackingField:
+    Enabled: 1
+    Duration: 0.12
+    Displacement: {x: 0.027, y: -0.01, z: -0.037}
+  <Block>k__BackingField:
+    Enabled: 1
+    Duration: 0.09
+    Displacement: {x: 0, y: 0.012, z: -0.027}
+  <BlockBreak>k__BackingField:
+    Enabled: 1
+    Duration: 0.16
+    Displacement: {x: 0, y: -0.026, z: -0.059}
+  <IncomingDamage>k__BackingField:
+    Enabled: 1
+    Duration: 0.18
+    Displacement: {x: 0.048, y: -0.013, z: -0.014}
+  <DamageVignetteEnabled>k__BackingField: 1
+  <DamageVignetteColor>k__BackingField: {r: 0.64, g: 0.015, b: 0.019, a: 1}
+  <DamageVignetteIntensity>k__BackingField: 0.42
+  <DamageVignetteFade>k__BackingField: 0.35

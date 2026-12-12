@@ -13,6 +13,9 @@ namespace Padik.Player
         private bool movementEnabled = true;
         private float fallSpeed;
 
+        public Vector3 GroundedVelocity { get; private set; }
+        public float MovementSpeed => config.MovementSpeed;
+
         private void Awake() => playerTransform = transform;
 
         public void SetMovementEnabled(bool enabled)
@@ -42,7 +45,17 @@ namespace Padik.Player
                 verticalSpeed = fallSpeed;
             }
 
-            characterController.Move((horizontalVelocity + Vector3.up * verticalSpeed) * deltaTime);
+            Vector3 beforeMove = playerTransform.position;
+            var collisions = characterController.Move((horizontalVelocity + Vector3.up * verticalSpeed) * deltaTime);
+            GroundedVelocity = Vector3.zero;
+            if (deltaTime > 0f && horizontalSpeed > 0f && (collisions & CollisionFlags.Below) != 0)
+            {
+                Vector3 displacement = playerTransform.position - beforeMove;
+                displacement.y = 0f;
+                GroundedVelocity = displacement / deltaTime;
+            }
         }
+
+        private void OnDisable() => GroundedVelocity = Vector3.zero;
     }
 }

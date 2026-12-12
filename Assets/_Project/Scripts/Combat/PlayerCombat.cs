@@ -43,6 +43,7 @@ namespace Padik.Combat
 
         public CombatState State { get; private set; }
         public AttackReport? LastAttack { get; private set; }
+        public float KickChargeProgress { get; private set; }
         private bool IsBlockStunned => Time.timeAsDouble < blockStunEnds;
         private bool CanFight => isActiveAndEnabled && combatEnabled && !health.IsDead && !IsBlockStunned;
 
@@ -125,8 +126,11 @@ namespace Padik.Combat
                 return;
             }
 
-            if (InputState.currentTime - chargeStarted >= config.KickCharge)
+            double elapsed = InputState.currentTime - chargeStarted;
+            if (elapsed >= config.KickCharge)
                 ExecuteAttack(AttackType.Kick);
+            else
+                KickChargeProgress = Mathf.Clamp01((float)(elapsed / config.KickCharge));
         }
 
         private void ReleaseCharge(double releasedAt)
@@ -251,7 +255,10 @@ namespace Padik.Combat
 
             State = state;
             if (state != CombatState.Charging)
+            {
                 chargeStarted = 0d;
+                KickChargeProgress = 0f;
+            }
             playerBlock.SetBlocking(state == CombatState.Blocking);
             OnStateChanged?.Invoke(state);
         }

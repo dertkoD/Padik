@@ -15,6 +15,7 @@ namespace Padik.Health
         public bool IsDead => CurrentHealth == 0;
 
         public event Action<int, int> OnHealthChanged;
+        public event Action OnHealthLost;
         public event Action OnDied;
 
         private void Awake()
@@ -32,6 +33,7 @@ namespace Padik.Health
             int removed = (int)Math.Min(cells, CurrentHealth);
             CurrentHealth -= removed;
             OnHealthChanged?.Invoke(CurrentHealth, MaxHealth);
+            OnHealthLost?.Invoke();
 
             if (IsDead)
                 OnDied?.Invoke();

@@ -6,8 +6,6 @@ namespace Padik.Interaction
     [DisallowMultipleComponent]
     public sealed  class ApartmentDoor : MonoBehaviour, IDamageable
     {
-        [SerializeField] private DialogueDefinition residentDialogue;
-        [SerializeField] private DialoguePanel dialoguePanel;
         [SerializeField] private AudioSource knockSource;
         [SerializeField] private AudioClip knockClip;
 
@@ -25,7 +23,8 @@ namespace Padik.Interaction
                     return DamageResult.Applied(0f);
                 
                 case AttackType.Heavy:
-                    OpenDoor();
+                case AttackType.Kick:
+                    gameObject.SetActive(false);
                     return DamageResult.Applied(0f);
                 
                 default:
@@ -37,28 +36,6 @@ namespace Padik.Interaction
         {
             if (knockSource != null && knockClip != null)
                 knockSource.PlayOneShot(knockClip);
-
-            if (dialoguePanel != null && residentDialogue != null &&
-                !dialoguePanel.IsOpen && !IsInvoking(nameof(ReplyToKnock)))
-            {
-                Invoke(nameof(ReplyToKnock), 1f);
-            }
-        }
-
-        private void ReplyToKnock()
-        {
-            if (dialoguePanel != null && residentDialogue != null)
-                dialoguePanel.Open(residentDialogue, openDoorSelected: OpenDoor);
-        }
-
-        private void OnDisable()
-        {
-            CancelInvoke(nameof(ReplyToKnock));
-        }
-
-        private void OpenDoor()
-        {
-            gameObject.SetActive(false);
         }
     }
 }

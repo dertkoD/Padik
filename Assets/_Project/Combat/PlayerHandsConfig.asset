@@ -14,28 +14,27 @@ MonoBehaviour:
   m_EditorClassIdentifier: Padik.Runtime::Padik.UI.PlayerHandsConfig
   leftSprites:
     Idle: {fileID: 21300000, guid: 127279d577f25ac4ea17dae3782e5074, type: 3}
-    Charging: {fileID: 0}
     Blocking: {fileID: 0}
     LightAttack: {fileID: 0}
-    HeavyAttack: {fileID: 0}
   rightSprites:
     Idle: {fileID: 21300000, guid: 127279d577f25ac4ea17dae3782e5074, type: 3}
-    Charging: {fileID: 0}
     Blocking: {fileID: 0}
     LightAttack: {fileID: 0}
-    HeavyAttack: {fileID: 0}
   leftTint: {r: 0.29803923, g: 0.61960787, b: 0.59607846, a: 1}
   rightTint: {r: 0.8, g: 0.49411765, b: 0.3019608, a: 1}
   leftIdle: {x: -20, y: 76}
   rightIdle: {x: 20, y: 76}
-  rightCharged: {x: 55, y: 34}
   leftBlock: {x: 86, y: 169}
   rightBlock: {x: -86, y: 169}
   lightDisplacement: {x: 116, y: 106}
-  heavyDisplacement: {x: -175, y: 220}
   handSize: {x: 132, y: 148}
   visualScale: 1
   lightDuration: 0.2
-  heavyDuration: 0.4
   lightExtensionFraction: 0.32
-  heavyExtensionFraction: 0.28
+  kickLegSprite: {fileID: 21300000, guid: 127279d577f25ac4ea17dae3782e5074, type: 3}
+  kickLegTint: {r: 0.25, g: 0.29, b: 0.38, a: 1}
+  kickLegSize: {x: 88, y: 178}
+  kickLegRest: {x: 25, y: -100}
+  kickLegExtended: {x: -15, y: 172}
+  kickDuration: 0.32
+  kickExtensionFraction: 0.3

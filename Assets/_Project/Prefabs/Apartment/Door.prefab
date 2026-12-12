@@ -761,8 +761,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b73e7362a6039f488335927a57cf9b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Padik.Runtime::Padik.Interaction.ApartmentDoor
-  residentDialogue: {fileID: 0}
-  dialoguePanel: {fileID: 0}
   knockSource: {fileID: 7163663263481030998}
   knockClip: {fileID: 8300000, guid: 180b9ca270c5feb448c5c3667b74aac3, type: 3}
 --- !u!114 &8719140337127105063

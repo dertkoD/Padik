@@ -6,7 +6,7 @@ namespace Padik.Combat
     {
         public static bool CanBlock(Transform facing, in DamageInfo damage, float angle)
         {
-            if (damage.BypassesBlock || damage.AttackType == AttackType.Heavy)
+            if (damage.BypassesBlock || damage.AttackType is AttackType.Heavy or AttackType.Kick)
                 return false;
 
             Vector3 towardAttacker = damage.AttackerPosition - facing.position;

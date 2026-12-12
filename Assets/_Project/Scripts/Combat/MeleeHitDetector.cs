@@ -19,7 +19,7 @@ namespace Padik.Combat
 
         private void Awake() => damageSource = ownCollider.transform;
 
-        public bool TryStrike(AttackType attackType, float amount, bool bypassesBlock, out DamageResult result)
+        public bool TryStrike(AttackType attackType, out DamageResult result)
         {
             result = DamageResult.Rejected;
             if (config.AttackRange <= 0f || config.AttackRadius <= 0f)
@@ -64,7 +64,12 @@ namespace Padik.Combat
             if (best == null || !HasLineOfSight(origin, contact, best))
                 return false;
 
-            result = best.ReceiveDamage(new DamageInfo(amount, attackType, origin, contact, ray.direction, bypassesBlock, damageSource));
+            bool kick = attackType == AttackType.Kick;
+            result = best.ReceiveDamage(new DamageInfo(kick ? config.KickDamage : config.LightDamage,
+                attackType, origin, contact, ray.direction, kick, damageSource));
+            if (kick && result.Outcome == DamageOutcome.Applied && best is EnemyHealth enemy)
+                enemy.ApplyControl(config.KickStunDuration, contact - damageSource.position, config.KickKnockbackSpeed);
+
             return true;
         }
 

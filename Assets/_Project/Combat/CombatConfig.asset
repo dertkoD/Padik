@@ -14,9 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Padik.Runtime::Padik.Combat.CombatConfig
   lightDamage: 10
   lightRecovery: 0.2
-  heavyDamage: 20
-  heavyCharge: 0.7
-  heavyRecovery: 0.4
+  kickDamage: 20
+  kickCharge: 0.7
+  kickRecovery: 0.4
+  kickStunDuration: 0.75
+  kickKnockbackSpeed: 12
+  kickObjectImpulse: 12
   frontalBlockAngle: 120
   maximumBlockCharges: 2
   blockBreakStunDuration: 0.5

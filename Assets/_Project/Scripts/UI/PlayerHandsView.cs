@@ -14,9 +14,11 @@ namespace Padik.UI
         [SerializeField] private PlayerHandsConfig config;
         [SerializeField] private Image leftHand;
         [SerializeField] private Image rightHand;
+        [SerializeField] private Image kickLeg;
 
         private RectTransform leftRect;
         private RectTransform rightRect;
+        private RectTransform kickRect;
         private RectTransform animatedHand;
         private Vector2 attackStart;
         private Vector2 attackPeak;
@@ -33,6 +35,7 @@ namespace Padik.UI
         {
             leftRect = leftHand.rectTransform;
             rightRect = rightHand.rectTransform;
+            kickRect = kickLeg.rectTransform;
         }
 
         private void OnEnable()
@@ -40,8 +43,10 @@ namespace Padik.UI
             leftRect.sizeDelta = rightRect.sizeDelta = config.HandSize;
             leftHand.color = config.LeftTint;
             rightHand.color = config.RightTint;
+            kickRect.sizeDelta = config.KickLegSize;
+            kickLeg.color = config.KickLegTint;
+            kickLeg.sprite = config.KickLegSprite;
             combat.OnStateChanged += ShowCombatState;
-            combat.OnChargeProgress += ShowCharge;
             combat.OnAttackExecuted += PlayAttack;
             combat.OnCombatReset += ResetAppearance;
             health.OnDied += HideHands;
@@ -51,7 +56,6 @@ namespace Padik.UI
         private void OnDisable()
         {
             combat.OnStateChanged -= ShowCombatState;
-            combat.OnChargeProgress -= ShowCharge;
             combat.OnAttackExecuted -= PlayAttack;
             combat.OnCombatReset -= ResetAppearance;
             health.OnDied -= HideHands;
@@ -90,6 +94,7 @@ namespace Padik.UI
 
             animatedHand = null;
             leftHand.enabled = rightHand.enabled = true;
+            kickLeg.enabled = false;
             leftRect.anchoredPosition = config.LeftIdle;
             rightRect.anchoredPosition = config.RightIdle;
             SetTransform(leftRect, 0f, 1f);
@@ -106,53 +111,60 @@ namespace Padik.UI
                 leftHand.sprite = config.LeftSprites.Blocking != null ? config.LeftSprites.Blocking : config.LeftSprites.Idle;
                 rightHand.sprite = config.RightSprites.Blocking != null ? config.RightSprites.Blocking : config.RightSprites.Idle;
             }
-            else if (state == CombatState.Charging)
-            {
-                rightHand.sprite = config.RightSprites.Charging != null ? config.RightSprites.Charging : config.RightSprites.Idle;
-                ShowCharge(combat.ChargeProgress);
-            }
-        }
-
-        private void ShowCharge(float progress)
-        {
-            rightRect.anchoredPosition = Vector2.Lerp(config.RightIdle, config.RightCharged, progress);
-            SetTransform(rightRect, -9f * progress, 1f);
         }
 
         private void PlayAttack(AttackType type)
         {
-            bool heavy = type == AttackType.Heavy;
-            bool useLeft = !heavy && nextLightIsLeft;
-            if (!heavy)
-                nextLightIsLeft = !nextLightIsLeft;
+            attackStartedAt = Time.timeAsDouble;
+            if (type == AttackType.Kick)
+            {
+                PlayKick();
+                return;
+            }
+
+            bool useLeft = nextLightIsLeft;
+            nextLightIsLeft = !nextLightIsLeft;
 
             Image hand = useLeft ? leftHand : rightHand;
             PlayerHandsConfig.HandSprites sprites = useLeft ? config.LeftSprites : config.RightSprites;
-            Sprite attackSprite = heavy ? sprites.HeavyAttack : sprites.LightAttack;
-            hand.sprite = attackSprite != null ? attackSprite : sprites.Idle;
+            hand.sprite = sprites.LightAttack != null ? sprites.LightAttack : sprites.Idle;
             animatedHand = useLeft ? leftRect : rightRect;
             attackRest = useLeft ? config.LeftIdle : config.RightIdle;
-            attackStart = heavy ? config.RightCharged : attackRest;
+            attackStart = attackRest;
             Vector2 lightStep = config.LightDisplacement;
             if (!useLeft)
                 lightStep.x = -lightStep.x;
 
-            attackPeak = attackRest + (heavy ? config.HeavyDisplacement : lightStep);
-            attackDuration = heavy ? Mathf.Min(config.HeavyDuration, combatConfig.HeavyRecovery)
-                : Mathf.Min(config.LightDuration, combatConfig.LightRecovery);
-            extensionFraction = heavy ? config.HeavyExtensionFraction : config.LightExtensionFraction;
-            attackStartedAt = Time.timeAsDouble;
+            attackPeak = attackRest + lightStep;
+            attackDuration = Mathf.Min(config.LightDuration, combatConfig.LightRecovery);
+            extensionFraction = config.LightExtensionFraction;
             animatedHand.anchoredPosition = attackStart;
-            attackStartTilt = heavy ? -9f : 0f;
-            attackPeakTilt = heavy ? 18f : useLeft ? -12f : 12f;
-            attackPeakScale = heavy ? 1.14f : 1.07f;
+            attackStartTilt = 0f;
+            attackPeakTilt = useLeft ? -12f : 12f;
+            attackPeakScale = 1.07f;
             SetTransform(animatedHand, attackStartTilt, 1f);
+        }
+
+        private void PlayKick()
+        {
+            leftHand.enabled = rightHand.enabled = false;
+            kickLeg.enabled = true;
+            animatedHand = kickRect;
+            attackStart = attackRest = config.KickLegRest;
+            attackPeak = config.KickLegExtended;
+            attackDuration = Mathf.Min(config.KickDuration, combatConfig.KickRecovery);
+            extensionFraction = config.KickExtensionFraction;
+            attackStartTilt = attackPeakTilt = 0f;
+            attackPeakScale = 1f;
+            kickRect.anchoredPosition = attackStart;
+            SetTransform(kickRect, 0f, 1f);
         }
 
         private void HideHands()
         {
             animatedHand = null;
             leftHand.enabled = rightHand.enabled = false;
+            kickLeg.enabled = false;
         }
 
         private void ResetAppearance()

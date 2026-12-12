@@ -11,7 +11,6 @@ namespace Padik.UI
         [SerializeField] private PlayerDamageReceiver damageReceiver;
         [SerializeField] private GameObject chargePanel;
         [SerializeField] private RectTransform chargeFill;
-        [SerializeField] private Text chargeLabel;
         [SerializeField] private Text debugLabel;
 
         private DamageResult? incomingHit;
@@ -41,10 +40,7 @@ namespace Padik.UI
             bool charging = state == CombatState.Charging;
             chargePanel.SetActive(charging);
             if (charging)
-            {
                 ChangeProgress(combat.ChargeProgress);
-                chargeLabel.text = "Charging";
-            }
             RenderDebug();
         }
 
@@ -74,7 +70,8 @@ namespace Padik.UI
             string incoming = incomingHit is { } hit
                 ? $"{hit.Outcome} / {hit.AppliedDamage:0.##}"
                 : "—";
-            debugLabel.text = $"Combat {combat.State}\nBlock {(combat.State == CombatState.Blocking ? "On" : "Off")}\n"
+            string state = combat.State == CombatState.Charging ? "Wind-up" : combat.State.ToString();
+            debugLabel.text = $"Combat {state}\nBlock {(combat.State == CombatState.Blocking ? "On" : "Off")}\n"
                 + $"Last attack {last}\nIncoming {incoming}";
         }
     }

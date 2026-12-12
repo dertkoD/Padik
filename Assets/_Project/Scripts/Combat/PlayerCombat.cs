@@ -2,6 +2,7 @@ using System;
 using Padik.Health;
 using Padik.Player;
 using UnityEngine;
+using UnityEngine.InputSystem.LowLevel;
 using Padik.Inventory;
 
 namespace Padik.Combat
@@ -44,7 +45,6 @@ namespace Padik.Combat
         public AttackReport? LastAttack { get; private set; }
         private bool IsBlockStunned => Time.timeAsDouble < blockStunEnds;
         private bool CanFight => isActiveAndEnabled && combatEnabled && !health.IsDead && !IsBlockStunned;
-        private double ChargeElapsed => Time.timeAsDouble - chargeStarted;
 
         public event Action<CombatState> OnStateChanged;
         public event Action OnAttackChargeStarted;
@@ -102,7 +102,7 @@ namespace Padik.Combat
             }
         }
 
-        private void BeginCharge()
+        private void BeginCharge(double pressedAt)
         {
             if (!CanFight || State != CombatState.Idle || Time.timeAsDouble < recoveryEnds)
                 return;
@@ -110,7 +110,7 @@ namespace Padik.Combat
             if (bottleThrower != null && bottleThrower.TryThrow())
                 return;
 
-            chargeStarted = Time.timeAsDouble;
+            chargeStarted = pressedAt;
             ChargeProgress = 0f;
             SetState(CombatState.Charging);
             OnAttackChargeStarted?.Invoke();
@@ -118,14 +118,20 @@ namespace Padik.Combat
 
         private void UpdateCharge()
         {
-            double elapsed = ChargeElapsed;
-            if (elapsed >= config.HeavyCharge)
+            if (!input.IsAttackHeld)
             {
-                ExecuteAttack(AttackType.Heavy);
+                SetState(CombatState.Idle);
                 return;
             }
 
-            float fraction = Mathf.Clamp01((float)(elapsed / config.HeavyCharge));
+            double elapsed = InputState.currentTime - chargeStarted;
+            if (elapsed >= config.KickCharge)
+            {
+                ExecuteAttack(AttackType.Kick);
+                return;
+            }
+
+            float fraction = Mathf.Clamp01((float)(elapsed / config.KickCharge));
             if (fraction == ChargeProgress)
                 return;
 
@@ -133,16 +139,27 @@ namespace Padik.Combat
             OnChargeProgress?.Invoke(fraction);
         }
 
-        private void ReleaseCharge() =>
-            ExecuteAttack(ChargeElapsed >= config.HeavyCharge ? AttackType.Heavy : AttackType.Light);
+        private void ReleaseCharge(double releasedAt)
+        {
+            if (State != CombatState.Charging)
+                return;
+
+            double heldFor = releasedAt - chargeStarted;
+            if (!CanFight || heldFor < 0d)
+            {
+                SetState(CombatState.Idle);
+                return;
+            }
+
+            ExecuteAttack(heldFor >= config.KickCharge ? AttackType.Kick : AttackType.Light);
+        }
 
         private void ExecuteAttack(AttackType type)
         {
             if (!CanFight || State != CombatState.Charging)
                 return;
 
-            bool heavy = type == AttackType.Heavy;
-            recoveryEnds = Time.timeAsDouble + (heavy ? config.HeavyRecovery : config.LightRecovery);
+            recoveryEnds = Time.timeAsDouble + (type == AttackType.Kick ? config.KickRecovery : config.LightRecovery);
             SetState(CombatState.Recovery);
             if (!CanFight || State != CombatState.Recovery)
             {
@@ -157,7 +174,7 @@ namespace Padik.Combat
                 return;
             }
 
-            bool connected = hitDetector.TryStrike(type, heavy ? config.HeavyDamage : config.LightDamage, heavy, out var result);
+            bool connected = hitDetector.TryStrike(type, out var result);
             playerBlock.RestoreCharges();
             if (!connected)
             {
@@ -217,7 +234,10 @@ namespace Padik.Combat
 
             State = state;
             if (state != CombatState.Charging)
+            {
+                chargeStarted = 0d;
                 ChargeProgress = 0f;
+            }
             playerBlock.SetBlocking(state == CombatState.Blocking);
             OnStateChanged?.Invoke(state);
         }

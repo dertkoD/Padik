@@ -17,7 +17,7 @@ namespace Padik.Player
 
         [field: Header("URP lens distortion")]
         [field: SerializeField, Range(-1f, 1f), Tooltip("Signed URP distortion strength. Positive values give barrel distortion, and negative values give pincushion distortion.")]
-        public float Intensity { get; private set; } = 0.35f;
+        public float Intensity { get; private set; } = 0.37f;
         [field: SerializeField, Range(0f, 1f), Tooltip("Horizontal share of the distortion strength, from 0 (off) to 1 (full).")]
         public float HorizontalMultiplier { get; private set; } = 1f;
         [field: SerializeField, Range(0f, 1f), Tooltip("Vertical share of the distortion strength, from 0 (off) to 1 (full).")]

@@ -52,3 +52,14 @@ MonoBehaviour:
   <DamageVignetteColor>k__BackingField: {r: 0.64, g: 0.015, b: 0.019, a: 1}
   <DamageVignetteIntensity>k__BackingField: 0.42
   <DamageVignetteFade>k__BackingField: 0.35
+  <HitstopEnabled>k__BackingField: 1
+  <HitstopTimeScale>k__BackingField: 0.15
+  <LightHitstopDuration>k__BackingField: 0.025
+  <KickHitstopDuration>k__BackingField: 0.045
+  <BottleHitstopDuration>k__BackingField: 0.035
+  <RadialBlurEnabled>k__BackingField: 1
+  <RadialBlurIntensity>k__BackingField: 0.025
+  <RadialBlurClearRadius>k__BackingField: 0.25
+  <RadialBlurFadeIn>k__BackingField: 0.15
+  <RadialBlurFadeOut>k__BackingField: 0.15
+  <RadialBlurSamples>k__BackingField: 7

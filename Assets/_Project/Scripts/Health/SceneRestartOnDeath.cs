@@ -33,7 +33,6 @@ namespace Padik.Health
 #if UNITY_EDITOR
             if (scene.buildIndex < 0)
             {
-                Time.timeScale = 1f;
                 UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(
                     scene.path, new LoadSceneParameters(LoadSceneMode.Single));
                 yield break;
@@ -45,7 +44,6 @@ namespace Padik.Health
                 yield break;
             }
 
-            Time.timeScale = 1f;
             SceneManager.LoadSceneAsync(scene.buildIndex, LoadSceneMode.Single);
         }
     }

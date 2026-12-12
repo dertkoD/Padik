@@ -1556,6 +1556,8 @@ GameObject:
   - component: {fileID: 6707933932496587378}
   - component: {fileID: 3717061507013323767}
   - component: {fileID: 8343058322947361583}
+  - component: {fileID: 4805635383687982348}
+  - component: {fileID: 6288770937623095427}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -1853,6 +1855,36 @@ MonoBehaviour:
   damageReceiver: {fileID: 4709261659682789751}
   health: {fileID: 1468769861230164328}
   listener: {fileID: 3262030809548960081}
+--- !u!114 &4805635383687982348
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5044319228636556357}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0029339dedc1d574a893ad9573df4d09, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Padik.Runtime::Padik.Player.PlayerHitstop
+  config: {fileID: 11400000, guid: 568c4f21b3134ea47a9c65c9a5cd2657, type: 2}
+  combat: {fileID: 6491800989595564960}
+  health: {fileID: 1468769861230164328}
+--- !u!114 &6288770937623095427
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5044319228636556357}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad07baf0f901e7849be931b9b9462394, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Padik.Runtime::Padik.Player.PlayerRadialBlur
+  config: {fileID: 11400000, guid: 568c4f21b3134ea47a9c65c9a5cd2657, type: 2}
+  movement: {fileID: 1160766979161492907}
+  outputCamera: {fileID: 5154847454183548839}
 --- !u!1 &5219582221065060338
 GameObject:
   m_ObjectHideFlags: 0

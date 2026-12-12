@@ -21,6 +21,9 @@ namespace Padik.Combat
         public bool TryStrike(AttackType attackType, out DamageResult result) =>
             TryStrike(attackType, null, out result, out _);
 
+        public bool TryStrike(AttackType attackType, out DamageResult result, out bool successfulEnemyHit) =>
+            TryStrike(attackType, null, out result, out successfulEnemyHit);
+
         public bool TryWeaponStrike(WeaponConfig weapon, out DamageResult result, out bool successfulEnemyHit) =>
             TryStrike(AttackType.WeaponMelee, weapon, out result, out successfulEnemyHit);
 

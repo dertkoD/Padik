@@ -14,12 +14,14 @@ namespace Padik.Combat
         public AttackType Type { get; }
         public AttackOutcome Outcome { get; }
         public float AppliedDamage { get; }
+        public bool HitEnemy { get; }
 
-        public AttackReport(AttackType type, AttackOutcome outcome, float appliedDamage = 0f)
+        public AttackReport(AttackType type, AttackOutcome outcome, float appliedDamage = 0f, bool hitEnemy = false)
         {
             Type = type;
             Outcome = outcome;
             AppliedDamage = appliedDamage;
+            HitEnemy = hitEnemy;
         }
     }
 
@@ -170,11 +172,10 @@ namespace Padik.Combat
                 return;
             }
 
-            bool successfulEnemyHit = false;
             bool connected = equipped != null
-                ? hitDetector.TryWeaponStrike(equipped, out var result, out successfulEnemyHit)
-                : hitDetector.TryStrike(type, out result);
-            if (successfulEnemyHit)
+                ? hitDetector.TryWeaponStrike(equipped, out var result, out var successfulEnemyHit)
+                : hitDetector.TryStrike(type, out result, out successfulEnemyHit);
+            if (equipped != null && successfulEnemyHit)
                 weapon.SpendMeleeUse();
             if (equipped == null || (connected && result.Outcome == DamageOutcome.Applied))
                 playerBlock.RestoreCharges();
@@ -190,7 +191,7 @@ namespace Padik.Combat
                 DamageOutcome.Blocked => AttackOutcome.Blocked,
                 _ => AttackOutcome.Rejected
             };
-            Report(new AttackReport(type, outcome, result.AppliedDamage));
+            Report(new AttackReport(type, outcome, result.AppliedDamage, successfulEnemyHit));
         }
 
         private void ChangeBlock(bool held, double inputTime)

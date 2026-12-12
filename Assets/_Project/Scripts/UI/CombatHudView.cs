@@ -20,7 +20,6 @@ namespace Padik.UI
         {
             combat.OnStateChanged += ChangeState;
             combat.OnChargeProgress += ChangeProgress;
-            combat.OnHeavyAttackReady += ShowReady;
             combat.OnAttackResolved += ResolveAttack;
             combat.OnCombatReset += ResetHistory;
             damageReceiver.OnDamageReceived += ShowIncoming;
@@ -31,7 +30,6 @@ namespace Padik.UI
         {
             combat.OnStateChanged -= ChangeState;
             combat.OnChargeProgress -= ChangeProgress;
-            combat.OnHeavyAttackReady -= ShowReady;
             combat.OnAttackResolved -= ResolveAttack;
             combat.OnCombatReset -= ResetHistory;
             damageReceiver.OnDamageReceived -= ShowIncoming;
@@ -45,13 +43,12 @@ namespace Padik.UI
             if (charging)
             {
                 ChangeProgress(combat.ChargeProgress);
-                chargeLabel.text = combat.ChargeProgress >= 1f ? "Heavy ready" : "Charging";
+                chargeLabel.text = "Charging";
             }
             RenderDebug();
         }
 
         private void ChangeProgress(float progress) => chargeFill.anchorMax = new Vector2(progress, 1f);
-        private void ShowReady() => chargeLabel.text = "Heavy ready";
         private void ResolveAttack(AttackReport report) => RenderDebug();
 
         private void ShowIncoming(DamageInfo damage, DamageResult result)

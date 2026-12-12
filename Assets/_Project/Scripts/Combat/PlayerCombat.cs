@@ -6,7 +6,7 @@ using Padik.Inventory;
 
 namespace Padik.Combat
 {
-    public enum CombatState { Idle, Charging, Recovery, Blocking }
+    public enum CombatState { Idle, Charging, Recovery, Blocking, Stunned }
     public enum AttackOutcome { Hit, Blocked, Missed, Rejected, Dead }
 
     public readonly struct AttackReport
@@ -37,16 +37,18 @@ namespace Padik.Combat
         private bool pendingBlock;
         private double chargeStarted;
         private double recoveryEnds;
+        private double blockStunEnds;
 
         public CombatState State { get; private set; }
         public float ChargeProgress { get; private set; }
         public AttackReport? LastAttack { get; private set; }
-        private bool CanFight => isActiveAndEnabled && combatEnabled && !health.IsDead;
+        private bool IsBlockStunned => Time.timeAsDouble < blockStunEnds;
+        private bool CanFight => isActiveAndEnabled && combatEnabled && !health.IsDead && !IsBlockStunned;
+        private double ChargeElapsed => Time.timeAsDouble - chargeStarted;
 
         public event Action<CombatState> OnStateChanged;
         public event Action OnAttackChargeStarted;
         public event Action<float> OnChargeProgress;
-        public event Action OnHeavyAttackReady;
         public event Action<AttackType> OnAttackExecuted;
         public event Action<AttackReport> OnAttackResolved;
         public event Action OnCombatReset;
@@ -65,6 +67,7 @@ namespace Padik.Combat
             input.OnBlockChanged += ChangeBlock;
             input.OnCombatInputCancelled += CancelActiveInput;
             health.OnDied += CancelActiveInput;
+            playerBlock.OnBlockBroken += BreakBlock;
         }
 
         private void OnDisable()
@@ -74,6 +77,7 @@ namespace Padik.Combat
             input.OnBlockChanged -= ChangeBlock;
             input.OnCombatInputCancelled -= CancelActiveInput;
             health.OnDied -= CancelActiveInput;
+            playerBlock.OnBlockBroken -= BreakBlock;
             CancelActiveInput();
         }
 
@@ -81,6 +85,9 @@ namespace Padik.Combat
 
         private void Update()
         {
+            if (State == CombatState.Stunned && !IsBlockStunned)
+                SetState(CombatState.Idle);
+
             if (!CanFight)
                 return;
 
@@ -111,27 +118,30 @@ namespace Padik.Combat
 
         private void UpdateCharge()
         {
-            float fraction = Mathf.Clamp01((float)(Time.timeAsDouble - chargeStarted) / config.HeavyCharge);
+            double elapsed = ChargeElapsed;
+            if (elapsed >= config.HeavyCharge)
+            {
+                ExecuteAttack(AttackType.Heavy);
+                return;
+            }
+
+            float fraction = Mathf.Clamp01((float)(elapsed / config.HeavyCharge));
             if (fraction == ChargeProgress)
                 return;
 
             ChargeProgress = fraction;
             OnChargeProgress?.Invoke(fraction);
-            if (fraction == 1f)
-                OnHeavyAttackReady?.Invoke();
         }
 
-        private void ReleaseCharge()
+        private void ReleaseCharge() =>
+            ExecuteAttack(ChargeElapsed >= config.HeavyCharge ? AttackType.Heavy : AttackType.Light);
+
+        private void ExecuteAttack(AttackType type)
         {
             if (!CanFight || State != CombatState.Charging)
                 return;
 
-            UpdateCharge();
-            if (!CanFight || State != CombatState.Charging)
-                return;
-
-            bool heavy = ChargeProgress >= 1f;
-            var type = heavy ? AttackType.Heavy : AttackType.Light;
+            bool heavy = type == AttackType.Heavy;
             recoveryEnds = Time.timeAsDouble + (heavy ? config.HeavyRecovery : config.LightRecovery);
             SetState(CombatState.Recovery);
             if (!CanFight || State != CombatState.Recovery)
@@ -147,7 +157,9 @@ namespace Padik.Combat
                 return;
             }
 
-            if (!hitDetector.TryStrike(type, heavy ? config.HeavyDamage : config.LightDamage, heavy, out var result))
+            bool connected = hitDetector.TryStrike(type, heavy ? config.HeavyDamage : config.LightDamage, heavy, out var result);
+            playerBlock.RestoreCharges();
+            if (!connected)
             {
                 Report(new AttackReport(type, AttackOutcome.Missed));
                 return;
@@ -176,11 +188,18 @@ namespace Padik.Combat
                 SetState(CombatState.Blocking);
         }
 
+        private void BreakBlock()
+        {
+            pendingBlock = false;
+            blockStunEnds = Time.timeAsDouble + config.BlockBreakStunDuration;
+            SetState(CombatState.Stunned);
+        }
+
         private void CancelActiveInput()
         {
             pendingBlock = false;
             ChargeProgress = 0f;
-            SetState(CombatState.Idle);
+            SetState(IsBlockStunned && !health.IsDead ? CombatState.Stunned : CombatState.Idle);
         }
 
         private void ResetCombat()

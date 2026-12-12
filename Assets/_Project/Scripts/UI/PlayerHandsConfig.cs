@@ -37,8 +37,8 @@ namespace Padik.UI
         [Header("Size and timing")]
         [SerializeField, Tooltip("Image width and height in reference canvas pixels before applying visual scale.")] private Vector2 handSize = new(132f, 148f);
         [SerializeField, Tooltip("Unitless multiplier applied to both hand images."), Min(0.01f)] private float visualScale = 1f;
-        [SerializeField, Tooltip("Requested light animation duration in scaled seconds, capped by combat recovery."), Min(0.01f)] private float lightDuration = 0.25f;
-        [SerializeField, Tooltip("Requested heavy animation duration in scaled seconds, capped by combat recovery."), Min(0.01f)] private float heavyDuration = 0.65f;
+        [SerializeField, Tooltip("Requested light animation duration in scaled seconds, capped by combat recovery."), Min(0.01f)] private float lightDuration = 0.2f;
+        [SerializeField, Tooltip("Requested heavy animation duration in scaled seconds, capped by combat recovery."), Min(0.01f)] private float heavyDuration = 0.4f;
         [SerializeField, Tooltip("Fraction of the light animation spent extending the hand before it returns."), Range(0.05f, 0.95f)] private float lightExtensionFraction = 0.32f;
         [SerializeField, Tooltip("Fraction of the heavy animation spent extending the hand before it returns."), Range(0.05f, 0.95f)] private float heavyExtensionFraction = 0.28f;
 

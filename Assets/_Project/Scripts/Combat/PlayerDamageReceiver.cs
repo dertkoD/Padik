@@ -18,7 +18,7 @@ namespace Padik.Combat
             if (!CanReceiveDamage || !damage.IsValid)
                 return DamageResult.Rejected;
 
-            DamageResult result = playerBlock.Blocks(damage)
+            DamageResult result = playerBlock.TryBlock(damage)
                 ? DamageResult.Blocked
                 : DamageResult.Applied(health.TakeDamage(damage.Amount));
 

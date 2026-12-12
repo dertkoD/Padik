@@ -35,7 +35,7 @@ MonoBehaviour:
   heavyDisplacement: {x: -175, y: 220}
   handSize: {x: 132, y: 148}
   visualScale: 1
-  lightDuration: 0.25
-  heavyDuration: 0.65
+  lightDuration: 0.2
+  heavyDuration: 0.4
   lightExtensionFraction: 0.32
   heavyExtensionFraction: 0.28

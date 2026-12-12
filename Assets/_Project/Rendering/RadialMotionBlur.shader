@@ -36,7 +36,7 @@ Shader "Hidden/Padik/Radial Motion Blur"
 
                 [loop]
                 for (int tap = 1; tap < samples; ++tap)
-                    color += SAMPLE_TEXTURE2D_X(_BlitTexture, sampler_LinearClamp, uv - stepUV * tap);
+                    color += SAMPLE_TEXTURE2D_X_LOD(_BlitTexture, sampler_LinearClamp, uv - stepUV * tap, 0);
 
                 return color / samples;
             }

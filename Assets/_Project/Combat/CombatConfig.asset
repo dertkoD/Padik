@@ -18,7 +18,7 @@ MonoBehaviour:
   kickCharge: 0.7
   kickRecovery: 0.4
   kickStunDuration: 0.75
-  kickKnockbackSpeed: 12
+  kickKnockbackSpeed: 16
   frontalBlockAngle: 120
   maximumBlockCharges: 2
   blockBreakStunDuration: 0.5

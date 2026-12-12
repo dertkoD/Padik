@@ -13,7 +13,7 @@ namespace Padik.Combat
         [SerializeField, Tooltip("Uninterrupted button hold in real seconds before the kick fires."), Min(0.01f)] private float kickCharge = 0.7f;
         [SerializeField, Tooltip("Recovery in scaled seconds after a kick."), Min(0f)] private float kickRecovery = 0.4f;
         [SerializeField, Tooltip("Enemy stun duration from a kick in scaled seconds."), Min(0f)] private float kickStunDuration = 0.75f;
-        [SerializeField, Tooltip("Initial enemy knockback speed in Unity units per second."), Min(0f)] private float kickKnockbackSpeed = 12f;
+        [SerializeField, Tooltip("Initial enemy knockback speed in Unity units per second."), Min(0f)] private float kickKnockbackSpeed = 16f;
         [Header("Block")]
         [SerializeField, Tooltip("Full horizontal angle in degrees inside which the block catches normal attacks."), Range(0f, 180f)] private float frontalBlockAngle = 120f;
         [SerializeField, Tooltip("Number of front hits that can be absorbed before the next eligible hit breaks the block."), Min(1)] private int maximumBlockCharges = 2;

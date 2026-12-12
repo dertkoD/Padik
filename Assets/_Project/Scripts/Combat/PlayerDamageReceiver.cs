@@ -1,6 +1,5 @@
 using System;
-using Padik.Energy;
-using Padik.Safezones;
+using Padik.Health;
 using UnityEngine;
 
 namespace Padik.Combat
@@ -8,12 +7,10 @@ namespace Padik.Combat
     [DisallowMultipleComponent]
     public sealed class PlayerDamageReceiver : MonoBehaviour, IDamageable
     {
-        [SerializeField] private PlayerEnergy energy;
+        [SerializeField] private PlayerHealth health;
         [SerializeField] private PlayerBlock playerBlock;
-        [SerializeField] private PlayerSafezone safezone;
 
-        public bool CanReceiveDamage => isActiveAndEnabled && !energy.IsDepleted
-            && (safezone == null || !safezone.IsEnemyProtected);
+        public bool CanReceiveDamage => isActiveAndEnabled && !health.IsDead;
         public event Action<DamageInfo, DamageResult> OnDamageReceived;
 
         public DamageResult ReceiveDamage(in DamageInfo damage)
@@ -21,13 +18,9 @@ namespace Padik.Combat
             if (!CanReceiveDamage || !damage.IsValid)
                 return DamageResult.Rejected;
 
-            DamageResult result = DamageResult.Blocked;
-            if (!playerBlock.Blocks(damage))
-            {
-                float before = energy.CurrentEnergy;
-                energy.TakeDamage(damage.Amount);
-                result = DamageResult.Applied(before - energy.CurrentEnergy);
-            }
+            DamageResult result = playerBlock.Blocks(damage)
+                ? DamageResult.Blocked
+                : DamageResult.Applied(health.TakeDamage(damage.Amount));
 
             OnDamageReceived?.Invoke(damage, result);
             return result;

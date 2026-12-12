@@ -1,15 +1,15 @@
-using Padik.Energy;
+using Padik.Health;
 using UnityEngine;
 
 namespace Padik.Inventory
 {
     public readonly struct ItemUseContext
     {
-        public PlayerEnergy Energy { get; }
+        public PlayerHealth Health { get; }
 
-        public ItemUseContext(PlayerEnergy energy)
+        public ItemUseContext(PlayerHealth health)
         {
-            Energy = energy;
+            Health = health;
         }
     }
 

@@ -1,5 +1,3 @@
-using System;
-using Padik.Safezones;
 using UnityEngine;
 
 namespace Padik.Enemies
@@ -11,7 +9,6 @@ namespace Padik.Enemies
         [SerializeField] private CharacterController body;
         [SerializeField] private Vector3 areaOffset = new(0f, 0.5f, 0f);
         [SerializeField] private Vector3 areaSize = new(5f, 3f, 12f);
-        [SerializeField] private Safezone[] safezones = Array.Empty<Safezone>();
 
         private Transform root;
         private Bounds area;
@@ -88,16 +85,6 @@ namespace Padik.Enemies
                 end.x = Mathf.Clamp(end.x, Mathf.Min(start.x, min.x), Mathf.Max(start.x, max.x));
                 end.z = Mathf.Clamp(end.z, Mathf.Min(start.z, min.z), Mathf.Max(start.z, max.z));
                 step = end - start;
-
-                foreach (Safezone safezone in safezones)
-                {
-                    if (safezone == null || !safezone.BlocksEnemyStep(start, step, BodyRadius))
-                        continue;
-
-                    step = Vector3.zero;
-                    pushVelocity = Vector3.zero;
-                    break;
-                }
             }
 
             fallSpeed = body.isGrounded ? -2f : fallSpeed + Physics.gravity.y * deltaTime;

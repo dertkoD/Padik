@@ -199,7 +199,6 @@ GameObject:
   - component: {fileID: 8968306797532005432}
   - component: {fileID: 3189903250579084251}
   - component: {fileID: 6096265825846553559}
-  - component: {fileID: 1702682238842471133}
   - component: {fileID: 2109313410345089138}
   - component: {fileID: 7028510524853824403}
   m_Layer: 0
@@ -335,22 +334,6 @@ MonoBehaviour:
   health: {fileID: 4451476809174962577}
   attackOrigin: {fileID: 2330410332799450483}
   detection: {fileID: 3189903250579084251}
---- !u!114 &1702682238842471133
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1917494467284545360}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: df599cc964af75d4d8d27a8735b89700, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Padik.Runtime::Padik.Enemies.EnemyDefeatReward
-  config: {fileID: 11400000, guid: 852d70194a27fb44b94d075bfc433edb, type: 2}
-  health: {fileID: 4451476809174962577}
-  player: {fileID: 0}
-  recipient: {fileID: 0}
 --- !u!114 &2109313410345089138
 MonoBehaviour:
   m_ObjectHideFlags: 0

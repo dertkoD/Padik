@@ -27,6 +27,5 @@ MonoBehaviour:
   <AttackDisplay>k__BackingField: 0.1
   <HitReactionDuration>k__BackingField: 0.15
   <MinimumHitReactionInterval>k__BackingField: 0.65
-  <EnergyReward>k__BackingField: 20
   <MaximumPursuitDistance>k__BackingField: 14
   <UnreachableTimeout>k__BackingField: 1.25

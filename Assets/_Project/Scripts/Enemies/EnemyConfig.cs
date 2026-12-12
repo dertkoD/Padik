@@ -16,7 +16,7 @@ namespace Padik.Enemies
         [field: SerializeField, Tooltip("Scaled seconds between perception samples. Shorter intervals make detection more responsive."), Min(0.02f)] public float DetectionInterval { get; private set; } = 0.15f;
         [field: SerializeField, Tooltip("Scaled seconds spent in the alert state before the enemy pursues or attacks."), Min(0f)] public float AlertDuration { get; private set; } = 0.25f;
         [field: Header("Attack")]
-        [field: SerializeField, Tooltip("Energy units removed by a successful unblocked attack against the player."), Min(0.01f)] public float AttackDamage { get; private set; } = 10f;
+        [field: SerializeField, Tooltip("Combat damage units dealt by an unblocked attack. The player health config converts these units to HP."), Min(0.01f)] public float AttackDamage { get; private set; } = 10f;
         [field: SerializeField, Tooltip("Maximum horizontal strike reach in Unity units."), Min(0.01f)] public float AttackRange { get; private set; } = 5f;
         [field: SerializeField, Tooltip("Full horizontal strike angle in degrees around the direction locked at windup."), Range(1f, 180f)] public float AttackArc { get; private set; } = 70f;
         [field: SerializeField, Tooltip("Scaled seconds between the attack telegraph and the committed hit."), Min(0.01f)] public float AttackWindup { get; private set; } = 0.75f;
@@ -26,7 +26,6 @@ namespace Padik.Enemies
         [field: SerializeField, Tooltip("Scaled seconds for the hit reaction."), Min(0.01f)] public float HitReactionDuration { get; private set; } = 0.15f;
         [field: SerializeField, Tooltip("Minimum scaled seconds between chase interruptions caused by player hits."), Min(0.01f)] public float MinimumHitReactionInterval { get; private set; } = 0.65f;
         [field: Header("Reward and pursuit")]
-        [field: SerializeField, Tooltip("Energy units restored on defeat when the enemy has an enabled reward component."), Min(0f)] public float EnergyReward { get; private set; } = 20f;
         [field: SerializeField, Tooltip("Maximum horizontal pursuit distance in Unity units from spawn."), Min(0.01f)] public float MaximumPursuitDistance { get; private set; } = 14f;
         [field: SerializeField, Tooltip("Scaled seconds without sight or progress before the enemy returns to spawn."), Min(0.15f)] public float UnreachableTimeout { get; private set; } = 1.25f;
     }

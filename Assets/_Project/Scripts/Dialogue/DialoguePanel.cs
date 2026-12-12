@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using Padik.Energy;
+using Padik.Health;
 using Padik.Player;
 using TMPro;
 using UnityEngine;
@@ -13,7 +13,7 @@ namespace Padik.Interaction
     public sealed class DialoguePanel : MonoBehaviour
     {
         [SerializeField] private PlayerInputReader gameplayInput;
-        [SerializeField] private PlayerEnergy energy;
+        [SerializeField] private PlayerHealth health;
         [SerializeField] private GameObject panelRoot;
         [SerializeField] private TMP_Text speakerLabel;
         [SerializeField] private TMP_Text lineLabel;
@@ -43,18 +43,18 @@ namespace Padik.Interaction
             panelRoot.SetActive(false);
         }
 
-        private void OnEnable() => energy.OnEnergyDepleted += CloseOnDefeat;
+        private void OnEnable() => health.OnDied += CloseOnDefeat;
 
         private void OnDisable()
         {
-            energy.OnEnergyDepleted -= CloseOnDefeat;
+            health.OnDied -= CloseOnDefeat;
             Close();
         }
 
         public bool Open(DialogueDefinition definition, string speakerName = null, Action combatSelected = null,
             Action openDoorSelected = null)
         {
-            if (handledFrame == Time.frameCount || IsOpen || energy.IsDepleted || definition == null || definition.GetLine(0) == null)
+            if (handledFrame == Time.frameCount || IsOpen || health.IsDead || definition == null || definition.GetLine(0) == null)
                 return false;
 
             dialogue = definition;
@@ -235,7 +235,7 @@ namespace Padik.Interaction
             
             Cursor.lockState = previousCursorLock;
             Cursor.visible = cursorWasVisible;
-            if (!energy.IsDepleted)
+            if (!health.IsDead)
                 gameplayInput.enabled = gameplayInputWasEnabled;
             OnClosed?.Invoke();
         }

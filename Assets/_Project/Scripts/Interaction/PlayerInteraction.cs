@@ -1,5 +1,5 @@
 using System;
-using Padik.Energy;
+using Padik.Health;
 using Padik.Player;
 using UnityEngine;
 
@@ -10,7 +10,7 @@ namespace Padik.Interaction
     {
         [SerializeField] private Camera aimCamera;
         [SerializeField] private PlayerInputReader input;
-        [SerializeField] private PlayerEnergy energy;
+        [SerializeField] private PlayerHealth health;
         [SerializeField] private InteractionRegistry registry;
         [SerializeField, Min(0f)] private float interactionDistance = 8f;
         [SerializeField] private LayerMask collisionMask = Physics.DefaultRaycastLayers;
@@ -23,12 +23,12 @@ namespace Padik.Interaction
 
         private void OnEnable()
         {
-            energy.OnEnergyDepleted += ClearFocus;
+            health.OnDied += ClearFocus;
         }
 
         private void OnDisable()
         {
-            energy.OnEnergyDepleted -= ClearFocus;
+            health.OnDied -= ClearFocus;
             ClearFocus();
         }
 
@@ -41,7 +41,7 @@ namespace Padik.Interaction
 
         private void LateUpdate()
         {
-            if (!interactionEnabled || energy.IsDepleted || interactionDistance <= 0f)
+            if (!interactionEnabled || health.IsDead || interactionDistance <= 0f)
             {
                 ClearFocus();
                 return;

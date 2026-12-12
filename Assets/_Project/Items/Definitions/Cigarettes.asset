@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Cigarettes
   m_EditorClassIdentifier: Padik.Runtime::Padik.Inventory.ItemDefinition
   displayName: Cigarettes
-  description: Restores up to 5 energy.
+  description: A pack of cigarettes.
   icon: {fileID: 21300000, guid: a547e3706a604ac4cb0cc73697d5b75f, type: 3}
-  useEffect: {fileID: 11400000, guid: c6bcc78492b06d84980e72bc26e21c94, type: 2}
+  useEffect: {fileID: 0}

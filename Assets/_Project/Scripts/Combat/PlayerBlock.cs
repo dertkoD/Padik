@@ -1,4 +1,3 @@
-using Padik.Energy;
 using UnityEngine;
 
 namespace Padik.Combat
@@ -7,20 +6,13 @@ namespace Padik.Combat
     public sealed class PlayerBlock : MonoBehaviour
     {
         [SerializeField] private CombatConfig config;
-        [SerializeField] private PlayerEnergy energy;
         [SerializeField] private Transform facing;
 
         public bool IsBlocking { get; private set; }
 
-        internal void SetBlocking(bool active) => IsBlocking = active && !energy.IsDepleted;
-
-        internal void Tick(float deltaTime)
-        {
-            if (IsBlocking)
-                energy.Drain(config.BlockEnergyPerSecond * deltaTime);
-        }
+        internal void SetBlocking(bool active) => IsBlocking = active;
 
         public bool Blocks(in DamageInfo damage) =>
-            IsBlocking && !energy.IsDepleted && BlockDirection.CanBlock(facing, damage, config.FrontalBlockAngle);
+            IsBlocking && BlockDirection.CanBlock(facing, damage, config.FrontalBlockAngle);
     }
 }

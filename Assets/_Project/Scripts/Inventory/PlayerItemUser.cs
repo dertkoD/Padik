@@ -1,4 +1,4 @@
-using Padik.Energy;
+using Padik.Health;
 using UnityEngine;
 
 namespace Padik.Inventory
@@ -7,7 +7,7 @@ namespace Padik.Inventory
     public sealed class PlayerItemUser : MonoBehaviour
     {
         [SerializeField] private PlayerInventory inventory;
-        [SerializeField] private PlayerEnergy energy;
+        [SerializeField] private PlayerHealth health;
         [SerializeField] private ItemDefinition beerItem;
         [SerializeField] private PlayerBottleThrower bottleThrower;
 
@@ -18,7 +18,7 @@ namespace Padik.Inventory
 
         public bool TryUseSelectedItem()
         {
-            if (!isActiveAndEnabled || !usageEnabled || useInProgress || energy.IsDepleted)
+            if (!isActiveAndEnabled || !usageEnabled || useInProgress || health.IsDead)
                 return false;
 
             int index = inventory.SelectedSlotIndex;
@@ -32,7 +32,7 @@ namespace Padik.Inventory
             {
                 bool used = item == beerItem
                     ? bottleThrower != null && bottleThrower.TryEquip()
-                    : item.UseEffect != null && item.UseEffect.TryApply(new ItemUseContext(energy));
+                    : item.UseEffect != null && item.UseEffect.TryApply(new ItemUseContext(health));
 
                 if (!used)
                     return false;

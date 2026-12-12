@@ -15,10 +15,8 @@ MonoBehaviour:
   lightDamage: 10
   lightRecovery: 0.25
   heavyDamage: 20
-  heavyEnergyCost: 5
   heavyCharge: 1
   heavyRecovery: 0.65
-  blockEnergyPerSecond: 5
   frontalBlockAngle: 120
   attackRange: 5.5
   attackRadius: 0.65

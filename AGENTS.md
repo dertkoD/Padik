@@ -15,6 +15,17 @@
 - For intermediate tasks, check Unity compilation, inspect the Console for errors, and verify new or changed functionality with focused tests or a short smoke test.
 - Skip repeat checks of unchanged systems that the task does not affect.
 
+## Blocking Conditions and Token Efficiency
+
+- If an operation requires manual user interaction, report the blocker and end the current turn.
+- Do not continuously poll Unity, MCP, CLI, or external processes while waiting for the user.
+- Allow no more than one retry after a failed tool operation.
+- Use reasonable timeouts for commands and tests where supported.
+- If Unity displays a modal dialog requiring user interaction, stop further Unity operations.
+- Do not perform unrelated audits or additional work while blocked.
+- Preserve completed work and report the exact action required from the user.
+- Resume only the unfinished part after the user confirms that the blocker has been resolved.
+
 ## Gameplay configuration
 
 - Store new tunable gameplay balance parameters in the relevant ScriptableObject configuration.

@@ -12,10 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f6030c81abed1654d98ee210e4769556, type: 3}
   m_Name: SafezoneConfig
   m_EditorClassIdentifier: Padik.Runtime::Padik.Safezones.SafezoneConfig
-  energyRestore: 100
-  suspendAutoDrain: 1
-  protectFromEnemies: 1
-  protectFromDeathzone: 1
   markerColor: {r: 0.92, g: 0.59, b: 0.3, a: 1}
   markerSize: 0.8
   lightColor: {r: 1, g: 0.68, b: 0.36, a: 1}

@@ -1,4 +1,4 @@
-using Padik.Energy;
+using Padik.Health;
 using Padik.Player;
 using UnityEngine;
 
@@ -10,10 +10,10 @@ namespace Padik.Inventory
         [SerializeField] private PlayerInputReader input;
         [SerializeField] private PlayerInventory inventory;
         [SerializeField] private PlayerItemUser itemUser;
-        [SerializeField] private PlayerEnergy energy;
+        [SerializeField] private PlayerHealth health;
 
         private bool inventoryInputEnabled = true;
-        private bool CanHandleInput => inventoryInputEnabled && !energy.IsDepleted;
+        private bool CanHandleInput => inventoryInputEnabled && !health.IsDead;
 
         public void SetInventoryInputEnabled(bool enabled) => inventoryInputEnabled = enabled;
 

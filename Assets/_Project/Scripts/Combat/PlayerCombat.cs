@@ -1,5 +1,5 @@
 using System;
-using Padik.Energy;
+using Padik.Health;
 using Padik.Player;
 using UnityEngine;
 using Padik.Inventory;
@@ -7,7 +7,7 @@ using Padik.Inventory;
 namespace Padik.Combat
 {
     public enum CombatState { Idle, Charging, Recovery, Blocking }
-    public enum AttackOutcome { Hit, Blocked, Missed, Rejected, InsufficientEnergy, Depleted }
+    public enum AttackOutcome { Hit, Blocked, Missed, Rejected, Dead }
 
     public readonly struct AttackReport
     {
@@ -28,7 +28,7 @@ namespace Padik.Combat
     {
         [SerializeField] private CombatConfig config;
         [SerializeField] private PlayerInputReader input;
-        [SerializeField] private PlayerEnergy energy;
+        [SerializeField] private PlayerHealth health;
         [SerializeField] private MeleeHitDetector hitDetector;
         [SerializeField] private PlayerBlock playerBlock;
         [SerializeField] private PlayerBottleThrower bottleThrower;
@@ -41,7 +41,7 @@ namespace Padik.Combat
         public CombatState State { get; private set; }
         public float ChargeProgress { get; private set; }
         public AttackReport? LastAttack { get; private set; }
-        private bool CanFight => isActiveAndEnabled && combatEnabled && !energy.IsDepleted;
+        private bool CanFight => isActiveAndEnabled && combatEnabled && !health.IsDead;
 
         public event Action<CombatState> OnStateChanged;
         public event Action OnAttackChargeStarted;
@@ -64,8 +64,7 @@ namespace Padik.Combat
             input.OnAttackReleased += ReleaseCharge;
             input.OnBlockChanged += ChangeBlock;
             input.OnCombatInputCancelled += CancelActiveInput;
-            energy.OnEnergyDepleted += CancelActiveInput;
-            energy.OnRunStarted += ResetCombat;
+            health.OnDied += CancelActiveInput;
         }
 
         private void OnDisable()
@@ -74,10 +73,11 @@ namespace Padik.Combat
             input.OnAttackReleased -= ReleaseCharge;
             input.OnBlockChanged -= ChangeBlock;
             input.OnCombatInputCancelled -= CancelActiveInput;
-            energy.OnEnergyDepleted -= CancelActiveInput;
-            energy.OnRunStarted -= ResetCombat;
+            health.OnDied -= CancelActiveInput;
             CancelActiveInput();
         }
+
+        private void Start() => ResetCombat();
 
         private void Update()
         {
@@ -89,9 +89,6 @@ namespace Padik.Combat
                 case CombatState.Charging:
                     UpdateCharge();
                     break;
-                case CombatState.Blocking:
-                    playerBlock.Tick(Time.deltaTime);
-                    break;
                 case CombatState.Recovery when Time.timeAsDouble >= recoveryEnds:
                     SetState(pendingBlock ? CombatState.Blocking : CombatState.Idle);
                     break;
@@ -102,7 +99,7 @@ namespace Padik.Combat
         {
             if (!CanFight || State != CombatState.Idle || Time.timeAsDouble < recoveryEnds)
                 return;
-            
+
             if (bottleThrower != null && bottleThrower.TryThrow())
                 return;
 
@@ -135,32 +132,18 @@ namespace Padik.Combat
 
             bool heavy = ChargeProgress >= 1f;
             var type = heavy ? AttackType.Heavy : AttackType.Light;
-            float cost = heavy ? config.HeavyEnergyCost : 0f;
-            if (!energy.HasEnough(cost))
-            {
-                SetState(CombatState.Idle);
-                Report(new AttackReport(type, AttackOutcome.InsufficientEnergy));
-                return;
-            }
-
             recoveryEnds = Time.timeAsDouble + (heavy ? config.HeavyRecovery : config.LightRecovery);
             SetState(CombatState.Recovery);
-            if (cost > 0f && !energy.TrySpend(cost))
-            {
-                Report(new AttackReport(type, AttackOutcome.InsufficientEnergy));
-                return;
-            }
-
             if (!CanFight || State != CombatState.Recovery)
             {
-                Report(new AttackReport(type, energy.IsDepleted ? AttackOutcome.Depleted : AttackOutcome.Rejected));
+                Report(new AttackReport(type, health.IsDead ? AttackOutcome.Dead : AttackOutcome.Rejected));
                 return;
             }
 
             OnAttackExecuted?.Invoke(type);
             if (!CanFight || State != CombatState.Recovery)
             {
-                Report(new AttackReport(type, energy.IsDepleted ? AttackOutcome.Depleted : AttackOutcome.Rejected));
+                Report(new AttackReport(type, health.IsDead ? AttackOutcome.Dead : AttackOutcome.Rejected));
                 return;
             }
 

@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Padik.Combat;
-using Padik.Energy;
+using Padik.Health;
 using UnityEngine;
 
 
@@ -10,7 +10,7 @@ namespace Padik.Inventory
     [DisallowMultipleComponent]
     public sealed class PlayerBurp : MonoBehaviour
     {
-        [SerializeField] private PlayerEnergy energy;
+        [SerializeField] private PlayerHealth health;
         [SerializeField] private Collider playerBody;
         [SerializeField] private DamageableRegistry damageables;
         [SerializeField] private AudioSource audioSource;
@@ -26,21 +26,19 @@ namespace Padik.Inventory
 
         private void OnEnable()
         {
-            energy.OnEnergyDepleted += Cancel;
-            energy.OnRunStarted += Cancel;
+            health.OnDied += Cancel;
             Cancel();
         }
 
         private void OnDisable()
         {
-            energy.OnEnergyDepleted -= Cancel;
-            energy.OnRunStarted -= Cancel;
+            health.OnDied -= Cancel;
             Cancel();
         }
 
         public void StartCountdown()
         {
-            if (!isActiveAndEnabled || energy.IsDepleted || IsPending)
+            if (!isActiveAndEnabled || health.IsDead || IsPending)
                 return;
 
             timeLeft = config.BurpDelay;

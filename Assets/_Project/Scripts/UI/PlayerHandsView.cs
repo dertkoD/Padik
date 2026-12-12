@@ -1,5 +1,5 @@
 using Padik.Combat;
-using Padik.Energy;
+using Padik.Health;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,7 +9,7 @@ namespace Padik.UI
     public sealed class PlayerHandsView : MonoBehaviour
     {
         [SerializeField] private PlayerCombat combat;
-        [SerializeField] private PlayerEnergy energy;
+        [SerializeField] private PlayerHealth health;
         [SerializeField] private CombatConfig combatConfig;
         [SerializeField] private PlayerHandsConfig config;
         [SerializeField] private Image leftHand;
@@ -44,7 +44,7 @@ namespace Padik.UI
             combat.OnChargeProgress += ShowCharge;
             combat.OnAttackExecuted += PlayAttack;
             combat.OnCombatReset += ResetAppearance;
-            energy.OnEnergyDepleted += HideHands;
+            health.OnDied += HideHands;
             ShowCombatState(combat.State);
         }
 
@@ -54,7 +54,7 @@ namespace Padik.UI
             combat.OnChargeProgress -= ShowCharge;
             combat.OnAttackExecuted -= PlayAttack;
             combat.OnCombatReset -= ResetAppearance;
-            energy.OnEnergyDepleted -= HideHands;
+            health.OnDied -= HideHands;
             HideHands();
         }
 
@@ -82,7 +82,7 @@ namespace Padik.UI
 
         private void ShowCombatState(CombatState state)
         {
-            if (energy.IsDepleted)
+            if (health.IsDead)
             {
                 HideHands();
                 return;

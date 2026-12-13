@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.AI;
 
 namespace Padik.Enemies
 {
@@ -15,6 +16,9 @@ namespace Padik.Enemies
         private float fallSpeed;
         private Vector3 pushVelocity;
         private EnemyGroup group;
+        private const float PathRefreshInterval = 0.25f;
+        private const float NavMeshSampleRadius = 0.5f;
+        private const float CornerReachDistance = 0.1f;
 
         public Vector3 SpawnPosition { get; private set; }
         public Quaternion SpawnRotation { get; private set; }
@@ -23,6 +27,13 @@ namespace Padik.Enemies
         internal Vector3 Position => root.position;
         internal float BodyRadius { get; private set; }
         internal float BodyHeight { get; private set; }
+        private readonly Vector3[] pathCorners = new Vector3[32];
+        private NavMeshPath pursuitPath;
+        private double nextPathRefresh;
+        private int pathCornerCount;
+        private int nextPathCorner;
+        private Vector3 FeetPosition =>
+            body.transform.TransformPoint(body.center - Vector3.up * (body.height * 0.5f));
 
         private void Awake()
         {
@@ -32,6 +43,7 @@ namespace Padik.Enemies
             area = new Bounds(SpawnPosition + areaOffset, areaSize);
             BodyRadius = body.radius + body.skinWidth;
             BodyHeight = body.height;
+            pursuitPath = new NavMeshPath();
         }
 
         internal void SetGroup(EnemyGroup enemyGroup) => group = enemyGroup;
@@ -54,7 +66,8 @@ namespace Padik.Enemies
 
         public void FaceSpawn() => root.rotation = SpawnRotation;
 
-        public float Step(float deltaTime, Vector3? destination = null)
+        public float Step(float deltaTime, Vector3? destination = null, bool clampToArea = true,
+            bool stayOnNavMesh = false, float? speedOverride = null)
         {
             if (!body.enabled)
                 return 0f;
@@ -66,7 +79,8 @@ namespace Padik.Enemies
                 Vector3 offset = HorizontalOffset(point);
                 if (offset.sqrMagnitude > 0.001f)
                 {
-                    horizontal = Vector3.ClampMagnitude(offset, config.MovementSpeed * deltaTime);
+                    float speed = speedOverride ?? config.MovementSpeed;
+                    horizontal = Vector3.ClampMagnitude(offset, speed * deltaTime);
                     Face(point);
                 }
             }
@@ -78,15 +92,24 @@ namespace Padik.Enemies
                 if (group != null)
                     step = group.SeparateStep(this, start, step);
 
-                Vector3 end = start + step;
-                Vector3 min = area.min;
-                Vector3 max = area.max;
-                // An actor just outside the bounds can retreat at its normal step speed.
-                end.x = Mathf.Clamp(end.x, Mathf.Min(start.x, min.x), Mathf.Max(start.x, max.x));
-                end.z = Mathf.Clamp(end.z, Mathf.Min(start.z, min.z), Mathf.Max(start.z, max.z));
-                step = end - start;
+                if (clampToArea)
+                {
+                    Vector3 end = start + step;
+                    Vector3 min = area.min;
+                    Vector3 max = area.max;
+                    // An actor just outside the bounds can retreat at its normal step speed.
+                    end.x = Mathf.Clamp(end.x, Mathf.Min(start.x, min.x), Mathf.Max(start.x, max.x));
+                    end.z = Mathf.Clamp(end.z, Mathf.Min(start.z, min.z), Mathf.Max(start.z, max.z));
+                    step = end - start;
+                }
             }
-
+            
+            if (stayOnNavMesh && step.sqrMagnitude > 0f &&
+                !TryGetWalkableLine(FeetPosition + step, 0.05f, out _))
+            {
+                step = Vector3.zero;
+            }
+            
             fallSpeed = body.isGrounded ? -2f : fallSpeed + Physics.gravity.y * deltaTime;
             CollisionFlags collisions = body.Move(step + Vector3.up * (fallSpeed * deltaTime));
             if ((collisions & CollisionFlags.Sides) != 0)
@@ -121,6 +144,72 @@ namespace Padik.Enemies
         {
             Gizmos.color = Color.green;
             Gizmos.DrawWireCube((Application.isPlaying ? SpawnPosition : transform.position) + areaOffset, areaSize);
+        }
+
+        public void FollowPursuitPath(float deltaTime, double now, Vector3 targetGround, bool stayOnNavMesh = false)
+        {
+            if (now >= nextPathRefresh)
+            {
+                nextPathRefresh = now + PathRefreshInterval;
+                RefreshPursuitPath(targetGround);
+            }
+
+            float reachSquared = CornerReachDistance * CornerReachDistance;
+            while (nextPathCorner < pathCornerCount && HorizontalOffset(pathCorners[nextPathCorner]).sqrMagnitude <= reachSquared)
+            {
+                nextPathCorner++;
+            }
+            
+            if (nextPathCorner < pathCornerCount)
+                Step(deltaTime, pathCorners[nextPathCorner],
+                    clampToArea: false, stayOnNavMesh: stayOnNavMesh);
+            else
+                Step(deltaTime);
+            
+        }
+
+        private void RefreshPursuitPath(Vector3 targetGround)
+        {
+            pathCornerCount = 0;
+            nextPathCorner = 0;
+
+            Vector3 localFeet = body.center - Vector3.up * (body.height * 0.5f);
+            Vector3 feet = body.transform.TransformPoint(localFeet);
+            
+            if (!NavMesh.SamplePosition(feet, out var start, NavMeshSampleRadius, NavMesh.AllAreas)
+                || !NavMesh.SamplePosition(targetGround, out var goal, NavMeshSampleRadius, NavMesh.AllAreas))
+                return;
+            
+            if (!NavMesh.CalculatePath(start.position, goal.position, NavMesh.AllAreas, pursuitPath))
+                return;
+
+            pathCornerCount = pursuitPath.GetCornersNonAlloc(pathCorners);
+            nextPathCorner = 1;
+        }
+        
+        private bool TryGetWalkableLine(Vector3 destination, float tolerance, out Vector3 point)
+        {
+            point = default;
+
+            if (!NavMesh.SamplePosition(FeetPosition, out var from, NavMeshSampleRadius, NavMesh.AllAreas) ||
+                !NavMesh.SamplePosition(destination, out var to, NavMeshSampleRadius, NavMesh.AllAreas))
+                return false;
+
+            Vector3 snap = to.position - destination;
+            snap.y = 0f;
+
+            if (snap.sqrMagnitude > tolerance * tolerance ||
+                NavMesh.Raycast(from.position, to.position, out _, NavMesh.AllAreas))
+                return false;
+
+            point = to.position;
+            return true;
+        }
+        
+        public bool TryGetWaitingOrbitPoint(Vector3 candidate, out Vector3 point)
+        {
+            return TryGetWalkableLine(candidate, 0.2f, out point)
+                   && Mathf.Abs(point.y - FeetPosition.y) <= 0.25f;
         }
     }
 }

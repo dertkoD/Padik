@@ -18,3 +18,5 @@ MonoBehaviour:
   <MinimumEnemySeparation>k__BackingField: 2.2
   <WaitingColor>k__BackingField: {r: 0.65, g: 0.27, b: 0.08, a: 1}
   <ShareAggression>k__BackingField: 1
+  <WaitingOrbitAngle>k__BackingField: 25
+  <WaitingOrbitPause>k__BackingField: 0.6

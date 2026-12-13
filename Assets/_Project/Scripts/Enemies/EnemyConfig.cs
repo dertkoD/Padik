@@ -18,8 +18,14 @@ namespace Padik.Enemies
         [field: Header("Attack")]
         [field: SerializeField, Tooltip("Combat damage units dealt by an unblocked attack. The player health config converts these units to HP."), Min(0.01f)] public float AttackDamage { get; private set; } = 10f;
         [field: SerializeField, Tooltip("Maximum horizontal strike reach in Unity units."), Min(0.01f)] public float AttackRange { get; private set; } = 5f;
-        [field: SerializeField, Tooltip("Full horizontal strike angle in degrees around the direction locked at windup."), Range(1f, 180f)] public float AttackArc { get; private set; } = 70f;
-        [field: SerializeField, Tooltip("Scaled seconds between the attack telegraph and the committed hit."), Min(0.01f)] public float AttackWindup { get; private set; } = 0.75f;
+        [field: SerializeField, Tooltip("Full horizontal strike angle around the direction locked when the enemy lunges, or when its windup begins for attacks without a lunge."), Range(1f, 180f)] public float AttackArc { get; private set; } = 70f;
+        [field: SerializeField, Tooltip("Scaled seconds of telegraph before the enemy lunges or strikes."), Min(0.01f)] public float AttackWindup { get; private set; } = 0.75f;
+        [field: SerializeField, Min(0f), Tooltip("Forward distance covered by the attack lunge. Zero disables the lunge.")]
+        public float AttackLungeDistance { get; private set; }
+
+        [field: SerializeField, Min(0.01f), Tooltip("Duration of the attack lunge in scaled seconds.")]
+        public float AttackLungeDuration { get; private set; } = 0.13f;
+
         [field: SerializeField, Tooltip("Scaled seconds from a committed hit until another attack can begin."), Min(0.02f)] public float AttackRecovery { get; private set; } = 1f;
         [field: SerializeField, Tooltip("Scaled seconds the committed attack remains visible, within its recovery."), Min(0.01f)] public float AttackDisplay { get; private set; } = 0.10f;
         [field: Header("Reactions")]

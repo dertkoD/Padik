@@ -13,16 +13,18 @@ MonoBehaviour:
   m_Name: GopnikConfig
   m_EditorClassIdentifier: Padik.Runtime::Padik.Enemies.EnemyConfig
   <MaxHealth>k__BackingField: 30
-  <MovementSpeed>k__BackingField: 7
+  <MovementSpeed>k__BackingField: 13
   <KnockbackDeceleration>k__BackingField: 16
   <DetectionDistance>k__BackingField: 20
-  <FieldOfView>k__BackingField: 120
+  <FieldOfView>k__BackingField: 360
   <DetectionInterval>k__BackingField: 0.15
   <AlertDuration>k__BackingField: 0.25
   <AttackDamage>k__BackingField: 10
   <AttackRange>k__BackingField: 5
   <AttackArc>k__BackingField: 70
-  <AttackWindup>k__BackingField: 0.75
+  <AttackWindup>k__BackingField: 0.35
+  <AttackLungeDistance>k__BackingField: 3
+  <AttackLungeDuration>k__BackingField: 0.13
   <AttackRecovery>k__BackingField: 1
   <AttackDisplay>k__BackingField: 0.1
   <HitReactionDuration>k__BackingField: 0.15

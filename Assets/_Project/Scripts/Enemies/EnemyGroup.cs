@@ -141,5 +141,22 @@ namespace Padik.Enemies
 
             return step;
         }
+        
+        internal int GetWaitingSide(EnemyStateMachine waiting)
+        {
+            int side = 1;
+
+            for (int i = 0; i < memberCount; i++)
+            {
+                EnemyStateMachine member = roster[i];
+                if (member == waiting)
+                    break;
+
+                if (member != null && member.IsAlive && member.IsHostile && !member.HasAttackSlot)
+                    side = -side;
+            }
+
+            return side;
+        }
     }
 }

@@ -25,5 +25,11 @@ namespace Padik.Enemies
         [field: Header("Aggression")]
         [field: SerializeField, Tooltip("Alerts living members in this group when an ally spots the target, is hit by the target, or is explicitly made hostile.")]
         public bool ShareAggression { get; private set; } = true;
+        
+        [field: SerializeField, Range(5f, 60f), Tooltip("Degrees around the player per waiting move.")]
+        public float WaitingOrbitAngle { get; private set; } = 25f;
+
+        [field: SerializeField, Min(0f), Tooltip("Seconds to pause between waiting moves.")]
+        public float WaitingOrbitPause { get; private set; } = 0.6f;
     }
 }

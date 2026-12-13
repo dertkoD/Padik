@@ -50,7 +50,7 @@ namespace Padik.UI
                 EnemyState.Alert => EnemySpriteState.Alert,
                 EnemyState.Chase => EnemySpriteState.Moving,
                 EnemyState.AttackWindup => EnemySpriteState.AttackWindup,
-                EnemyState.Attack => EnemySpriteState.Attacking,
+                EnemyState.AttackLunge or EnemyState.Attack => EnemySpriteState.Attacking,
                 EnemyState.Recovery => EnemySpriteState.Recovery,
                 EnemyState.HitReaction => EnemySpriteState.Hit,
                 EnemyState.Stunned => EnemySpriteState.Stunned,

@@ -19,6 +19,7 @@ namespace Padik.UI
         [SerializeField] private SpriteRenderer spriteRenderer;
         [SerializeField] private Appearance idle;
         [SerializeField] private Appearance moving;
+        [SerializeField] private Sprite alternateWalkSprite;
         [SerializeField] private Appearance attackWindup;
         [SerializeField] private Appearance attacking;
         [SerializeField] private Appearance blocking;
@@ -37,6 +38,8 @@ namespace Padik.UI
         private Vector3 uprightPosition;
         private Vector3 uprightScale;
         private Color waitingTint;
+        private Vector3 previousPosition;
+        private float walkElapsed;
 
         private void Awake()
         {
@@ -45,7 +48,42 @@ namespace Padik.UI
             uprightScale = spritePose.localScale;
         }
 
-        private void OnEnable() => Render(baseState);
+        private void OnEnable()
+        {
+            previousPosition = transform.position;
+            walkElapsed = 0f;
+            Render(baseState);
+        }
+        
+        private void LateUpdate()
+        {
+            Vector3 position = transform.position;
+            Vector3 displacement = position - previousPosition;
+            previousPosition = position;
+            displacement.y = 0f;
+
+            bool canShowWalk = baseState is EnemySpriteState.Moving
+                or EnemySpriteState.WaitingForAttack;
+
+            if (!canShowWalk || reaction != null || moving.Sprite == null)
+            {
+                walkElapsed = 0f;
+                return;
+            }
+
+            if (displacement.sqrMagnitude <= 0.000001f)
+            {
+                walkElapsed = 0f;
+                spriteRenderer.sprite = idle.Sprite;
+                return;
+            }
+
+            walkElapsed += Time.deltaTime;
+            int frame = Mathf.FloorToInt(walkElapsed / 0.12f);
+            spriteRenderer.sprite = frame % 2 == 0 || alternateWalkSprite == null
+                ? moving.Sprite
+                : alternateWalkSprite;
+        }
         private void OnDisable() => StopReaction();
 
         public void SetState(EnemySpriteState state) => SetState(state, default);

@@ -27,7 +27,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 2.3, z: 0}
-  m_LocalScale: {x: 170.00002, y: 460, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1495783950865068756}
@@ -81,8 +81,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 127279d577f25ac4ea17dae3782e5074, type: 3}
-  m_Color: {r: 0.65882355, g: 0.32156864, b: 0.25490198, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 95e4c9dfac6099342a328070dfb2f50b, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -153,37 +153,38 @@ MonoBehaviour:
   m_EditorClassIdentifier: Padik.Runtime::Padik.UI.EnemySpriteView
   spriteRenderer: {fileID: 73456998769405086}
   idle:
-    Sprite: {fileID: 21300000, guid: 127279d577f25ac4ea17dae3782e5074, type: 3}
-    Tint: {r: 0.65882355, g: 0.32156864, b: 0.25490198, a: 1}
+    Sprite: {fileID: 21300000, guid: 95e4c9dfac6099342a328070dfb2f50b, type: 3}
+    Tint: {r: 1, g: 1, b: 1, a: 1}
   moving:
-    Sprite: {fileID: 0}
-    Tint: {r: 0.83137256, g: 0.25882354, b: 0.23921569, a: 1}
+    Sprite: {fileID: 21300000, guid: 8d71c1e535beb054ba1d311555acf19a, type: 3}
+    Tint: {r: 1, g: 1, b: 1, a: 1}
+  alternateWalkSprite: {fileID: 21300000, guid: 055f14f45527d1f4cb29a250b0ad5856, type: 3}
   attackWindup:
-    Sprite: {fileID: 0}
-    Tint: {r: 0.9764706, g: 0.827451, b: 0.2509804, a: 1}
+    Sprite: {fileID: 21300000, guid: 46095abf89ba2874696dde3259ed1bd5, type: 3}
+    Tint: {r: 1, g: 1, b: 1, a: 1}
   attacking:
-    Sprite: {fileID: 0}
-    Tint: {r: 1, g: 0.15294118, b: 0.13725491, a: 1}
+    Sprite: {fileID: 21300000, guid: 3444465bc3110d3408d1e57d4989fd2c, type: 3}
+    Tint: {r: 1, g: 1, b: 1, a: 1}
   blocking:
     Sprite: {fileID: 0}
     Tint: {r: 0, g: 0, b: 0, a: 0}
   hit:
-    Sprite: {fileID: 0}
+    Sprite: {fileID: 21300000, guid: ff0d21af62903b048b7ffe2c128365d8, type: 3}
     Tint: {r: 1, g: 1, b: 1, a: 1}
   stunned:
-    Sprite: {fileID: 0}
-    Tint: {r: 0, g: 0, b: 0, a: 0}
+    Sprite: {fileID: 21300000, guid: ff0d21af62903b048b7ffe2c128365d8, type: 3}
+    Tint: {r: 1, g: 1, b: 1, a: 0}
   defeated:
-    Sprite: {fileID: 0}
-    Tint: {r: 0.47843137, g: 0.49411765, b: 0.52156866, a: 1}
+    Sprite: {fileID: 21300000, guid: 6d1a13999fef75a4ebeba53d891a981c, type: 3}
+    Tint: {r: 1, g: 1, b: 1, a: 1}
   alert:
     Sprite: {fileID: 0}
-    Tint: {r: 0.9529412, g: 0.5568628, b: 0.22745098, a: 1}
+    Tint: {r: 1, g: 1, b: 1, a: 1}
   recovery:
     Sprite: {fileID: 0}
-    Tint: {r: 0.59607846, g: 0.44313726, b: 0.81960785, a: 1}
-  defeatedScale: {x: 1, y: 0.2, z: 1}
-  defeatedOffset: {x: 0, y: -1.84, z: 0}
+    Tint: {r: 1, g: 1, b: 1, a: 1}
+  defeatedScale: {x: 1, y: 1, z: 1}
+  defeatedOffset: {x: 0, y: 0, z: 0}
 --- !u!1 &1917494467284545360
 GameObject:
   m_ObjectHideFlags: 0

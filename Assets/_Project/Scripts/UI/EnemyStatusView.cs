@@ -58,14 +58,15 @@ namespace Padik.UI
                 EnemyState.WaitingForAttack => EnemySpriteState.WaitingForAttack,
                 _ => EnemySpriteState.Idle
             }, enemy.Group != null ? enemy.Group.Config.WaitingColor : default);
-            Vector3 position = normalDisplayPosition;
+            /*Vector3 position = normalDisplayPosition;
             if (state == EnemyState.Defeated)
                 position.y = defeatedDisplayHeight;
-            display.anchoredPosition3D = position;
+            display.anchoredPosition3D = position;*/
+            display.gameObject.SetActive(state != EnemyState.Defeated);
             RenderLabel();
         }
 
-        private void FlashHit(DamageInfo _)
+        private void FlashHit(DamageInfo _) 
         {
             if (!health.IsDefeated && enemy.State is not (EnemyState.HitReaction or EnemyState.Stunned))
                 appearance.ShowReaction(EnemySpriteState.Hit, config.HitReactionDuration);

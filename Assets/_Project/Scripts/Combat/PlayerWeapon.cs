@@ -12,6 +12,7 @@ namespace Padik.Combat
         [SerializeField] private DamageableRegistry damageables;
 
         private BottleProjectile projectile;
+        internal bool MeleeInHands { get; set; }
 
         public WeaponConfig Equipped { get; private set; }
         public int RemainingMeleeUses { get; private set; }
@@ -20,7 +21,7 @@ namespace Padik.Combat
 
         internal bool TryEquip(WeaponConfig config, BottleProjectile throwable)
         {
-            if (!isActiveAndEnabled || health.IsDead || Equipped != null || config == null || throwable == null)
+            if (!isActiveAndEnabled || health.IsDead || MeleeInHands || Equipped != null || config == null || throwable == null)
                 return false;
 
             projectile = throwable;

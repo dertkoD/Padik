@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bfcae9806db7ad468bdadd844aa97b8, type: 3}
+  m_Name: PipeConfig
+  m_EditorClassIdentifier: Padik.Runtime::Padik.Combat.MeleeWeaponConfig
+  durability: 3
+  canBlock: 0
+  idle: IdleRight
+  attacks:
+  - animationState: SwingRight
+    idleAfter: IdleLeft
+    fromRight: 1
+    damage: 9
+    reach: 6
+    arc: 110
+    stun: 0.25
+    push: 0
+    slide: 0
+    hitstop: 0
+    effectHold: 0
+    effect: TingRight
+    sound: {fileID: 8300000, guid: 29f125a71e5f50e46b213ee66d62fe4e, type: 3}
+  - animationState: SwingLeft
+    idleAfter: IdleRight
+    fromRight: 0
+    damage: 9
+    reach: 6
+    arc: 110
+    stun: 0.25
+    push: 0
+    slide: 0
+    hitstop: 0
+    effectHold: 0
+    effect: TingLeft
+    sound: {fileID: 8300000, guid: 3d9a54be7076b2d4ba2c8ccd516d037f, type: 3}
+  useFinisher: 1
+  finisher:
+    animationState: Finisher
+    idleAfter: IdleRight
+    fromRight: 1
+    damage: 24
+    reach: 6
+    arc: 110
+    stun: 0.8
+    push: 24
+    slide: 20
+    hitstop: 0.4
+    effectHold: 0.42
+    effect: Bam
+    sound: {fileID: 8300000, guid: e15f81c3dfdf578448eb50ec2b4d7319, type: 3}
+  bob: 12
+  strideRate: 1.65
+  sway: 19
+  volume: 0.7

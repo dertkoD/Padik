@@ -1541,6 +1541,7 @@ GameObject:
   - component: {fileID: 6334437488887275058}
   - component: {fileID: 8604339750513734662}
   - component: {fileID: 4670871690535315880}
+  - component: {fileID: 4632725359974896675}
   - component: {fileID: 1160766979161492907}
   - component: {fileID: 3550066781926761732}
   - component: {fileID: 1468769861230164328}
@@ -1624,6 +1625,103 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Padik.Player.PlayerInputReader
   inputActions: {fileID: -944628639613478452, guid: 33315adc330333247a394a46dae537a3, type: 3}
+--- !u!82 &4632725359974896675
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5044319228636556357}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!114 &1160766979161492907
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1764,6 +1862,17 @@ MonoBehaviour:
   hitDetector: {fileID: 7252434253425187817}
   playerBlock: {fileID: 3144846136498453928}
   weapon: {fileID: 3717061507013323767}
+  melee:
+    prefab: {fileID: 2387595510108449344, guid: 7fda618953935614b9f3203caccac0a8, type: 3}
+    sound: {fileID: 4632725359974896675}
+    movement: {fileID: 1160766979161492907}
+    hands: {fileID: 5845485905602404259}
+    eye: {fileID: 5154847454183548839}
+    aim: {fileID: 225198196848854388}
+    registry: {fileID: 1576512378722114025}
+    layers:
+      serializedVersion: 2
+      m_Bits: 51
 --- !u!114 &3144846136498453928
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1865,7 +1974,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0029339dedc1d574a893ad9573df4d09, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Padik.Runtime::Padik.Player.PlayerHitstop
   config: {fileID: 11400000, guid: 568c4f21b3134ea47a9c65c9a5cd2657, type: 2}
   combat: {fileID: 6491800989595564960}
@@ -1880,7 +1989,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ad07baf0f901e7849be931b9b9462394, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Padik.Runtime::Padik.Player.PlayerRadialBlur
   config: {fileID: 11400000, guid: 568c4f21b3134ea47a9c65c9a5cd2657, type: 2}
   movement: {fileID: 1160766979161492907}

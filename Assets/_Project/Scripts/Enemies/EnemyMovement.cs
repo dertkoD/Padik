@@ -85,6 +85,8 @@ namespace Padik.Enemies
                 }
             }
 
+            // Pursuit bounds constrain AI destinations, not external impulses.
+            bool pushed = pushVelocity.sqrMagnitude > 0f;
             Vector3 step = horizontal + pushVelocity * deltaTime;
             pushVelocity = Vector3.MoveTowards(pushVelocity, Vector3.zero, config.KnockbackDeceleration * deltaTime);
             if (step.sqrMagnitude > 0f)
@@ -92,7 +94,7 @@ namespace Padik.Enemies
                 if (group != null)
                     step = group.SeparateStep(this, start, step);
 
-                if (clampToArea)
+                if (clampToArea && !pushed)
                 {
                     Vector3 end = start + step;
                     Vector3 min = area.min;
@@ -104,6 +106,12 @@ namespace Padik.Enemies
                 }
             }
             
+            if (pushed && step.sqrMagnitude > 0f && !HasFloorAlongPush(step))
+            {
+                pushVelocity = Vector3.zero;
+                step = Vector3.zero;
+            }
+
             if (stayOnNavMesh && step.sqrMagnitude > 0f &&
                 !TryGetWalkableLine(FeetPosition + step, 0.05f, out _))
             {
@@ -187,6 +195,27 @@ namespace Padik.Enemies
             nextPathCorner = 1;
         }
         
+        private bool HasFloorAlongPush(Vector3 step)
+        {
+            // Sample the path, including a small margin ahead of the feet near ledges.
+            Vector3 feet = FeetPosition;
+            float margin = Mathf.Max(.1f, body.skinWidth);
+            float rise = body.stepOffset + margin;
+            float length = step.magnitude + margin;
+            int samples = Mathf.CeilToInt(length / Mathf.Max(.2f, BodyRadius * .5f));
+            Vector3 increment = step.normalized * (length / samples);
+            for (int i = 0; i < samples; i++)
+            {
+                Vector3 origin = feet + increment + Vector3.up * rise;
+                if (!Physics.Raycast(origin, Vector3.down, out var floor, rise * 2f,
+                        Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore) ||
+                    floor.collider == body || floor.normal.y < .6f)
+                    return false;
+                feet = floor.point;
+            }
+            return true;
+        }
+
         private bool TryGetWalkableLine(Vector3 destination, float tolerance, out Vector3 point)
         {
             point = default;

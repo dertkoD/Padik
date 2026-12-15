@@ -55,9 +55,11 @@ namespace Padik.Player
 
             switch (report.Type)
             {
+                case AttackType.MeleeSweep:
                 case AttackType.Light:
                     Emit(config.LightHit);
                     break;
+                case AttackType.MeleeFinisher:
                 case AttackType.Kick:
                     Emit(config.KickHit);
                     break;

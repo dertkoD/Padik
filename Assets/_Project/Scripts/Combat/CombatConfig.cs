@@ -8,6 +8,17 @@ namespace Padik.Combat
         [Header("Light attack")]
         [SerializeField, Tooltip("Health points dealt by a landed light attack."), Min(0f)] private float lightDamage = 10f;
         [SerializeField, Tooltip("Cooldown in scaled seconds after executing a light attack."), Min(0f)] private float lightRecovery = 0.2f;
+        [Header("Uppercut")]
+        [SerializeField, Min(0.01f), Tooltip("Continuous unarmed attack-button hold in unscaled seconds before an uppercut fires.")]
+        private float uppercutChargeDuration = 0.7f;
+        [SerializeField, Min(0f), Tooltip("Enemy health points lost on a successful uppercut.")]
+        private float uppercutDamage = 5f;
+        [SerializeField, Min(0.01f), Tooltip("Initial upward speed in Unity units per scaled second when an uppercut launches an enemy.")]
+        private float uppercutLaunchSpeed = 6.5f;
+        [SerializeField, Min(0.01f), Tooltip("Downward acceleration in Unity units per scaled second squared until the launched enemy lands.")]
+        private float uppercutGravity = 14f;
+        [SerializeField, Min(0f), Tooltip("Scaled seconds before the next attack is allowed after an uppercut.")]
+        private float uppercutRecovery = 0.25f;
         [Header("Kick")]
         [SerializeField, Tooltip("Combat damage units dealt by a kick."), Min(0f)] private float kickDamage = 20f;
         [SerializeField, Tooltip("Scaled seconds before the next kick is allowed, measured from the last attempt that executed."), Min(0f)] private float kickCooldown = 5f;
@@ -26,6 +37,11 @@ namespace Padik.Combat
 
         public float LightDamage => lightDamage;
         public float LightRecovery => lightRecovery;
+        public float UppercutChargeDuration => uppercutChargeDuration;
+        public float UppercutDamage => uppercutDamage;
+        public float UppercutLaunchSpeed => uppercutLaunchSpeed;
+        public float UppercutGravity => uppercutGravity;
+        public float UppercutRecovery => uppercutRecovery;
         public float KickDamage => kickDamage;
         public float KickCooldown => kickCooldown;
         public float KickRecovery => kickRecovery;

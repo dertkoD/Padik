@@ -57,7 +57,8 @@ namespace Padik.Combat
         public CombatState State { get; private set; }
         public AttackReport? LastAttack { get; private set; }
         public float WeaponChargeProgress { get; private set; }
-        public float ChargeProgress => WeaponChargeProgress;
+        public float UppercutChargeProgress { get; private set; }
+        public float ChargeProgress => State == CombatState.WeaponCharging ? WeaponChargeProgress : UppercutChargeProgress;
         public float KickCooldownProgress => config.KickCooldown <= 0f
             ? 1f
             : Mathf.Clamp01(1f - (float)((kickReadyAt - Time.timeAsDouble) / config.KickCooldown));
@@ -213,17 +214,34 @@ namespace Padik.Combat
 
         private void UpdateCharge()
         {
-            if (!input.IsAttackHeld)
+            if (!input.IsAttackHeld || Time.timeScale <= 0f)
+            {
                 SetState(CombatState.Idle);
+                return;
+            }
+
+            double heldFor = InputState.currentTime - chargeStarted;
+            if (heldFor >= config.UppercutChargeDuration)
+                ExecuteAttack(AttackType.Uppercut);
+            else
+                UppercutChargeProgress = Mathf.Clamp01((float)(heldFor / config.UppercutChargeDuration));
         }
 
-        private void TryKick()
+        private void TryKick(double pressedAt)
         {
-            if (Time.timeScale <= 0f || Time.timeAsDouble < kickReadyAt || lastThrowFrame == Time.frameCount ||
+            if (!CanFight || Time.timeScale <= 0f || lastThrowFrame == Time.frameCount ||
                 State is not (CombatState.Idle or CombatState.Charging or CombatState.WeaponCharging))
                 return;
 
-            ExecuteAttack(AttackType.Kick);
+            // Combat input is dispatched before Update. Respect an uppercut that was already charged at the kick timestamp.
+            if (State == CombatState.Charging && pressedAt - chargeStarted >= config.UppercutChargeDuration)
+            {
+                ExecuteAttack(AttackType.Uppercut);
+                return;
+            }
+
+            if (Time.timeAsDouble >= kickReadyAt)
+                ExecuteAttack(AttackType.Kick);
         }
 
         private void UpdateWeaponCharge()
@@ -265,7 +283,12 @@ namespace Padik.Combat
                 return;
             }
 
-            ExecuteAttack(AttackType.Light);
+            if (heldFor < config.UppercutChargeDuration)
+                ExecuteAttack(AttackType.Light);
+            else if (Time.timeScale > 0f)
+                ExecuteAttack(AttackType.Uppercut);
+            else
+                SetState(CombatState.Idle);
         }
 
         private void ExecuteAttack(AttackType type, WeaponConfig equipped = null)
@@ -274,8 +297,12 @@ namespace Padik.Combat
             if (!CanFight || (type != AttackType.Kick && State != startingState))
                 return;
 
-            float recovery = equipped != null ? equipped.MeleeRecovery
-                : type == AttackType.Kick ? config.KickRecovery : config.LightRecovery;
+            float recovery = equipped != null ? equipped.MeleeRecovery : type switch
+            {
+                AttackType.Kick => config.KickRecovery,
+                AttackType.Uppercut => config.UppercutRecovery,
+                _ => config.LightRecovery
+            };
             recoveryEnds = Time.timeAsDouble + recovery;
             SetState(CombatState.Recovery);
             if (!CanFight || State != CombatState.Recovery)
@@ -290,6 +317,8 @@ namespace Padik.Combat
                 punchHand = nextPunchHand;
                 nextPunchHand = punchHand == PunchHand.Left ? PunchHand.Right : PunchHand.Left;
             }
+            if (type == AttackType.Uppercut)
+                punchHand = PunchHand.Right;
             if (type == AttackType.Kick)
                 kickReadyAt = Time.timeAsDouble + config.KickCooldown;
 
@@ -414,6 +443,7 @@ namespace Padik.Combat
             {
                 chargeStarted = 0d;
                 WeaponChargeProgress = 0f;
+                UppercutChargeProgress = 0f;
             }
             playerBlock.SetBlocking(state == CombatState.Blocking);
             OnStateChanged?.Invoke(state);

@@ -45,6 +45,7 @@ namespace Padik.Player
             {
                 AttackType.Light or AttackType.KnifeMelee => config.LightHitstopDuration,
                 AttackType.Kick => config.KickHitstopDuration,
+                AttackType.Uppercut => config.UppercutHitstopDuration,
                 AttackType.WeaponMelee => config.BottleHitstopDuration,
                 _ => 0f
             };

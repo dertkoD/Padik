@@ -41,7 +41,7 @@ namespace Padik.Player
         public event Action<double> OnAttackPressed;
         public event Action<double> OnAttackReleased;
         public event Action<bool, double> OnBlockChanged;
-        public event Action OnKickPressed;
+        public event Action<double> OnKickPressed;
         public event Action OnCombatInputCancelled;
 
         private void Awake()
@@ -105,7 +105,7 @@ namespace Padik.Player
                 if (change.Button == CombatButton.Block)
                     OnBlockChanged?.Invoke(change.Pressed, change.Time);
                 else if (change.Button == CombatButton.Kick)
-                    OnKickPressed?.Invoke();
+                    OnKickPressed?.Invoke(change.Time);
                 else if (change.Pressed)
                     OnAttackPressed?.Invoke(change.Time);
                 else

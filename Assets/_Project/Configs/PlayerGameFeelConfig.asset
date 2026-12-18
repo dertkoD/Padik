@@ -32,6 +32,10 @@ MonoBehaviour:
     Enabled: 1
     Duration: 0.15
     Displacement: {x: 0, y: 0.045, z: -0.117}
+  <UppercutHit>k__BackingField:
+    Enabled: 1
+    Duration: 0.1
+    Displacement: {x: 0, y: 0.035, z: 0}
   <BottleHit>k__BackingField:
     Enabled: 1
     Duration: 0.12
@@ -56,6 +60,7 @@ MonoBehaviour:
   <HitstopTimeScale>k__BackingField: 0.15
   <LightHitstopDuration>k__BackingField: 0.04
   <KickHitstopDuration>k__BackingField: 0.15
+  <UppercutHitstopDuration>k__BackingField: 0.075
   <BottleHitstopDuration>k__BackingField: 0.11
   <RadialBlurEnabled>k__BackingField: 1
   <RadialBlurIntensity>k__BackingField: 0.025

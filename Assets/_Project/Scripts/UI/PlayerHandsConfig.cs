@@ -33,6 +33,15 @@ namespace Padik.UI
         [SerializeField, Tooltip("Unitless multiplier applied to both hand images."), Min(0.01f)] private float visualScale = 1f;
         [SerializeField, Tooltip("Requested light animation duration in scaled seconds, capped by combat recovery."), Min(0.01f)] private float lightDuration = 0.2f;
         [SerializeField, Tooltip("Fraction of the light animation spent extending the hand before it returns."), Range(0.05f, 0.95f)] private float lightExtensionFraction = 0.32f;
+        [Header("Uppercut")]
+        [SerializeField, Tooltip("Offset in canvas pixels from the idle right hand at full uppercut charge.")]
+        private Vector2 uppercutWindupOffset = new(4f, -50f);
+        [SerializeField, Tooltip("Offset in canvas pixels from the idle right hand at the top of the uppercut.")]
+        private Vector2 uppercutPeakOffset = new(-95f, 158f);
+        [SerializeField, Min(0.01f), Tooltip("Uppercut hand animation length in scaled seconds, capped by the attack recovery.")]
+        private float uppercutDuration = 0.23f;
+        [SerializeField, Range(0.05f, 0.95f), Tooltip("Fraction of the uppercut animation spent swinging upward before the hand returns.")]
+        private float uppercutExtensionFraction = 0.26f;
         [Header("Kick")]
         [SerializeField, Tooltip("Sprite used for the first-person kick leg.")] private Sprite kickLegSprite;
         [SerializeField, Tooltip("Tint and opacity of the kick leg image.")] private Color kickLegTint = new(0.25f, 0.29f, 0.38f, 1f);
@@ -69,6 +78,10 @@ namespace Padik.UI
         public Vector2 HandSize => handSize * visualScale;
         public float LightDuration => lightDuration;
         public float LightExtensionFraction => lightExtensionFraction;
+        public Vector2 UppercutWindupOffset => uppercutWindupOffset;
+        public Vector2 UppercutPeakOffset => uppercutPeakOffset;
+        public float UppercutDuration => uppercutDuration;
+        public float UppercutExtensionFraction => uppercutExtensionFraction;
         public Sprite KickLegSprite => kickLegSprite;
         public Color KickLegTint => kickLegTint;
         public Vector2 KickLegSize => kickLegSize;

@@ -23,6 +23,7 @@ namespace Padik.Combat
         
         public event Action<float, Vector3, float> OnControlApplied;
         internal event Action<Vector3, CombatConfig, DamageableRegistry> OnKicked;
+        internal event Action<CombatConfig> OnUppercut;
 
         private void Awake() => ResetHealth();
 
@@ -66,6 +67,12 @@ namespace Padik.Combat
         {
             if (CanReceiveDamage)
                 OnKicked?.Invoke(direction, kickConfig, damageables);
+        }
+
+        internal void ApplyUppercutLaunch(CombatConfig settings)
+        {
+            if (CanReceiveDamage)
+                OnUppercut?.Invoke(settings);
         }
 
         public void ApplyControl(float stunDuration, Vector3 pushDirection, float pushSpeed)

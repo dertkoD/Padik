@@ -64,6 +64,10 @@ namespace Padik.Player
                 case AttackType.Kick:
                     Emit(config.KickHit);
                     break;
+                case AttackType.Uppercut:
+                    if (report.HitEnemy)
+                        Emit(config.UppercutHit);
+                    break;
                 case AttackType.WeaponMelee:
                     Emit(config.BottleHit);
                     break;

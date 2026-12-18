@@ -15,6 +15,7 @@ namespace Padik.Enemies
         private Transform root;
         private Bounds area;
         private float fallSpeed;
+        private float airborneGravity;
         private Vector3 pushVelocity;
         private readonly EnemyKickImpact kickImpact = new();
         private EnemyGroup group;
@@ -25,7 +26,8 @@ namespace Padik.Enemies
         public Vector3 SpawnPosition { get; private set; }
         public Quaternion SpawnRotation { get; private set; }
         public Bounds PursuitArea => area;
-        internal bool IsKickKnockbackActive => kickImpact.IsActive;
+        internal bool IsAirborne => airborneGravity > 0f;
+        internal bool HasForcedMovement => kickImpact.IsActive || IsAirborne;
         public bool AtSpawn => HorizontalOffset(SpawnPosition).sqrMagnitude <= 0.09f;
         internal Vector3 Position => root.position;
         internal float BodyRadius { get; private set; }
@@ -83,7 +85,7 @@ namespace Padik.Enemies
 
             Vector3 start = root.position;
             Vector3 horizontal = Vector3.zero;
-            if (destination is { } point)
+            if (!IsAirborne && destination is { } point)
             {
                 Vector3 offset = HorizontalOffset(point);
                 if (offset.sqrMagnitude > 0.001f)
@@ -100,7 +102,7 @@ namespace Padik.Enemies
             pushVelocity = Vector3.MoveTowards(pushVelocity, Vector3.zero, config.KnockbackDeceleration * deltaTime);
             if (step.sqrMagnitude > 0f)
             {
-                if (group != null)
+                if (group != null && !IsAirborne)
                     step = group.SeparateStep(this, start, step);
 
                 if (clampToArea && !pushed)
@@ -115,13 +117,13 @@ namespace Padik.Enemies
                 }
             }
             
-            if (pushed && step.sqrMagnitude > 0f && !HasFloorAlongPush(step))
+            if (!IsAirborne && pushed && step.sqrMagnitude > 0f && !HasFloorAlongPush(step))
             {
                 pushVelocity = Vector3.zero;
                 step = Vector3.zero;
             }
 
-            if (stayOnNavMesh && step.sqrMagnitude > 0f &&
+            if (!IsAirborne && stayOnNavMesh && step.sqrMagnitude > 0f &&
                 !TryGetWalkableLine(FeetPosition + step, 0.05f, out _))
             {
                 step = Vector3.zero;
@@ -151,7 +153,7 @@ namespace Padik.Enemies
                 return;
 
             Vector3 step = pushVelocity * deltaTime;
-            if (body.isGrounded && !HasFloorAlongPush(step))
+            if (!IsAirborne && body.isGrounded && !HasFloorAlongPush(step))
             {
                 CancelKickKnockback();
                 MoveWithGravity(Vector3.zero, deltaTime);
@@ -176,10 +178,42 @@ namespace Padik.Enemies
                 kickImpact.Collect(hit.collider, hit.point, hit.normal);
         }
 
+        internal bool TryBeginUppercutLaunch(CombatConfig settings)
+        {
+            if (!isActiveAndEnabled || !body.enabled || IsAirborne ||
+                !float.IsFinite(settings.UppercutLaunchSpeed) || settings.UppercutLaunchSpeed <= 0f ||
+                !float.IsFinite(settings.UppercutGravity) || settings.UppercutGravity <= 0f)
+                return false;
+
+            fallSpeed = settings.UppercutLaunchSpeed;
+            airborneGravity = settings.UppercutGravity;
+            return true;
+        }
+
         private CollisionFlags MoveWithGravity(Vector3 step, float deltaTime)
         {
-            fallSpeed = body.isGrounded ? -2f : fallSpeed + Physics.gravity.y * deltaTime;
-            return body.Move(step + Vector3.up * (fallSpeed * deltaTime));
+            if (!IsAirborne)
+            {
+                fallSpeed = body.isGrounded ? -2f : fallSpeed + Physics.gravity.y * deltaTime;
+                return body.Move(step + Vector3.up * (fallSpeed * deltaTime));
+            }
+
+            float nextFallSpeed = fallSpeed - airborneGravity * deltaTime;
+            float verticalDelta = (fallSpeed + nextFallSpeed) * 0.5f * deltaTime;
+            fallSpeed = nextFallSpeed;
+            CollisionFlags flags = body.Move(step + Vector3.up * verticalDelta);
+            if (verticalDelta > 0f && (flags & CollisionFlags.Above) != 0)
+                fallSpeed = Mathf.Min(0f, fallSpeed);
+            else if (verticalDelta <= 0f && (flags & CollisionFlags.Below) != 0)
+                EndAirborne();
+
+            return flags;
+        }
+
+        private void EndAirborne()
+        {
+            airborneGravity = 0f;
+            fallSpeed = 0f;
         }
 
         internal void CancelKickKnockback()
@@ -191,7 +225,14 @@ namespace Padik.Enemies
             pushVelocity = Vector3.zero;
         }
 
-        private void OnDisable() => CancelKickKnockback();
+        internal void CancelForcedMovement()
+        {
+            CancelKickKnockback();
+            if (IsAirborne)
+                EndAirborne();
+        }
+
+        private void OnDisable() => CancelForcedMovement();
 
         public void ApplyKnockback(Vector3 direction, float speed)
         {
@@ -217,7 +258,7 @@ namespace Padik.Enemies
 
         public void SetPhysicalPresence(bool present)
         {
-            CancelKickKnockback();
+            CancelForcedMovement();
             pushVelocity = Vector3.zero;
             body.enabled = present;
             fallSpeed = 0f;

@@ -80,7 +80,12 @@ namespace Padik.Combat
                 return false;
 
             bool kick = attackType == AttackType.Kick;
-            float damage = weapon != null ? weapon.MeleeDamage : kick ? config.KickDamage : config.LightDamage;
+            float damage = weapon != null ? weapon.MeleeDamage : attackType switch
+            {
+                AttackType.Kick => config.KickDamage,
+                AttackType.Uppercut => config.UppercutDamage,
+                _ => config.LightDamage
+            };
             float stunDuration = weapon != null ? weapon.MeleeStunDuration : 0f;
             Vector3 lateralDirection = punchHand switch
             {
@@ -92,8 +97,13 @@ namespace Padik.Combat
                 kick, damageSource, stunDuration, lateralDirection, weapon != null ? weapon.Bleeding : null));
             successfulEnemyHit = result.Outcome == DamageOutcome.Applied &&
                 (best is EnemyHealth || (attackType == AttackType.KnifeMelee && best is TrainingDummyDamageReceiver));
-            if (kick && result.Outcome == DamageOutcome.Applied && best is EnemyHealth enemy)
-                enemy.ApplyKickKnockback(contact - damageSource.position, config, registry);
+            if (successfulEnemyHit && best is EnemyHealth enemy)
+            {
+                if (kick)
+                    enemy.ApplyKickKnockback(contact - damageSource.position, config, registry);
+                else if (attackType == AttackType.Uppercut)
+                    enemy.ApplyUppercutLaunch(config);
+            }
 
             return true;
         }

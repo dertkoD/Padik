@@ -70,6 +70,12 @@ namespace Padik.UI
 
         private void LateUpdate()
         {
+            if (combat.State == CombatState.Charging)
+            {
+                rightRect.anchoredPosition = config.RightIdle + config.UppercutWindupOffset * Ease(combat.UppercutChargeProgress);
+                return;
+            }
+
             if (combat.State == CombatState.WeaponCharging)
             {
                 float windup = Ease(combat.WeaponChargeProgress);
@@ -148,6 +154,12 @@ namespace Padik.UI
                 return;
             }
 
+            if (type == AttackType.Uppercut)
+            {
+                PlayUppercut();
+                return;
+            }
+
             if (type is AttackType.WeaponMelee or AttackType.Projectile or AttackType.KnifeMelee or AttackType.KnifeProjectile)
             {
                 PlayWeaponGesture(type);
@@ -174,6 +186,19 @@ namespace Padik.UI
             attackPeakTilt = useLeft ? -12f : 12f;
             attackPeakScale = 1.07f;
             SetTransform(animatedHand, attackStartTilt, 1f);
+        }
+
+        private void PlayUppercut()
+        {
+            animatedHand = rightRect;
+            attackRest = config.RightIdle;
+            attackStart = attackRest + config.UppercutWindupOffset;
+            attackPeak = attackRest + config.UppercutPeakOffset;
+            attackDuration = Mathf.Max(0.01f, Mathf.Min(config.UppercutDuration, combatConfig.UppercutRecovery));
+            extensionFraction = config.UppercutExtensionFraction;
+            attackStartTilt = attackPeakTilt = 0f;
+            attackPeakScale = 1.07f;
+            rightRect.anchoredPosition = attackStart;
         }
 
         private void PlayKick()

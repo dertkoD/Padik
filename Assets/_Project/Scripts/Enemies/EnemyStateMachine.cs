@@ -48,7 +48,7 @@ namespace Padik.Enemies
         public bool HasAttackSlot { get; private set; }
         public bool IsHostile { get; private set; }
         internal EnemyMovement Movement => movement;
-        internal bool CanHoldAttackSlot => wantsAttackSlot && IsAlive && autonomousCombat && !attackIncapacitated && !movement.IsKickKnockbackActive && State != EnemyState.Stunned
+        internal bool CanHoldAttackSlot => wantsAttackSlot && IsAlive && autonomousCombat && !attackIncapacitated && !movement.HasForcedMovement && State != EnemyState.Stunned
             && target != null && target.IsAvailable;
         public float TargetDistance => root != null && target != null && target.Identity != null && target.IsAvailable
             ? Vector3.Distance(root.position, target.GroundPosition) : 0f;
@@ -66,6 +66,7 @@ namespace Padik.Enemies
             health.OnHealthReset += ResetAfterDefeat;
             health.OnControlApplied += ApplyControl;
             health.OnKicked += BeginKickKnockback;
+            health.OnUppercut += BeginUppercutLaunch;
             Group?.RefreshAttackSlots();
         }
 
@@ -76,7 +77,8 @@ namespace Padik.Enemies
             health.OnHealthReset -= ResetAfterDefeat;
             health.OnControlApplied -= ApplyControl;
             health.OnKicked -= BeginKickKnockback;
-            movement.CancelKickKnockback();
+            health.OnUppercut -= BeginUppercutLaunch;
+            movement.CancelForcedMovement();
             if (Group != null)
             {
                 RequestAttackSlot(false);
@@ -166,7 +168,7 @@ namespace Padik.Enemies
             if (State == EnemyState.Defeated)
                 return;
 
-            if (movement.IsKickKnockbackActive)
+            if (movement.HasForcedMovement)
             {
                 movement.Step(Time.deltaTime);
                 return;
@@ -441,7 +443,7 @@ namespace Padik.Enemies
                 return;
             }
 
-            if (!hitByTarget || damage.AttackType == AttackType.Kick)
+            if (!hitByTarget || damage.AttackType is AttackType.Kick or AttackType.Uppercut)
                 return;
 
             double now = Time.timeAsDouble;
@@ -461,7 +463,7 @@ namespace Padik.Enemies
 
         private void ResetAfterDefeat()
         {
-            movement.CancelKickKnockback();
+            movement.CancelForcedMovement();
             if (State != EnemyState.Defeated)
                 return;
 
@@ -497,9 +499,18 @@ namespace Padik.Enemies
         
         private void BeginKickKnockback(Vector3 direction, CombatConfig kickConfig, DamageableRegistry damageables)
         {
-            if (!movement.TryBeginKickKnockback(health, direction, kickConfig, damageables))
-                return;
+            if (movement.TryBeginKickKnockback(health, direction, kickConfig, damageables))
+                InterruptAttackForForcedMovement();
+        }
 
+        private void BeginUppercutLaunch(CombatConfig settings)
+        {
+            if (movement.TryBeginUppercutLaunch(settings))
+                InterruptAttackForForcedMovement();
+        }
+
+        private void InterruptAttackForForcedMovement()
+        {
             if (State is EnemyState.AttackWindup or EnemyState.AttackLunge)
                 ChangeState(EnemyState.Chase, Time.timeAsDouble);
             RequestAttackSlot(false);

@@ -23,6 +23,12 @@ namespace Padik.Combat
 
         private void EmitHit(DamageInfo hit)
         {
+            int count = hit.AttackType == AttackType.BleedTick
+                ? (hit.Bleeding != null ? hit.Bleeding.TickParticles : 0)
+                : config.GetParticleCount(hit.Amount);
+            if (count <= 0)
+                return;
+
             Vector3 direction = hit.Direction;
             if (direction.sqrMagnitude < 0.0001f)
                 direction = hit.HitPosition - hit.AttackerPosition;
@@ -33,7 +39,7 @@ namespace Padik.Combat
             emitter.SetPositionAndRotation(hit.HitPosition, Quaternion.LookRotation(sprayDirection));
             if (!particles.isPlaying)
                 particles.Play(false);
-            particles.Emit(config.GetParticleCount(hit.Amount));
+            particles.Emit(count);
         }
     }
 }

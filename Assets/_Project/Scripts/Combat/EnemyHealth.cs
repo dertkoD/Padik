@@ -9,6 +9,7 @@ namespace Padik.Combat
     {
         [SerializeField, Min(0.01f)] private float maxHealth = 30f;
         [SerializeField] private EnemyConfig config;
+        [SerializeField] private EnemyBleeding bleeding;
 
         public float CurrentHealth { get; private set; }
         public float MaxHealth { get; private set; } = 30f;
@@ -46,6 +47,8 @@ namespace Padik.Combat
             OnDamageApplied?.Invoke(damage);
             if (remaining == 0f)
                 OnDefeated?.Invoke();
+            else if (damage.Bleeding != null && damage.AttackType != AttackType.BleedTick && bleeding != null)
+                bleeding.Apply(damage.Bleeding, damage.HitPosition);
             return DamageResult.Applied(applied);
         }
 

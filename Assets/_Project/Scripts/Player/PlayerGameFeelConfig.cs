@@ -81,11 +81,11 @@ namespace Padik.Player
         public float DamageVignetteFade { get; private set; } = 0.35f;
 
         [field: Header("Melee hitstop")]
-        [field: SerializeField, Tooltip("Briefly slow the game after a light punch, kick, or bottle melee strike damages an enemy.")]
+        [field: SerializeField, Tooltip("Briefly slow the game after a punch, kick, knife stab, or bottle melee strike damages an enemy.")]
         public bool HitstopEnabled { get; private set; } = true;
         [field: SerializeField, Range(0.01f, 1f), Tooltip("Temporary game time scale. Values at or above the current time scale leave it unchanged.")]
         public float HitstopTimeScale { get; private set; } = 0.15f;
-        [field: SerializeField, Min(0f), Tooltip("Real seconds of slowdown after a light punch damages an enemy. Zero disables this reaction.")]
+        [field: SerializeField, Min(0f), Tooltip("Real seconds of slowdown after a light punch or knife stab damages an enemy. Zero disables this reaction.")]
         public float LightHitstopDuration { get; private set; } = 0.04f;
         [field: SerializeField, Min(0f), Tooltip("Real seconds of slowdown after a kick damages an enemy. Zero disables this reaction.")]
         public float KickHitstopDuration { get; private set; } = 0.075f;
@@ -99,6 +99,8 @@ namespace Padik.Player
         public float RadialBlurIntensity { get; private set; } = 0.025f;
         [field: SerializeField, Range(0f, 0.99f), Tooltip("Radius kept sharp around the screen center, where 1 is the distance to an edge midpoint in normalized screen coordinates.")]
         public float RadialBlurClearRadius { get; private set; } = 0.25f;
+        [field: SerializeField, Min(0f), Tooltip("Unscaled seconds of continuous grounded forward movement before radial blur starts fading in.")]
+        public float RadialBlurActivationDelay { get; private set; } = 0.45f;
         [field: SerializeField, Min(0.01f), Tooltip("Unscaled seconds for the blur to fade in from zero to full strength.")]
         public float RadialBlurFadeIn { get; private set; } = 0.15f;
         [field: SerializeField, Min(0.01f), Tooltip("Unscaled seconds for the blur to fade out from full strength after stopping.")]

@@ -14,10 +14,12 @@ namespace Padik.Player
         // Renderer assets have no scene references. Only explicitly registered gameplay cameras get the pass.
         private static readonly Dictionary<Camera, PlayerRadialBlur> Sources = new();
         private float amount;
+        private float forwardTime;
 
         private void OnEnable()
         {
             amount = 0f;
+            forwardTime = 0f;
             Sources[outputCamera] = this;
         }
 
@@ -26,6 +28,7 @@ namespace Padik.Player
             if (Sources.TryGetValue(outputCamera, out var source) && source == this)
                 Sources.Remove(outputCamera);
             amount = 0f;
+            forwardTime = 0f;
         }
 
         private void Update()
@@ -33,13 +36,18 @@ namespace Padik.Player
             if (!config.RadialBlurEnabled)
             {
                 amount = 0f;
+                forwardTime = 0f;
                 return;
             }
 
             float speed = Vector3.Dot(movement.GroundedVelocity, movement.transform.forward);
-            float target = speed > config.MovementDeadZone ? Mathf.Clamp01(speed / movement.MovementSpeed) : 0f;
+            float elapsed = Time.unscaledDeltaTime;
+            float delay = config.RadialBlurActivationDelay;
+            bool movingForward = speed > config.MovementDeadZone;
+            forwardTime = movingForward ? Mathf.Min(delay, forwardTime + elapsed) : 0f;
+            float target = movingForward && forwardTime >= delay ? Mathf.Clamp01(speed / movement.MovementSpeed) : 0f;
             float duration = target > amount ? config.RadialBlurFadeIn : config.RadialBlurFadeOut;
-            amount = Mathf.MoveTowards(amount, target, Time.unscaledDeltaTime / duration);
+            amount = Mathf.MoveTowards(amount, target, elapsed / duration);
         }
 
         internal static bool TryGetSettings(Camera camera, out Vector4 settings)

@@ -15,7 +15,7 @@ MonoBehaviour:
   lightDamage: 10
   lightRecovery: 0.2
   kickDamage: 20
-  kickCharge: 0.7
+  kickCooldown: 5
   kickRecovery: 0.4
   kickStunDuration: 0.75
   kickKnockbackSpeed: 16

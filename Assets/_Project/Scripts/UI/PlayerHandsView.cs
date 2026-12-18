@@ -17,6 +17,7 @@ namespace Padik.UI
         [SerializeField] private Image kickLeg;
         [SerializeField] private PlayerWeapon weapon;
         [SerializeField] private GameObject weaponVisual;
+        [SerializeField] private GameObject knifeVisual;
 
         private RectTransform leftRect;
         private RectTransform rightRect;
@@ -31,6 +32,8 @@ namespace Padik.UI
         private float attackStartTilt;
         private float attackPeakTilt;
         private float attackPeakScale;
+        private bool showingKnifeThrust;
+        private bool meleeOverlayActive;
 
         private void Awake()
         {
@@ -67,9 +70,9 @@ namespace Padik.UI
 
         private void LateUpdate()
         {
-            if (combat.State == CombatState.BottleCharging)
+            if (combat.State == CombatState.WeaponCharging)
             {
-                float windup = Ease(combat.BottleChargeProgress);
+                float windup = Ease(combat.WeaponChargeProgress);
                 rightRect.anchoredPosition = config.RightIdle + config.BottleChargeDisplacement * windup;
                 SetTransform(rightRect, config.BottleChargeTilt * windup, 1f);
                 return;
@@ -95,15 +98,26 @@ namespace Padik.UI
             SetTransform(animatedHand, tilt, scale);
         }
 
+        internal void SetMeleeOverlayActive(bool active)
+        {
+            if (meleeOverlayActive == active)
+                return;
+
+            meleeOverlayActive = active;
+            if (isActiveAndEnabled)
+                ShowCombatState(combat.State);
+        }
+
         private void ShowCombatState(CombatState state)
         {
-            if (health.IsDead)
+            if (health.IsDead || meleeOverlayActive)
             {
                 HideHands();
                 return;
             }
 
             animatedHand = null;
+            showingKnifeThrust = false;
             leftHand.enabled = rightHand.enabled = true;
             kickLeg.enabled = false;
             leftRect.anchoredPosition = config.LeftIdle;
@@ -134,9 +148,9 @@ namespace Padik.UI
                 return;
             }
 
-            if (type is AttackType.WeaponMelee or AttackType.Projectile)
+            if (type is AttackType.WeaponMelee or AttackType.Projectile or AttackType.KnifeMelee or AttackType.KnifeProjectile)
             {
-                PlayWeaponGesture(type == AttackType.Projectile);
+                PlayWeaponGesture(type);
                 return;
             }
 
@@ -164,7 +178,7 @@ namespace Padik.UI
 
         private void PlayKick()
         {
-            leftHand.enabled = rightHand.enabled = false;
+            HideHands();
             kickLeg.enabled = true;
             animatedHand = kickRect;
             attackStart = attackRest = config.KickLegRest;
@@ -177,21 +191,39 @@ namespace Padik.UI
             SetTransform(kickRect, 0f, 1f);
         }
 
-        private void PlayWeaponGesture(bool throwing)
+        private void PlayWeaponGesture(AttackType type)
         {
+            bool throwing = type is AttackType.Projectile or AttackType.KnifeProjectile;
+            showingKnifeThrust = type == AttackType.KnifeMelee;
             animatedHand = rightRect;
             attackStart = attackRest = config.RightIdle;
-            attackPeak = attackStart + (throwing ? config.WeaponThrowDisplacement : config.WeaponSwingDisplacement);
+            attackPeak = attackStart + (type switch
+            {
+                AttackType.Projectile or AttackType.KnifeProjectile => config.WeaponThrowDisplacement,
+                AttackType.KnifeMelee => config.KnifeThrustDisplacement,
+                _ => config.WeaponSwingDisplacement
+            });
             attackDuration = throwing ? config.WeaponThrowDuration : Mathf.Max(0.01f, weapon.Equipped.MeleeRecovery);
             extensionFraction = config.LightExtensionFraction;
             attackStartTilt = 0f;
-            attackPeakTilt = throwing ? -28f : -48f;
+            attackPeakTilt = type switch
+            {
+                AttackType.Projectile or AttackType.KnifeProjectile => -28f,
+                AttackType.KnifeMelee => config.KnifeThrustTilt,
+                _ => -48f
+            };
             attackPeakScale = 1.07f;
             rightRect.anchoredPosition = attackStart;
             SetTransform(rightRect, attackStartTilt, 1f);
         }
 
-        private void RefreshWeapon() => weaponVisual.SetActive(!health.IsDead && weapon.Equipped != null);
+        private void RefreshWeapon()
+        {
+            var equipped = weapon.Equipped;
+            weaponVisual.SetActive(!health.IsDead && equipped != null && equipped.Kind == WeaponKind.Bottle);
+            if (knifeVisual != null)
+                knifeVisual.SetActive(!health.IsDead && (showingKnifeThrust || (equipped != null && equipped.Kind == WeaponKind.Knife)));
+        }
 
         private void HideHands()
         {
@@ -199,6 +231,9 @@ namespace Padik.UI
             leftHand.enabled = rightHand.enabled = false;
             kickLeg.enabled = false;
             weaponVisual.SetActive(false);
+            showingKnifeThrust = false;
+            if (knifeVisual != null)
+                knifeVisual.SetActive(false);
         }
 
         private void ResetAppearance() => ShowCombatState(combat.State);

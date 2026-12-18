@@ -10,7 +10,7 @@ namespace Padik.Combat
         [SerializeField, Tooltip("Cooldown in scaled seconds after executing a light attack."), Min(0f)] private float lightRecovery = 0.2f;
         [Header("Kick")]
         [SerializeField, Tooltip("Combat damage units dealt by a kick."), Min(0f)] private float kickDamage = 20f;
-        [SerializeField, Tooltip("Uninterrupted button hold in real seconds before the kick fires."), Min(0.01f)] private float kickCharge = 0.7f;
+        [SerializeField, Tooltip("Scaled seconds before the next kick is allowed, measured from the last attempt that executed."), Min(0f)] private float kickCooldown = 5f;
         [SerializeField, Tooltip("Recovery in scaled seconds after a kick."), Min(0f)] private float kickRecovery = 0.4f;
         [SerializeField, Tooltip("Enemy stun duration from a kick in scaled seconds."), Min(0f)] private float kickStunDuration = 0.75f;
         [SerializeField, Tooltip("Initial enemy knockback speed in Unity units per second."), Min(0f)] private float kickKnockbackSpeed = 16f;
@@ -25,7 +25,7 @@ namespace Padik.Combat
         public float LightDamage => lightDamage;
         public float LightRecovery => lightRecovery;
         public float KickDamage => kickDamage;
-        public float KickCharge => kickCharge;
+        public float KickCooldown => kickCooldown;
         public float KickRecovery => kickRecovery;
         public float KickStunDuration => kickStunDuration;
         public float KickKnockbackSpeed => kickKnockbackSpeed;

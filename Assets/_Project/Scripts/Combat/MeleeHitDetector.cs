@@ -29,7 +29,8 @@ namespace Padik.Combat
 
         public bool TryWeaponStrike(WeaponConfig weapon, out DamageResult result, out bool successfulEnemyHit,
             out Vector3 contact) =>
-            TryStrike(AttackType.WeaponMelee, weapon, PunchHand.None, out result, out successfulEnemyHit, out contact);
+            TryStrike(weapon.Kind == WeaponKind.Knife ? AttackType.KnifeMelee : AttackType.WeaponMelee,
+                weapon, PunchHand.None, out result, out successfulEnemyHit, out contact);
 
         private bool TryStrike(AttackType attackType, WeaponConfig weapon, PunchHand punchHand,
             out DamageResult result, out bool successfulEnemyHit, out Vector3 contact)
@@ -37,7 +38,8 @@ namespace Padik.Combat
             result = DamageResult.Rejected;
             successfulEnemyHit = false;
             contact = default;
-            if (config.AttackRange <= 0f || config.AttackRadius <= 0f)
+            float range = weapon != null && weapon.MeleeRange > 0f ? weapon.MeleeRange : config.AttackRange;
+            if (range <= 0f || config.AttackRadius <= 0f)
                 return false;
 
             Vector3 origin = aimPivot.position;
@@ -47,12 +49,12 @@ namespace Padik.Combat
             int overlapCount = Physics.OverlapSphereNonAlloc(origin, config.AttackRadius, overlaps,
                 hitLayers, QueryTriggerInteraction.Ignore);
             int sweepCount = Physics.SphereCastNonAlloc(ray, config.AttackRadius, sweepHits,
-                config.AttackRange, hitLayers, QueryTriggerInteraction.Ignore);
+                range, hitLayers, QueryTriggerInteraction.Ignore);
             if (overlapCount == overlaps.Length || sweepCount == sweepHits.Length)
                 return false;
 
             IDamageable best = null;
-            float bestDistanceSquared = config.AttackRange * config.AttackRange;
+            float bestDistanceSquared = range * range;
             for (int i = 0; i < overlapCount; i++)
             {
                 Collider collider = overlaps[i];
@@ -87,8 +89,9 @@ namespace Padik.Combat
                 _ => Vector3.zero
             };
             result = best.ReceiveDamage(new DamageInfo(damage, attackType, origin, contact, ray.direction,
-                kick, damageSource, stunDuration, lateralDirection));
-            successfulEnemyHit = result.Outcome == DamageOutcome.Applied && best is EnemyHealth;
+                kick, damageSource, stunDuration, lateralDirection, weapon != null ? weapon.Bleeding : null));
+            successfulEnemyHit = result.Outcome == DamageOutcome.Applied &&
+                (best is EnemyHealth || (attackType == AttackType.KnifeMelee && best is TrainingDummyDamageReceiver));
             if (kick && result.Outcome == DamageOutcome.Applied && best is EnemyHealth enemy)
                 enemy.ApplyControl(config.KickStunDuration, contact - damageSource.position, config.KickKnockbackSpeed);
 

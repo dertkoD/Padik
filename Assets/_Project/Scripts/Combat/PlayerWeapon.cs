@@ -11,7 +11,7 @@ namespace Padik.Combat
         [SerializeField] private Transform aimPivot;
         [SerializeField] private DamageableRegistry damageables;
 
-        private BottleProjectile projectile;
+        private WeaponProjectile projectile;
         internal bool MeleeInHands { get; set; }
 
         public WeaponConfig Equipped { get; private set; }
@@ -19,9 +19,11 @@ namespace Padik.Combat
         public Collider Body => health.Body;
         public event Action OnEquipmentChanged;
 
-        internal bool TryEquip(WeaponConfig config, BottleProjectile throwable)
+        internal bool TryEquip(WeaponConfig config, WeaponProjectile throwable)
         {
-            if (!isActiveAndEnabled || health.IsDead || MeleeInHands || Equipped != null || config == null || throwable == null)
+            if (!isActiveAndEnabled || health.IsDead || MeleeInHands || Equipped != null || config == null)
+                return false;
+            if (throwable == null || throwable.gameObject.activeSelf)
                 return false;
 
             projectile = throwable;
@@ -35,7 +37,7 @@ namespace Padik.Combat
         {
             if (Equipped != null && --RemainingMeleeUses <= 0)
             {
-                projectile.PlayShatter(contact);
+                projectile?.PlayShatter(contact);
                 Clear();
             }
         }

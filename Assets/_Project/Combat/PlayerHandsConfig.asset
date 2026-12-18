@@ -43,3 +43,5 @@ MonoBehaviour:
   weaponThrowDuration: 0.18
   bottleChargeDisplacement: {x: 86, y: -42}
   bottleChargeTilt: 24
+  knifeThrustDisplacement: {x: -64, y: 122}
+  knifeThrustTilt: -24

@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 536aa84f8affc15479f80b34dd5a8bb4, type: 3}
+  m_Name: KnifeWeaponConfig
+  m_EditorClassIdentifier: Padik.Runtime::Padik.Combat.WeaponConfig
+  <Kind>k__BackingField: 1
+  <MeleeDamage>k__BackingField: 10
+  <MeleeStunDuration>k__BackingField: 0
+  <MeleeRecovery>k__BackingField: 0.2
+  <MaximumMeleeUses>k__BackingField: 3
+  <MeleeRange>k__BackingField: 5.5
+  <Bleeding>k__BackingField: {fileID: 11400000, guid: 9a4da196a68dda743983fc15335363ef, type: 2}
+  <MinThrowSpeed>k__BackingField: 26
+  <MaxThrowSpeed>k__BackingField: 32
+  <ThrowChargeDelay>k__BackingField: 0.65
+  <ThrowChargeDuration>k__BackingField: 0.65
+  <ThrowUpwardSpeed>k__BackingField: 2.5
+  <ThrowGravityAcceleration>k__BackingField: 20
+  <ThrowAngularVelocity>k__BackingField: {x: 720, y: 160, z: 0}
+  <ThrowCollisionRadius>k__BackingField: 0.085
+  <MaximumThrowDistance>k__BackingField: 20
+  <MaxChargedThrowDistance>k__BackingField: 24
+  <ThrowDamage>k__BackingField: 10
+  <ThrowStunDuration>k__BackingField: 0

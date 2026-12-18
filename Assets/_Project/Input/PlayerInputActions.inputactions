@@ -39,6 +39,13 @@
                     "id": "fc361959-0f52-4e1a-ade8-477048e556af",
                     "expectedControlType": "Button",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "Kick",
+                    "type": "PassThrough",
+                    "id": "34c5201f-e506-4d8e-b874-af950e892aa6",
+                    "expectedControlType": "Button",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -111,6 +118,14 @@
                     "id": "79174369-444e-4b3b-ba4d-a33d1e2ea972",
                     "path": "<Mouse>/rightButton",
                     "action": "Block",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "037b2961-abb7-4fd2-a280-2959c322acce",
+                    "path": "<Mouse>/middleButton",
+                    "action": "Kick",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

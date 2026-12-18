@@ -704,7 +704,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Padik.Runtime::Padik.Player.PlayerFisheye
   config: {fileID: 11400000, guid: 4dde026aa76ad824e9890dae88efa2bf, type: 2}
-  input: {fileID: 4670871690535315880}
   distortionVolume: {fileID: 9145403136099649765}
 --- !u!1 &591391213283995272
 GameObject:

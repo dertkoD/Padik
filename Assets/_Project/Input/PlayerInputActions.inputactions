@@ -39,13 +39,6 @@
                     "id": "fc361959-0f52-4e1a-ade8-477048e556af",
                     "expectedControlType": "Button",
                     "initialStateCheck": false
-                },
-                {
-                    "name": "ToggleFisheye",
-                    "type": "Button",
-                    "id": "85316bc7-bca5-401c-b71e-9136aeb28db4",
-                    "expectedControlType": "Button",
-                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -118,14 +111,6 @@
                     "id": "79174369-444e-4b3b-ba4d-a33d1e2ea972",
                     "path": "<Mouse>/rightButton",
                     "action": "Block",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "f96910df-2e65-4647-9b14-3a9496aa0b22",
-                    "path": "<Keyboard>/t",
-                    "action": "ToggleFisheye",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

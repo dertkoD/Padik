@@ -50,7 +50,7 @@ namespace Padik.Player
             fovAmount = Mathf.MoveTowards(fovAmount, targetFov, deltaTime / gameFeel.FovTransitionDuration);
             float normalFieldOfView = Mathf.Lerp(config.BaseFieldOfView, gameFeel.ForwardFieldOfView, fovAmount);
             firstPersonCamera.Lens.FieldOfView = fisheye != null
-                ? fisheye.BlendFieldOfView(normalFieldOfView, fovAmount) : normalFieldOfView;
+                ? fisheye.ResolveFieldOfView(normalFieldOfView, fovAmount) : normalFieldOfView;
         }
 
         protected override void PostPipelineStageCallback(CinemachineVirtualCameraBase vcam, CinemachineCore.Stage stage,
@@ -69,7 +69,8 @@ namespace Padik.Player
             phase = bobAmount = fovAmount = 0f;
             cameraBob = Vector3.zero;
             if (firstPersonCamera != null && config != null)
-                firstPersonCamera.Lens.FieldOfView = config.BaseFieldOfView;
+                firstPersonCamera.Lens.FieldOfView = fisheye != null
+                    ? fisheye.ResolveFieldOfView(config.BaseFieldOfView, 0f) : config.BaseFieldOfView;
             if (handBobRoot != null)
                 handBobRoot.anchoredPosition = Vector2.zero;
         }

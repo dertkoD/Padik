@@ -139,7 +139,8 @@ namespace Padik.Enemies
         internal bool TryBeginKickKnockback(EnemyHealth health, Vector3 direction, CombatConfig kickConfig,
             DamageableRegistry damageables)
         {
-            if (!isActiveAndEnabled || !body.enabled || !TryGetPushVelocity(direction, kickConfig.KickKnockbackSpeed, out var push))
+            float speed = IsAirborne ? kickConfig.AirborneKickKnockbackSpeed : kickConfig.KickKnockbackSpeed;
+            if (!isActiveAndEnabled || !body.enabled || !TryGetPushVelocity(direction, speed, out var push))
                 return false;
 
             pushVelocity = push;

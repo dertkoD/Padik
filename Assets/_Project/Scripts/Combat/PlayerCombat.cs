@@ -238,11 +238,12 @@ namespace Padik.Combat
                 return;
             }
 
+            Vector3 contact = default;
             bool connected = equipped != null
-                ? hitDetector.TryWeaponStrike(equipped, out var result, out var successfulEnemyHit)
+                ? hitDetector.TryWeaponStrike(equipped, out var result, out var successfulEnemyHit, out contact)
                 : hitDetector.TryStrike(type, out result, out successfulEnemyHit);
             if (equipped != null && successfulEnemyHit)
-                weapon.SpendMeleeUse();
+                weapon.SpendMeleeUse(contact);
             if (equipped == null || (connected && result.Outcome == DamageOutcome.Applied))
                 playerBlock.RestoreCharges();
             if (!connected)

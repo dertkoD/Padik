@@ -19,19 +19,21 @@ namespace Padik.Combat
         private void Awake() => damageSource = ownCollider.transform;
 
         public bool TryStrike(AttackType attackType, out DamageResult result) =>
-            TryStrike(attackType, null, out result, out _);
+            TryStrike(attackType, null, out result, out _, out _);
 
         public bool TryStrike(AttackType attackType, out DamageResult result, out bool successfulEnemyHit) =>
-            TryStrike(attackType, null, out result, out successfulEnemyHit);
+            TryStrike(attackType, null, out result, out successfulEnemyHit, out _);
 
-        public bool TryWeaponStrike(WeaponConfig weapon, out DamageResult result, out bool successfulEnemyHit) =>
-            TryStrike(AttackType.WeaponMelee, weapon, out result, out successfulEnemyHit);
+        public bool TryWeaponStrike(WeaponConfig weapon, out DamageResult result, out bool successfulEnemyHit,
+            out Vector3 contact) =>
+            TryStrike(AttackType.WeaponMelee, weapon, out result, out successfulEnemyHit, out contact);
 
         private bool TryStrike(AttackType attackType, WeaponConfig weapon, out DamageResult result,
-            out bool successfulEnemyHit)
+            out bool successfulEnemyHit, out Vector3 contact)
         {
             result = DamageResult.Rejected;
             successfulEnemyHit = false;
+            contact = default;
             if (config.AttackRange <= 0f || config.AttackRadius <= 0f)
                 return false;
 
@@ -47,7 +49,6 @@ namespace Padik.Combat
                 return false;
 
             IDamageable best = null;
-            Vector3 contact = default;
             float bestDistanceSquared = config.AttackRange * config.AttackRange;
             for (int i = 0; i < overlapCount; i++)
             {

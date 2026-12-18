@@ -31,10 +31,13 @@ namespace Padik.Combat
             return true;
         }
 
-        internal void SpendMeleeUse()
+        internal void SpendMeleeUse(Vector3 contact)
         {
             if (Equipped != null && --RemainingMeleeUses <= 0)
+            {
+                projectile.PlayShatter(contact);
                 Clear();
+            }
         }
 
         internal bool TryThrow()

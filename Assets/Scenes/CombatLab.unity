@@ -559,6 +559,7 @@ Transform:
   - {fileID: 1218064145}
   - {fileID: 994813279}
   - {fileID: 1159107355}
+  - {fileID: 1348910974}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &99999201
@@ -6050,19 +6051,19 @@ PrefabInstance:
       objectReference: {fileID: 8245284404894558307}
     - target: {fileID: 5571645844817059969, guid: 0fb44a55b0c031f469843dc531e40f4c, type: 3}
       propertyPath: m_Name
-      value: Bottle 02
+      value: Lab Bottle 02
       objectReference: {fileID: 0}
     - target: {fileID: 6694475946376514839, guid: 0fb44a55b0c031f469843dc531e40f4c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 9.41
+      value: 13.15
       objectReference: {fileID: 0}
     - target: {fileID: 6694475946376514839, guid: 0fb44a55b0c031f469843dc531e40f4c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -78.18674
+      value: -79.11723
       objectReference: {fileID: 0}
     - target: {fileID: 6694475946376514839, guid: 0fb44a55b0c031f469843dc531e40f4c, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -7.410001
+      value: -9.65
       objectReference: {fileID: 0}
     - target: {fileID: 6694475946376514839, guid: 0fb44a55b0c031f469843dc531e40f4c, type: 3}
       propertyPath: m_LocalRotation.w
@@ -7089,19 +7090,19 @@ PrefabInstance:
       objectReference: {fileID: 8245284404894558307}
     - target: {fileID: 5571645844817059969, guid: 0fb44a55b0c031f469843dc531e40f4c, type: 3}
       propertyPath: m_Name
-      value: Bottle 03
+      value: Lab Bottle 03
       objectReference: {fileID: 0}
     - target: {fileID: 6694475946376514839, guid: 0fb44a55b0c031f469843dc531e40f4c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 6.9099984
+      value: 13.15
       objectReference: {fileID: 0}
     - target: {fileID: 6694475946376514839, guid: 0fb44a55b0c031f469843dc531e40f4c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -78.18674
+      value: -79.11723
       objectReference: {fileID: 0}
     - target: {fileID: 6694475946376514839, guid: 0fb44a55b0c031f469843dc531e40f4c, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -5.5100007
+      value: -5.45
       objectReference: {fileID: 0}
     - target: {fileID: 6694475946376514839, guid: 0fb44a55b0c031f469843dc531e40f4c, type: 3}
       propertyPath: m_LocalRotation.w
@@ -8059,19 +8060,19 @@ PrefabInstance:
       objectReference: {fileID: 8245284404894558307}
     - target: {fileID: 5571645844817059969, guid: 0fb44a55b0c031f469843dc531e40f4c, type: 3}
       propertyPath: m_Name
-      value: Bottle 01
+      value: Lab Bottle 01
       objectReference: {fileID: 0}
     - target: {fileID: 6694475946376514839, guid: 0fb44a55b0c031f469843dc531e40f4c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 12.41
+      value: 12.449999
       objectReference: {fileID: 0}
     - target: {fileID: 6694475946376514839, guid: 0fb44a55b0c031f469843dc531e40f4c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -79.142235
+      value: -79.11723
       objectReference: {fileID: 0}
     - target: {fileID: 6694475946376514839, guid: 0fb44a55b0c031f469843dc531e40f4c, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -5.5099998
+      value: -11.25
       objectReference: {fileID: 0}
     - target: {fileID: 6694475946376514839, guid: 0fb44a55b0c031f469843dc531e40f4c, type: 3}
       propertyPath: m_LocalRotation.w
@@ -8935,6 +8936,72 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1049252189}
   m_SourcePrefab: {fileID: 100100000, guid: afff00f6668f78644a05f935b81a197f, type: 3}
+--- !u!1001 &1348910973
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 79042677}
+    m_Modifications:
+    - target: {fileID: 742472585755551307, guid: 0fb44a55b0c031f469843dc531e40f4c, type: 3}
+      propertyPath: player
+      value:
+      objectReference: {fileID: 8245284404894558307}
+    - target: {fileID: 5571645844817059969, guid: 0fb44a55b0c031f469843dc531e40f4c, type: 3}
+      propertyPath: m_Name
+      value: Lab Bottle 04
+      objectReference: {fileID: 0}
+    - target: {fileID: 6694475946376514839, guid: 0fb44a55b0c031f469843dc531e40f4c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 12.449999
+      objectReference: {fileID: 0}
+    - target: {fileID: 6694475946376514839, guid: 0fb44a55b0c031f469843dc531e40f4c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -79.11723
+      objectReference: {fileID: 0}
+    - target: {fileID: 6694475946376514839, guid: 0fb44a55b0c031f469843dc531e40f4c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -3.85
+      objectReference: {fileID: 0}
+    - target: {fileID: 6694475946376514839, guid: 0fb44a55b0c031f469843dc531e40f4c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6694475946376514839, guid: 0fb44a55b0c031f469843dc531e40f4c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6694475946376514839, guid: 0fb44a55b0c031f469843dc531e40f4c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6694475946376514839, guid: 0fb44a55b0c031f469843dc531e40f4c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6694475946376514839, guid: 0fb44a55b0c031f469843dc531e40f4c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6694475946376514839, guid: 0fb44a55b0c031f469843dc531e40f4c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6694475946376514839, guid: 0fb44a55b0c031f469843dc531e40f4c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 0fb44a55b0c031f469843dc531e40f4c, type: 3}
+--- !u!4 &1348910974 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6694475946376514839, guid: 0fb44a55b0c031f469843dc531e40f4c, type: 3}
+  m_PrefabInstance: {fileID: 1348910973}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1377880861
 PrefabInstance:
   m_ObjectHideFlags: 0

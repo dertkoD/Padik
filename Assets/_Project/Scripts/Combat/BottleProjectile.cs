@@ -5,9 +5,8 @@ namespace Padik.Combat
     [DisallowMultipleComponent]
     public sealed class BottleProjectile : MonoBehaviour
     {
-        [SerializeField, Min(0.01f), Tooltip("Swept collision radius of this bottle model in Unity units.")]
-        private float radius = 0.085f;
         [SerializeField] private LayerMask impactLayers = Physics.DefaultRaycastLayers;
+        [SerializeField] private ParticleSystem shatter;
 
         private readonly RaycastHit[] sweepHits = new RaycastHit[16];
         private readonly Collider[] startingOverlaps = new Collider[16];
@@ -15,7 +14,7 @@ namespace Padik.Combat
         private DamageableRegistry damageables;
         private Collider thrower;
         private Vector3 origin;
-        private Vector3 direction;
+        private Vector3 velocity;
         private float distanceLeft;
 
         internal void Launch(Vector3 start, Vector3 aimDirection, Collider owner, DamageableRegistry registry,
@@ -25,12 +24,12 @@ namespace Padik.Combat
             thrower = owner;
             damageables = registry;
             origin = start;
-            direction = aimDirection;
+            velocity = aimDirection * config.ThrowSpeed + Vector3.up * config.ThrowUpwardSpeed;
             distanceLeft = config.MaximumThrowDistance;
-            transform.SetPositionAndRotation(start, Quaternion.LookRotation(direction));
+            transform.SetPositionAndRotation(start, Quaternion.LookRotation(aimDirection));
             gameObject.SetActive(true);
 
-            int count = Physics.OverlapSphereNonAlloc(start, radius, startingOverlaps, impactLayers,
+            int count = Physics.OverlapSphereNonAlloc(start, config.ThrowCollisionRadius, startingOverlaps, impactLayers,
                 QueryTriggerInteraction.Ignore);
             if (count == startingOverlaps.Length)
             {
@@ -47,7 +46,7 @@ namespace Padik.Combat
 
                 if (!damageables.TryResolve(overlap, out var target) || target is not EnemyHealth)
                 {
-                    gameObject.SetActive(false);
+                    Impact(overlap, OverlapPoint(overlap, start));
                     return;
                 }
 
@@ -55,16 +54,27 @@ namespace Padik.Combat
             }
 
             if (overlappedEnemy != null)
-                Impact(overlappedEnemy, start);
+                Impact(overlappedEnemy, OverlapPoint(overlappedEnemy, start));
         }
+
+        private void OnDisable() => config = null;
 
         private void FixedUpdate()
         {
             if (config == null)
                 return;
 
-            float step = Mathf.Min(distanceLeft, config.ThrowSpeed * Time.fixedDeltaTime);
-            int count = Physics.SphereCastNonAlloc(transform.position, radius, direction, sweepHits, step,
+            float elapsed = Time.fixedDeltaTime;
+            Vector3 velocityChange = Vector3.down * (config.ThrowGravityAcceleration * elapsed);
+            Vector3 displacement = (velocity + velocityChange * 0.5f) * elapsed;
+            velocity += velocityChange;
+            float distance = displacement.magnitude;
+            if (distance <= float.Epsilon)
+                return;
+
+            Vector3 direction = displacement / distance;
+            float step = Mathf.Min(distanceLeft, distance);
+            int count = Physics.SphereCastNonAlloc(transform.position, config.ThrowCollisionRadius, direction, sweepHits, step,
                 impactLayers, QueryTriggerInteraction.Ignore);
             if (count == sweepHits.Length)
             {
@@ -90,7 +100,8 @@ namespace Padik.Combat
                 return;
             }
 
-            transform.position += direction * step;
+            transform.SetPositionAndRotation(transform.position + direction * step,
+                transform.rotation * Quaternion.Euler(config.ThrowAngularVelocity * elapsed));
             distanceLeft -= step;
             if (distanceLeft <= 0f)
                 gameObject.SetActive(false);
@@ -98,19 +109,40 @@ namespace Padik.Combat
 
         private void Impact(Collider collider, Vector3 point)
         {
+            var weapon = config;
+            if (weapon == null)
+                return;
+
             gameObject.SetActive(false);
+            PlayShatter(point);
             if (!damageables.TryResolve(collider, out var target) || target is not EnemyHealth enemy)
                 return;
 
-            if (config.ThrowDamage > 0f)
+            if (weapon.ThrowDamage > 0f)
             {
-                enemy.ReceiveDamage(new DamageInfo(config.ThrowDamage, AttackType.Projectile, origin, point,
-                    direction, false, thrower.transform, config.ThrowStunDuration));
+                enemy.ReceiveDamage(new DamageInfo(weapon.ThrowDamage, AttackType.Projectile, origin, point,
+                    velocity.normalized, false, thrower.transform, weapon.ThrowStunDuration));
             }
             else
             {
-                enemy.ApplyControl(config.ThrowStunDuration, Vector3.zero, 0f);
+                enemy.ApplyControl(weapon.ThrowStunDuration, Vector3.zero, 0f);
             }
         }
+
+        internal void PlayShatter(Vector3 point)
+        {
+            if (shatter == null)
+                return;
+
+            shatter.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            shatter.transform.position = point;
+            shatter.Play(true);
+        }
+
+        private static Vector3 OverlapPoint(Collider collider, Vector3 position) =>
+            collider is BoxCollider or SphereCollider or CapsuleCollider
+                || collider is MeshCollider { convex: true }
+                ? collider.ClosestPoint(position)
+                : position;
     }
 }

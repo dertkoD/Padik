@@ -15,7 +15,7 @@ namespace Padik.Player
 
         [field: Header("URP lens distortion")]
         [field: SerializeField, Range(-1f, 1f), Tooltip("Signed URP distortion strength. Positive values give barrel distortion, and negative values give pincushion distortion.")]
-        public float Intensity { get; private set; } = 0.45f;
+        public float Intensity { get; private set; } = 0.52f;
         [field: SerializeField, Range(0f, 1f), Tooltip("Horizontal share of the distortion strength, from 0 (off) to 1 (full).")]
         public float HorizontalMultiplier { get; private set; } = 1f;
         [field: SerializeField, Range(0f, 1f), Tooltip("Vertical share of the distortion strength, from 0 (off) to 1 (full).")]
@@ -23,6 +23,6 @@ namespace Padik.Player
         [field: SerializeField, Tooltip("Distortion center in normalized viewport coordinates. (0.5, 0.5) keeps the image centered on the crosshair.")]
         public Vector2 Center { get; private set; } = new(0.5f, 0.5f);
         [field: SerializeField, Range(0.01f, 5f), Tooltip("Scene zoom in fisheye mode. Increase the scale to keep distorted samples inside the rendered image.")]
-        public float Scale { get; private set; } = 1.12f;
+        public float Scale { get; private set; } = 1.15f;
     }
 }

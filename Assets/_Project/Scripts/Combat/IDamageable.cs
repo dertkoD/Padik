@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Padik.Combat
 {
-    public enum AttackType { Light, Heavy, Projectile, Kick, WeaponMelee, MeleeSweep, MeleeFinisher }
+    public enum AttackType { Light, Heavy, Projectile, Kick, WeaponMelee, MeleeSweep, MeleeFinisher, DoorImpact }
 
     public enum DamageOutcome { Rejected, Applied, Blocked }
 

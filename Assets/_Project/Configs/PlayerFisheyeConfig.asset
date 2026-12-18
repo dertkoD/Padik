@@ -15,8 +15,8 @@ MonoBehaviour:
   <Enabled>k__BackingField: 1
   <IdleFieldOfView>k__BackingField: 85
   <ForwardFieldOfView>k__BackingField: 100
-  <Intensity>k__BackingField: 0.45
+  <Intensity>k__BackingField: 0.52
   <HorizontalMultiplier>k__BackingField: 1
   <VerticalMultiplier>k__BackingField: 1
   <Center>k__BackingField: {x: 0.5, y: 0.5}
-  <Scale>k__BackingField: 1.12
+  <Scale>k__BackingField: 1.15

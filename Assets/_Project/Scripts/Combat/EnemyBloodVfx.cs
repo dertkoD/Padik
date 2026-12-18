@@ -29,7 +29,8 @@ namespace Padik.Combat
             if (direction.sqrMagnitude < 0.0001f)
                 direction = transform.forward;
 
-            emitter.SetPositionAndRotation(hit.HitPosition, Quaternion.LookRotation(direction));
+            Vector3 sprayDirection = direction.normalized + hit.LateralDirection * config.PunchLateralWeight;
+            emitter.SetPositionAndRotation(hit.HitPosition, Quaternion.LookRotation(sprayDirection));
             if (!particles.isPlaying)
                 particles.Play(false);
             particles.Emit(config.GetParticleCount(hit.Amount));

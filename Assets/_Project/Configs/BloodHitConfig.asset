@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 12e58332b7de98145a7a027136829591, type: 3}
   m_Name: BloodHitConfig
   m_EditorClassIdentifier: Padik.Runtime::Padik.Combat.BloodHitConfig
-  standardParticles: 20
-  strongParticles: 40
+  standardParticles: 50
+  strongParticles: 100
   strongHitDamage: 20
+  punchLateralWeight: 2

@@ -19,17 +19,20 @@ namespace Padik.Combat
         private void Awake() => damageSource = ownCollider.transform;
 
         public bool TryStrike(AttackType attackType, out DamageResult result) =>
-            TryStrike(attackType, null, out result, out _, out _);
+            TryStrike(attackType, PunchHand.None, out result, out _);
 
         public bool TryStrike(AttackType attackType, out DamageResult result, out bool successfulEnemyHit) =>
-            TryStrike(attackType, null, out result, out successfulEnemyHit, out _);
+            TryStrike(attackType, PunchHand.None, out result, out successfulEnemyHit);
+
+        public bool TryStrike(AttackType attackType, PunchHand punchHand, out DamageResult result, out bool successfulEnemyHit) =>
+            TryStrike(attackType, null, punchHand, out result, out successfulEnemyHit, out _);
 
         public bool TryWeaponStrike(WeaponConfig weapon, out DamageResult result, out bool successfulEnemyHit,
             out Vector3 contact) =>
-            TryStrike(AttackType.WeaponMelee, weapon, out result, out successfulEnemyHit, out contact);
+            TryStrike(AttackType.WeaponMelee, weapon, PunchHand.None, out result, out successfulEnemyHit, out contact);
 
-        private bool TryStrike(AttackType attackType, WeaponConfig weapon, out DamageResult result,
-            out bool successfulEnemyHit, out Vector3 contact)
+        private bool TryStrike(AttackType attackType, WeaponConfig weapon, PunchHand punchHand,
+            out DamageResult result, out bool successfulEnemyHit, out Vector3 contact)
         {
             result = DamageResult.Rejected;
             successfulEnemyHit = false;
@@ -77,8 +80,14 @@ namespace Padik.Combat
             bool kick = attackType == AttackType.Kick;
             float damage = weapon != null ? weapon.MeleeDamage : kick ? config.KickDamage : config.LightDamage;
             float stunDuration = weapon != null ? weapon.MeleeStunDuration : 0f;
+            Vector3 lateralDirection = punchHand switch
+            {
+                PunchHand.Left => aimPivot.right,
+                PunchHand.Right => -aimPivot.right,
+                _ => Vector3.zero
+            };
             result = best.ReceiveDamage(new DamageInfo(damage, attackType, origin, contact, ray.direction,
-                kick, damageSource, stunDuration));
+                kick, damageSource, stunDuration, lateralDirection));
             successfulEnemyHit = result.Outcome == DamageOutcome.Applied && best is EnemyHealth;
             if (kick && result.Outcome == DamageOutcome.Applied && best is EnemyHealth enemy)
                 enemy.ApplyControl(config.KickStunDuration, contact - damageSource.position, config.KickKnockbackSpeed);

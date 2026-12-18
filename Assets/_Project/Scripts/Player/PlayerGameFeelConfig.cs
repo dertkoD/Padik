@@ -81,16 +81,16 @@ namespace Padik.Player
         public float DamageVignetteFade { get; private set; } = 0.35f;
 
         [field: Header("Melee hitstop")]
-        [field: SerializeField, Tooltip("Briefly slow the game after a successful melee hit on an enemy.")]
+        [field: SerializeField, Tooltip("Briefly slow the game after a light punch, kick, or bottle melee strike damages an enemy.")]
         public bool HitstopEnabled { get; private set; } = true;
         [field: SerializeField, Range(0.01f, 1f), Tooltip("Temporary game time scale. Values at or above the current time scale leave it unchanged.")]
         public float HitstopTimeScale { get; private set; } = 0.15f;
-        [field: SerializeField, Min(0f), Tooltip("Unscaled seconds of hitstop after a light punch hits an enemy.")]
-        public float LightHitstopDuration { get; private set; } = 0.025f;
-        [field: SerializeField, Min(0f), Tooltip("Unscaled seconds of hitstop after a kick hits an enemy.")]
-        public float KickHitstopDuration { get; private set; } = 0.045f;
-        [field: SerializeField, Min(0f), Tooltip("Unscaled seconds of hitstop after a bottle melee strike hits an enemy.")]
-        public float BottleHitstopDuration { get; private set; } = 0.035f;
+        [field: SerializeField, Min(0f), Tooltip("Real seconds of slowdown after a light punch damages an enemy. Zero disables this reaction.")]
+        public float LightHitstopDuration { get; private set; } = 0.04f;
+        [field: SerializeField, Min(0f), Tooltip("Real seconds of slowdown after a kick damages an enemy. Zero disables this reaction.")]
+        public float KickHitstopDuration { get; private set; } = 0.075f;
+        [field: SerializeField, Min(0f), Tooltip("Real seconds of slowdown after a bottle melee strike damages an enemy. Zero disables this reaction.")]
+        public float BottleHitstopDuration { get; private set; } = 0.055f;
 
         [field: Header("Forward radial blur")]
         [field: SerializeField, Tooltip("Enable world-only radial blur driven by grounded forward speed.")]

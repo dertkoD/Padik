@@ -31,7 +31,6 @@ namespace Padik.UI
         private float attackStartTilt;
         private float attackPeakTilt;
         private float attackPeakScale;
-        private bool nextLightIsLeft = true;
 
         private void Awake()
         {
@@ -126,7 +125,7 @@ namespace Padik.UI
             }
         }
 
-        private void PlayAttack(AttackType type)
+        private void PlayAttack(AttackType type, PunchHand punchHand)
         {
             attackStartedAt = Time.timeAsDouble;
             if (type == AttackType.Kick)
@@ -141,8 +140,7 @@ namespace Padik.UI
                 return;
             }
 
-            bool useLeft = nextLightIsLeft;
-            nextLightIsLeft = !nextLightIsLeft;
+            bool useLeft = punchHand == PunchHand.Left;
 
             Image hand = useLeft ? leftHand : rightHand;
             PlayerHandsConfig.HandSprites sprites = useLeft ? config.LeftSprites : config.RightSprites;
@@ -203,11 +201,7 @@ namespace Padik.UI
             weaponVisual.SetActive(false);
         }
 
-        private void ResetAppearance()
-        {
-            nextLightIsLeft = true;
-            ShowCombatState(combat.State);
-        }
+        private void ResetAppearance() => ShowCombatState(combat.State);
 
         private static float Ease(float time) => time * time * (3f - 2f * time);
 

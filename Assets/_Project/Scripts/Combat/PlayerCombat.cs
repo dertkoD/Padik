@@ -41,6 +41,7 @@ namespace Padik.Combat
 
         private bool combatEnabled = true;
         private bool pendingBlock;
+        private PunchHand nextPunchHand = PunchHand.Left;
         private double chargeStarted;
         private double recoveryEnds;
         private double blockStunEnds;
@@ -55,7 +56,7 @@ namespace Padik.Combat
         private bool CanFight => isActiveAndEnabled && combatEnabled && !health.IsDead && !IsBlockStunned;
 
         public event Action<CombatState> OnStateChanged;
-        public event Action<AttackType> OnAttackExecuted;
+        public event Action<AttackType, PunchHand> OnAttackExecuted;
         public event Action<AttackReport> OnAttackResolved;
         public event Action OnCombatReset;
         public int RemainingMeleeCharges => melee.Remaining;
@@ -254,7 +255,13 @@ namespace Padik.Combat
                 return;
             }
 
-            OnAttackExecuted?.Invoke(type);
+            PunchHand punchHand = PunchHand.None;
+            if (type == AttackType.Light)
+            {
+                punchHand = nextPunchHand;
+                nextPunchHand = punchHand == PunchHand.Left ? PunchHand.Right : PunchHand.Left;
+            }
+            OnAttackExecuted?.Invoke(type, punchHand);
             if (!CanFight || State != CombatState.Recovery)
             {
                 Report(new AttackReport(type, health.IsDead ? AttackOutcome.Dead : AttackOutcome.Rejected));
@@ -264,7 +271,7 @@ namespace Padik.Combat
             Vector3 contact = default;
             bool connected = equipped != null
                 ? hitDetector.TryWeaponStrike(equipped, out var result, out var successfulEnemyHit, out contact)
-                : hitDetector.TryStrike(type, out result, out successfulEnemyHit);
+                : hitDetector.TryStrike(type, punchHand, out result, out successfulEnemyHit);
             if (equipped != null && successfulEnemyHit)
                 weapon.SpendMeleeUse(contact);
             if (equipped == null || (connected && result.Outcome == DamageOutcome.Applied))
@@ -320,7 +327,7 @@ namespace Padik.Combat
 
             throwInputTime = inputTime;
             SetState(CombatState.Idle);
-            OnAttackExecuted?.Invoke(AttackType.Projectile);
+            OnAttackExecuted?.Invoke(AttackType.Projectile, PunchHand.None);
             return true;
         }
 
@@ -356,6 +363,7 @@ namespace Padik.Combat
         {
             recoveryEnds = 0;
             LastAttack = null;
+            nextPunchHand = PunchHand.Left;
             CancelActiveInput();
             OnCombatReset?.Invoke();
         }

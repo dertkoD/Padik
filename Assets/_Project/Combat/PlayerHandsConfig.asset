@@ -41,3 +41,5 @@ MonoBehaviour:
   weaponSwingDisplacement: {x: -158, y: 82}
   weaponThrowDisplacement: {x: -98, y: 126}
   weaponThrowDuration: 0.18
+  bottleChargeDisplacement: {x: 86, y: -42}
+  bottleChargeTilt: 24

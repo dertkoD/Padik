@@ -68,6 +68,14 @@ namespace Padik.UI
 
         private void LateUpdate()
         {
+            if (combat.State == CombatState.BottleCharging)
+            {
+                float windup = Ease(combat.BottleChargeProgress);
+                rightRect.anchoredPosition = config.RightIdle + config.BottleChargeDisplacement * windup;
+                SetTransform(rightRect, config.BottleChargeTilt * windup, 1f);
+                return;
+            }
+
             if (animatedHand == null)
                 return;
 

@@ -13,7 +13,7 @@ namespace Padik.UI
         private void OnEnable()
         {
             combat.OnStateChanged += OnCombatStateChanged;
-            fill.fillAmount = combat.KickChargeProgress;
+            fill.fillAmount = combat.ChargeProgress;
         }
 
         private void OnDisable()
@@ -24,13 +24,13 @@ namespace Padik.UI
 
         private void LateUpdate()
         {
-            if (combat.State == CombatState.Charging)
-                fill.fillAmount = combat.KickChargeProgress;
+            if (combat.State is CombatState.Charging or CombatState.BottleCharging)
+                fill.fillAmount = combat.ChargeProgress;
         }
 
         private void OnCombatStateChanged(CombatState state)
         {
-            if (state != CombatState.Charging)
+            if (state is not (CombatState.Charging or CombatState.BottleCharging))
                 fill.fillAmount = 0f;
         }
     }

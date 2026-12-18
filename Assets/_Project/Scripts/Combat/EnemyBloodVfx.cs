@@ -1,0 +1,38 @@
+using UnityEngine;
+
+namespace Padik.Combat
+{
+    [DisallowMultipleComponent]
+    public sealed class EnemyBloodVfx : MonoBehaviour
+    {
+        [SerializeField] private EnemyHealth health;
+        [SerializeField] private BloodHitConfig config;
+        [SerializeField] private ParticleSystem particles;
+
+        private Transform emitter;
+
+        private void Awake() => emitter = particles.transform;
+
+        private void OnEnable() => health.OnDamageApplied += EmitHit;
+
+        private void OnDisable()
+        {
+            health.OnDamageApplied -= EmitHit;
+            particles.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
+        }
+
+        private void EmitHit(DamageInfo hit)
+        {
+            Vector3 direction = hit.Direction;
+            if (direction.sqrMagnitude < 0.0001f)
+                direction = hit.HitPosition - hit.AttackerPosition;
+            if (direction.sqrMagnitude < 0.0001f)
+                direction = transform.forward;
+
+            emitter.SetPositionAndRotation(hit.HitPosition, Quaternion.LookRotation(direction));
+            if (!particles.isPlaying)
+                particles.Play(false);
+            particles.Emit(config.GetParticleCount(hit.Amount));
+        }
+    }
+}

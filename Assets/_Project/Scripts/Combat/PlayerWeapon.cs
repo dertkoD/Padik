@@ -40,7 +40,7 @@ namespace Padik.Combat
             }
         }
 
-        internal bool TryThrow()
+        internal bool TryThrow(float charge)
         {
             if (Equipped == null || health.IsDead || projectile == null)
                 return false;
@@ -50,7 +50,7 @@ namespace Padik.Combat
             var thrown = projectile;
             var config = Equipped;
             Clear();
-            thrown.Launch(origin, direction, Body, damageables, config);
+            thrown.Launch(origin, direction, Body, damageables, config, charge);
             return true;
         }
 

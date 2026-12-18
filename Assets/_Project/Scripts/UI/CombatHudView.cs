@@ -56,7 +56,7 @@ namespace Padik.UI
             string incoming = incomingHit is { } hit
                 ? $"{hit.Outcome} / {hit.AppliedDamage:0.##}"
                 : "—";
-            string state = combat.State == CombatState.Charging ? "Idle" : combat.State.ToString();
+            string state = combat.State is CombatState.Charging or CombatState.BottleCharging ? "Idle" : combat.State.ToString();
             debugLabel.text = $"Combat {state}\nBlock {(combat.State == CombatState.Blocking ? "On" : "Off")}\n"
                 + $"Last attack {last}\nIncoming {incoming}";
         }

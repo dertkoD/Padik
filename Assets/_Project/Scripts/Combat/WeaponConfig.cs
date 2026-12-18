@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace Padik.Combat
 {
@@ -16,8 +17,15 @@ namespace Padik.Combat
         public int MaximumMeleeUses { get; private set; } = 1;
 
         [field: Header("Throw")]
-        [field: SerializeField, Min(0.01f), Tooltip("Initial speed along the aim direction in Unity units per scaled second.")]
-        public float ThrowSpeed { get; private set; } = 26f;
+        [field: SerializeField, FormerlySerializedAs("<ThrowSpeed>k__BackingField"), Min(0.01f),
+            Tooltip("Initial forward speed in units per scaled second for quick throws and the start of a charged throw.")]
+        public float MinThrowSpeed { get; private set; } = 26f;
+        [field: SerializeField, Min(0.01f), Tooltip("Initial forward speed in units per scaled second when released at full charge.")]
+        public float MaxThrowSpeed { get; private set; } = 32f;
+        [field: SerializeField, Min(0f), Tooltip("Real seconds of continuous left mouse hold before releasing the bottle changes from melee to throwing.")]
+        public float ThrowChargeDelay { get; private set; } = 0.65f;
+        [field: SerializeField, Min(0.01f), Tooltip("Additional real seconds of holding needed to reach maximum throw speed and distance.")]
+        public float ThrowChargeDuration { get; private set; } = 0.65f;
         [field: SerializeField, Min(0f), Tooltip("Upward speed added at launch in Unity units per scaled second.")]
         public float ThrowUpwardSpeed { get; private set; } = 2.5f;
         [field: SerializeField, Min(0f), Tooltip("Downward acceleration in Unity units per scaled second squared.")]
@@ -28,6 +36,8 @@ namespace Padik.Combat
         public float ThrowCollisionRadius { get; private set; } = 0.085f;
         [field: SerializeField, Min(0.01f), Tooltip("Maximum distance in Unity units traveled along the flight path before the bottle expires.")]
         public float MaximumThrowDistance { get; private set; } = 20f;
+        [field: SerializeField, Min(0.01f), Tooltip("Maximum flight path length in Unity units for a fully charged throw.")]
+        public float MaxChargedThrowDistance { get; private set; } = 24f;
         [field: SerializeField, Min(0f), Tooltip("Enemy health points removed on impact. Zero applies stun without damage.")]
         public float ThrowDamage { get; private set; }
         [field: SerializeField, Min(0f), Tooltip("Enemy stun duration in scaled seconds on projectile impact.")]

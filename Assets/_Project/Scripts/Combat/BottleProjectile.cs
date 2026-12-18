@@ -18,14 +18,15 @@ namespace Padik.Combat
         private float distanceLeft;
 
         internal void Launch(Vector3 start, Vector3 aimDirection, Collider owner, DamageableRegistry registry,
-            WeaponConfig weapon)
+            WeaponConfig weapon, float charge)
         {
             config = weapon;
             thrower = owner;
             damageables = registry;
             origin = start;
-            velocity = aimDirection * config.ThrowSpeed + Vector3.up * config.ThrowUpwardSpeed;
-            distanceLeft = config.MaximumThrowDistance;
+            float speed = Mathf.Lerp(config.MinThrowSpeed, config.MaxThrowSpeed, charge);
+            velocity = aimDirection * speed + Vector3.up * config.ThrowUpwardSpeed;
+            distanceLeft = Mathf.Lerp(config.MaximumThrowDistance, config.MaxChargedThrowDistance, charge);
             transform.SetPositionAndRotation(start, Quaternion.LookRotation(aimDirection));
             gameObject.SetActive(true);
 

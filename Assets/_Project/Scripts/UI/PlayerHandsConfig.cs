@@ -48,6 +48,10 @@ namespace Padik.UI
         private Vector2 weaponThrowDisplacement = new(-98f, 126f);
         [SerializeField, Min(0.01f), Tooltip("Duration of the right hand throw gesture in scaled seconds.")]
         private float weaponThrowDuration = 0.18f;
+        [SerializeField, Tooltip("Right hand X/Y offset in reference canvas pixels while the bottle is held at full throw charge.")]
+        private Vector2 bottleChargeDisplacement = new(86f, -42f);
+        [SerializeField, Tooltip("Right hand rotation in degrees at full bottle throw charge.")]
+        private float bottleChargeTilt = 24f;
 
         public HandSprites LeftSprites => leftSprites;
         public HandSprites RightSprites => rightSprites;
@@ -71,5 +75,7 @@ namespace Padik.UI
         public Vector2 WeaponSwingDisplacement => weaponSwingDisplacement;
         public Vector2 WeaponThrowDisplacement => weaponThrowDisplacement;
         public float WeaponThrowDuration => weaponThrowDuration;
+        public Vector2 BottleChargeDisplacement => bottleChargeDisplacement;
+        public float BottleChargeTilt => bottleChargeTilt;
     }
 }

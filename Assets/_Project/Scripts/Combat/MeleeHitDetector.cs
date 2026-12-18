@@ -93,7 +93,7 @@ namespace Padik.Combat
             successfulEnemyHit = result.Outcome == DamageOutcome.Applied &&
                 (best is EnemyHealth || (attackType == AttackType.KnifeMelee && best is TrainingDummyDamageReceiver));
             if (kick && result.Outcome == DamageOutcome.Applied && best is EnemyHealth enemy)
-                enemy.ApplyControl(config.KickStunDuration, contact - damageSource.position, config.KickKnockbackSpeed);
+                enemy.ApplyKickKnockback(contact - damageSource.position, config, registry);
 
             return true;
         }

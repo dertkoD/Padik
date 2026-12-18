@@ -1,3 +1,4 @@
+using Padik.Combat;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -15,6 +16,7 @@ namespace Padik.Enemies
         private Bounds area;
         private float fallSpeed;
         private Vector3 pushVelocity;
+        private readonly EnemyKickImpact kickImpact = new();
         private EnemyGroup group;
         private const float PathRefreshInterval = 0.25f;
         private const float NavMeshSampleRadius = 0.5f;
@@ -23,6 +25,7 @@ namespace Padik.Enemies
         public Vector3 SpawnPosition { get; private set; }
         public Quaternion SpawnRotation { get; private set; }
         public Bounds PursuitArea => area;
+        internal bool IsKickKnockbackActive => kickImpact.IsActive;
         public bool AtSpawn => HorizontalOffset(SpawnPosition).sqrMagnitude <= 0.09f;
         internal Vector3 Position => root.position;
         internal float BodyRadius { get; private set; }
@@ -72,6 +75,12 @@ namespace Padik.Enemies
             if (!body.enabled)
                 return 0f;
 
+            if (kickImpact.IsActive)
+            {
+                StepKickKnockback(deltaTime);
+                return 0f;
+            }
+
             Vector3 start = root.position;
             Vector3 horizontal = Vector3.zero;
             if (destination is { } point)
@@ -118,24 +127,97 @@ namespace Padik.Enemies
                 step = Vector3.zero;
             }
             
-            fallSpeed = body.isGrounded ? -2f : fallSpeed + Physics.gravity.y * deltaTime;
-            CollisionFlags collisions = body.Move(step + Vector3.up * (fallSpeed * deltaTime));
+            CollisionFlags collisions = MoveWithGravity(step, deltaTime);
             if ((collisions & CollisionFlags.Sides) != 0)
                 pushVelocity = Vector3.zero;
 
             return horizontal.sqrMagnitude > 0f ? Vector3.Dot(HorizontalOffset(start), -horizontal.normalized) : 0f;
         }
 
+        internal bool TryBeginKickKnockback(EnemyHealth health, Vector3 direction, CombatConfig kickConfig,
+            DamageableRegistry damageables)
+        {
+            if (!isActiveAndEnabled || !body.enabled || !TryGetPushVelocity(direction, kickConfig.KickKnockbackSpeed, out var push))
+                return false;
+
+            pushVelocity = push;
+            kickImpact.Begin(health, kickConfig, damageables, Mathf.Cos(body.slopeLimit * Mathf.Deg2Rad));
+            return true;
+        }
+
+        private void StepKickKnockback(float deltaTime)
+        {
+            if (deltaTime <= 0f)
+                return;
+
+            Vector3 step = pushVelocity * deltaTime;
+            if (body.isGrounded && !HasFloorAlongPush(step))
+            {
+                CancelKickKnockback();
+                MoveWithGravity(Vector3.zero, deltaTime);
+                return;
+            }
+
+            Vector3 start = root.position;
+            kickImpact.BeginStep(pushVelocity);
+            CollisionFlags flags = MoveWithGravity(step, deltaTime);
+            Vector3 remainingVelocity = kickImpact.ResolveStep(start, root.position - start, step, flags);
+            if (!kickImpact.IsActive)
+                return;
+
+            pushVelocity = Vector3.MoveTowards(remainingVelocity, Vector3.zero, config.KnockbackDeceleration * deltaTime);
+            if (pushVelocity.sqrMagnitude < 0.0001f)
+                CancelKickKnockback();
+        }
+
+        private void OnControllerColliderHit(ControllerColliderHit hit)
+        {
+            if (kickImpact.IsMoving)
+                kickImpact.Collect(hit.collider, hit.point, hit.normal);
+        }
+
+        private CollisionFlags MoveWithGravity(Vector3 step, float deltaTime)
+        {
+            fallSpeed = body.isGrounded ? -2f : fallSpeed + Physics.gravity.y * deltaTime;
+            return body.Move(step + Vector3.up * (fallSpeed * deltaTime));
+        }
+
+        internal void CancelKickKnockback()
+        {
+            if (!kickImpact.IsActive)
+                return;
+
+            kickImpact.Clear();
+            pushVelocity = Vector3.zero;
+        }
+
+        private void OnDisable() => CancelKickKnockback();
+
         public void ApplyKnockback(Vector3 direction, float speed)
         {
-            direction.y = 0f;
+            if (!TryGetPushVelocity(direction, speed, out var push))
+                return;
 
+            CancelKickKnockback();
+            pushVelocity = push;
+        }
+
+        private static bool TryGetPushVelocity(Vector3 direction, float speed, out Vector3 push)
+        {
+            direction.y = 0f;
             if (float.IsFinite(speed) && speed > 0f && direction.sqrMagnitude > 0.0001f)
-                pushVelocity = direction.normalized * speed;
+            {
+                push = direction.normalized * speed;
+                return true;
+            }
+
+            push = Vector3.zero;
+            return false;
         }
 
         public void SetPhysicalPresence(bool present)
         {
+            CancelKickKnockback();
             pushVelocity = Vector3.zero;
             body.enabled = present;
             fallSpeed = 0f;

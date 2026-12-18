@@ -12,7 +12,9 @@ namespace Padik.Combat
         [SerializeField, Tooltip("Combat damage units dealt by a kick."), Min(0f)] private float kickDamage = 20f;
         [SerializeField, Tooltip("Scaled seconds before the next kick is allowed, measured from the last attempt that executed."), Min(0f)] private float kickCooldown = 5f;
         [SerializeField, Tooltip("Recovery in scaled seconds after a kick."), Min(0f)] private float kickRecovery = 0.4f;
-        [SerializeField, Tooltip("Enemy stun duration from a kick in scaled seconds."), Min(0f)] private float kickStunDuration = 0.75f;
+        [SerializeField, Tooltip("Health points lost by an enemy struck by a foe knocked back by a kick."), Min(0f)] private float enemyCollisionDamage = 15f;
+        [SerializeField, Tooltip("Scaled seconds of stun for each surviving enemy in a kick knockback collision."), Min(0f)] private float enemyCollisionStunDuration = 0.75f;
+        [SerializeField, Tooltip("Scaled seconds of stun when a kicked enemy is stopped or slowed by a solid obstacle."), Min(0f)] private float wallCollisionStunDuration = 0.75f;
         [SerializeField, Tooltip("Initial enemy knockback speed in Unity units per second."), Min(0f)] private float kickKnockbackSpeed = 16f;
         [Header("Block")]
         [SerializeField, Tooltip("Full horizontal angle in degrees inside which the block catches normal attacks."), Range(0f, 180f)] private float frontalBlockAngle = 120f;
@@ -27,7 +29,9 @@ namespace Padik.Combat
         public float KickDamage => kickDamage;
         public float KickCooldown => kickCooldown;
         public float KickRecovery => kickRecovery;
-        public float KickStunDuration => kickStunDuration;
+        public float EnemyCollisionDamage => enemyCollisionDamage;
+        public float EnemyCollisionStunDuration => enemyCollisionStunDuration;
+        public float WallCollisionStunDuration => wallCollisionStunDuration;
         public float KickKnockbackSpeed => kickKnockbackSpeed;
         public float FrontalBlockAngle => frontalBlockAngle;
         public int MaximumBlockCharges => Mathf.Max(1, maximumBlockCharges);

@@ -22,6 +22,7 @@ namespace Padik.Combat
         public event Action<DamageInfo> OnDamageApplied;
         
         public event Action<float, Vector3, float> OnControlApplied;
+        internal event Action<Vector3, CombatConfig, DamageableRegistry> OnKicked;
 
         private void Awake() => ResetHealth();
 
@@ -61,6 +62,12 @@ namespace Padik.Combat
             OnHealthChanged?.Invoke(value, MaxHealth);
         }
         
+        internal void ApplyKickKnockback(Vector3 direction, CombatConfig kickConfig, DamageableRegistry damageables)
+        {
+            if (CanReceiveDamage)
+                OnKicked?.Invoke(direction, kickConfig, damageables);
+        }
+
         public void ApplyControl(float stunDuration, Vector3 pushDirection, float pushSpeed)
         {
             if (CanReceiveDamage)

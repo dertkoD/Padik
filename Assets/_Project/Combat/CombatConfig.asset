@@ -17,7 +17,9 @@ MonoBehaviour:
   kickDamage: 20
   kickCooldown: 5
   kickRecovery: 0.4
-  kickStunDuration: 0.75
+  enemyCollisionDamage: 15
+  enemyCollisionStunDuration: 0.75
+  wallCollisionStunDuration: 0.75
   kickKnockbackSpeed: 16
   frontalBlockAngle: 120
   maximumBlockCharges: 2

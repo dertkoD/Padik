@@ -31,6 +31,10 @@ MonoBehaviour:
   visualScale: 1
   lightDuration: 0.2
   lightExtensionFraction: 0.32
+  uppercutWindupOffset: {x: 4, y: -50}
+  uppercutPeakOffset: {x: -95, y: 158}
+  uppercutDuration: 0.23
+  uppercutExtensionFraction: 0.26
   kickLegSprite: {fileID: 21300000, guid: 127279d577f25ac4ea17dae3782e5074, type: 3}
   kickLegTint: {r: 0.25, g: 0.29, b: 0.38, a: 1}
   kickLegSize: {x: 88, y: 178}
@@ -41,3 +45,7 @@ MonoBehaviour:
   weaponSwingDisplacement: {x: -158, y: 82}
   weaponThrowDisplacement: {x: -98, y: 126}
   weaponThrowDuration: 0.18
+  bottleChargeDisplacement: {x: 86, y: -42}
+  bottleChargeTilt: 24
+  knifeThrustDisplacement: {x: -64, y: 122}
+  knifeThrustTilt: -24

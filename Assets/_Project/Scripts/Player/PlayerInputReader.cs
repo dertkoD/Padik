@@ -19,13 +19,18 @@ namespace Padik.Player
         private InputAction interactAction;
         private InputAction attackAction;
         private InputAction blockAction;
-        private InputAction toggleFisheyeAction;
-        private enum CombatButton { Attack, Block }
+        private InputAction kickAction;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        private InputAction kickCooldownToggleAction;
+#endif
+        private enum CombatButton { Attack, Block, Kick }
         private readonly List<(CombatButton Button, bool Pressed, double Time)> combatChanges = new(16);
         private InputControl heldAttack;
         private InputControl heldBlock;
+        private InputControl heldKick;
         private InputControl suppressedAttack;
         private InputControl suppressedBlock;
+        private InputControl suppressedKick;
         private bool combatInputFocused = true;
         private int deviceCancellationFrame = -1;
 
@@ -39,8 +44,11 @@ namespace Padik.Player
         public event Action<double> OnAttackPressed;
         public event Action<double> OnAttackReleased;
         public event Action<bool, double> OnBlockChanged;
+        public event Action<double> OnKickPressed;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        public event Action OnKickCooldownTogglePressed;
+#endif
         public event Action OnCombatInputCancelled;
-        public event Action OnToggleFisheye;
 
         private void Awake()
         {
@@ -51,14 +59,20 @@ namespace Padik.Player
             interactAction = gameplay.FindAction("Interact", throwIfNotFound: true);
             attackAction = gameplay.FindAction("Attack", throwIfNotFound: true);
             blockAction = gameplay.FindAction("Block", throwIfNotFound: true);
-            toggleFisheyeAction = gameplay.FindAction("ToggleFisheye", throwIfNotFound: true);
+            kickAction = gameplay.FindAction("Kick", throwIfNotFound: true);
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            kickCooldownToggleAction = gameplay.AddAction("DebugToggleKickCooldown", InputActionType.Button, "<Keyboard>/l");
+#endif
         }
 
         private void OnEnable()
         {
             attackAction.performed += ReadAttack;
             blockAction.performed += ReadBlock;
-            toggleFisheyeAction.performed += ReadToggleFisheye;
+            kickAction.performed += ReadKick;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            kickCooldownToggleAction.performed += ReadKickCooldownToggle;
+#endif
             InputSystem.onActionChange += HandleActionChange;
             InputSystem.onDeviceChange += HandleDeviceChange;
             gameplay.Enable();
@@ -72,10 +86,11 @@ namespace Padik.Player
             gameplay.Disable();
             attackAction.performed -= ReadAttack;
             blockAction.performed -= ReadBlock;
-            toggleFisheyeAction.performed -= ReadToggleFisheye;
+            kickAction.performed -= ReadKick;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            kickCooldownToggleAction.performed -= ReadKickCooldownToggle;
+#endif
         }
-
-        private void ReadToggleFisheye(InputAction.CallbackContext context) => OnToggleFisheye?.Invoke();
 
         // Pass-through bindings report both button values. Cancellation has its own path.
         private void ReadAttack(InputAction.CallbackContext context)
@@ -90,6 +105,20 @@ namespace Padik.Player
                 combatChanges.Add((CombatButton.Block, pressed, context.time));
         }
 
+        private void ReadKick(InputAction.CallbackContext context)
+        {
+            if (ReadCombatButton(context, ref heldKick, ref suppressedKick, out bool pressed) && pressed)
+                combatChanges.Add((CombatButton.Kick, true, context.time));
+        }
+
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        private void ReadKickCooldownToggle(InputAction.CallbackContext context)
+        {
+            if (combatInputFocused)
+                OnKickCooldownTogglePressed?.Invoke();
+        }
+#endif
+
         private void Update()
         {
             // Input System callbacks arrive before Update. Resolve combat after look and movement.
@@ -98,6 +127,8 @@ namespace Padik.Player
                 var change = combatChanges[i];
                 if (change.Button == CombatButton.Block)
                     OnBlockChanged?.Invoke(change.Pressed, change.Time);
+                else if (change.Button == CombatButton.Kick)
+                    OnKickPressed?.Invoke(change.Time);
                 else if (change.Pressed)
                     OnAttackPressed?.Invoke(change.Time);
                 else
@@ -148,14 +179,15 @@ namespace Padik.Player
         {
             if ((change == InputActionChange.ActionMapDisabled && ReferenceEquals(changed, gameplay))
                 || (change == InputActionChange.ActionDisabled &&
-                    (ReferenceEquals(changed, attackAction) || ReferenceEquals(changed, blockAction))))
+                    (ReferenceEquals(changed, attackAction) || ReferenceEquals(changed, blockAction) ||
+                        ReferenceEquals(changed, kickAction))))
                 CancelCombatInput(false);
         }
 
         private void HandleDeviceChange(InputDevice device, InputDeviceChange change)
         {
-            if (device != heldAttack?.device && device != heldBlock?.device
-                && device != suppressedAttack?.device && device != suppressedBlock?.device)
+            if (device != heldAttack?.device && device != heldBlock?.device && device != heldKick?.device
+                && device != suppressedAttack?.device && device != suppressedBlock?.device && device != suppressedKick?.device)
                 return;
 
             if (change is InputDeviceChange.SoftReset or InputDeviceChange.HardReset or InputDeviceChange.Disabled
@@ -171,8 +203,10 @@ namespace Padik.Player
             combatChanges.Clear();
             suppressedAttack = suppressHeld ? heldAttack ?? suppressedAttack : null;
             suppressedBlock = suppressHeld ? heldBlock ?? suppressedBlock : null;
+            suppressedKick = suppressHeld ? heldKick ?? suppressedKick : null;
             heldAttack = null;
             heldBlock = null;
+            heldKick = null;
             OnCombatInputCancelled?.Invoke();
         }
 

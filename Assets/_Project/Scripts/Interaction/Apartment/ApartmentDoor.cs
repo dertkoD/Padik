@@ -1,15 +1,18 @@
-using UnityEngine;
 using Padik.Combat;
-    
-namespace Padik.Interaction    
+using UnityEngine;
+
+namespace Padik.Interaction
 {
     [DisallowMultipleComponent]
-    public sealed  class ApartmentDoor : MonoBehaviour, IDamageable
+    public sealed class ApartmentDoor : MonoBehaviour, IDamageable
     {
         [SerializeField] private AudioSource knockSource;
         [SerializeField] private AudioClip knockClip;
+        [SerializeField] private DoorFlight flight;
 
-        public bool CanReceiveDamage => isActiveAndEnabled;
+        private bool kickedOut;
+
+        public bool CanReceiveDamage => isActiveAndEnabled && !kickedOut;
 
         public DamageResult ReceiveDamage(in DamageInfo damage)
         {
@@ -24,7 +27,11 @@ namespace Padik.Interaction
                 
                 case AttackType.Heavy:
                 case AttackType.Kick:
-                    gameObject.SetActive(false);
+                    kickedOut = true;
+                    if (flight != null)
+                        flight.Launch(damage);
+                    else
+                        gameObject.SetActive(false);
                     return DamageResult.Applied(0f);
                 
                 default:

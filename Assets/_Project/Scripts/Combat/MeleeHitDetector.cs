@@ -19,20 +19,27 @@ namespace Padik.Combat
         private void Awake() => damageSource = ownCollider.transform;
 
         public bool TryStrike(AttackType attackType, out DamageResult result) =>
-            TryStrike(attackType, null, out result, out _);
+            TryStrike(attackType, PunchHand.None, out result, out _);
 
         public bool TryStrike(AttackType attackType, out DamageResult result, out bool successfulEnemyHit) =>
-            TryStrike(attackType, null, out result, out successfulEnemyHit);
+            TryStrike(attackType, PunchHand.None, out result, out successfulEnemyHit);
 
-        public bool TryWeaponStrike(WeaponConfig weapon, out DamageResult result, out bool successfulEnemyHit) =>
-            TryStrike(AttackType.WeaponMelee, weapon, out result, out successfulEnemyHit);
+        public bool TryStrike(AttackType attackType, PunchHand punchHand, out DamageResult result, out bool successfulEnemyHit) =>
+            TryStrike(attackType, null, punchHand, out result, out successfulEnemyHit, out _);
 
-        private bool TryStrike(AttackType attackType, WeaponConfig weapon, out DamageResult result,
-            out bool successfulEnemyHit)
+        public bool TryWeaponStrike(WeaponConfig weapon, out DamageResult result, out bool successfulEnemyHit,
+            out Vector3 contact) =>
+            TryStrike(weapon.Kind == WeaponKind.Knife ? AttackType.KnifeMelee : AttackType.WeaponMelee,
+                weapon, PunchHand.None, out result, out successfulEnemyHit, out contact);
+
+        private bool TryStrike(AttackType attackType, WeaponConfig weapon, PunchHand punchHand,
+            out DamageResult result, out bool successfulEnemyHit, out Vector3 contact)
         {
             result = DamageResult.Rejected;
             successfulEnemyHit = false;
-            if (config.AttackRange <= 0f || config.AttackRadius <= 0f)
+            contact = default;
+            float range = weapon != null && weapon.MeleeRange > 0f ? weapon.MeleeRange : config.AttackRange;
+            if (range <= 0f || config.AttackRadius <= 0f)
                 return false;
 
             Vector3 origin = aimPivot.position;
@@ -42,13 +49,12 @@ namespace Padik.Combat
             int overlapCount = Physics.OverlapSphereNonAlloc(origin, config.AttackRadius, overlaps,
                 hitLayers, QueryTriggerInteraction.Ignore);
             int sweepCount = Physics.SphereCastNonAlloc(ray, config.AttackRadius, sweepHits,
-                config.AttackRange, hitLayers, QueryTriggerInteraction.Ignore);
+                range, hitLayers, QueryTriggerInteraction.Ignore);
             if (overlapCount == overlaps.Length || sweepCount == sweepHits.Length)
                 return false;
 
             IDamageable best = null;
-            Vector3 contact = default;
-            float bestDistanceSquared = config.AttackRange * config.AttackRange;
+            float bestDistanceSquared = range * range;
             for (int i = 0; i < overlapCount; i++)
             {
                 Collider collider = overlaps[i];
@@ -74,13 +80,30 @@ namespace Padik.Combat
                 return false;
 
             bool kick = attackType == AttackType.Kick;
-            float damage = weapon != null ? weapon.MeleeDamage : kick ? config.KickDamage : config.LightDamage;
+            float damage = weapon != null ? weapon.MeleeDamage : attackType switch
+            {
+                AttackType.Kick => config.KickDamage,
+                AttackType.Uppercut => config.UppercutDamage,
+                _ => config.LightDamage
+            };
             float stunDuration = weapon != null ? weapon.MeleeStunDuration : 0f;
+            Vector3 lateralDirection = punchHand switch
+            {
+                PunchHand.Left => aimPivot.right,
+                PunchHand.Right => -aimPivot.right,
+                _ => Vector3.zero
+            };
             result = best.ReceiveDamage(new DamageInfo(damage, attackType, origin, contact, ray.direction,
-                kick, damageSource, stunDuration));
-            successfulEnemyHit = result.Outcome == DamageOutcome.Applied && best is EnemyHealth;
-            if (kick && result.Outcome == DamageOutcome.Applied && best is EnemyHealth enemy)
-                enemy.ApplyControl(config.KickStunDuration, contact - damageSource.position, config.KickKnockbackSpeed);
+                kick, damageSource, stunDuration, lateralDirection, weapon != null ? weapon.Bleeding : null));
+            successfulEnemyHit = result.Outcome == DamageOutcome.Applied &&
+                (best is EnemyHealth || (attackType == AttackType.KnifeMelee && best is TrainingDummyDamageReceiver));
+            if (successfulEnemyHit && best is EnemyHealth enemy)
+            {
+                if (kick)
+                    enemy.ApplyKickKnockback(contact - damageSource.position, config, registry);
+                else if (attackType == AttackType.Uppercut)
+                    enemy.ApplyUppercutLaunch(config);
+            }
 
             return true;
         }

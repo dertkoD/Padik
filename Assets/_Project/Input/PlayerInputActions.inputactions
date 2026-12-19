@@ -41,9 +41,9 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "ToggleFisheye",
-                    "type": "Button",
-                    "id": "85316bc7-bca5-401c-b71e-9136aeb28db4",
+                    "name": "Kick",
+                    "type": "PassThrough",
+                    "id": "34c5201f-e506-4d8e-b874-af950e892aa6",
                     "expectedControlType": "Button",
                     "initialStateCheck": false
                 }
@@ -123,9 +123,9 @@
                 },
                 {
                     "name": "",
-                    "id": "f96910df-2e65-4647-9b14-3a9496aa0b22",
-                    "path": "<Keyboard>/t",
-                    "action": "ToggleFisheye",
+                    "id": "037b2961-abb7-4fd2-a280-2959c322acce",
+                    "path": "<Keyboard>/space",
+                    "action": "Kick",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

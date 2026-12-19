@@ -43,8 +43,9 @@ namespace Padik.Player
 
             float duration = hit.Type switch
             {
-                AttackType.Light => config.LightHitstopDuration,
+                AttackType.Light or AttackType.KnifeMelee => config.LightHitstopDuration,
                 AttackType.Kick => config.KickHitstopDuration,
+                AttackType.Uppercut => config.UppercutHitstopDuration,
                 AttackType.WeaponMelee => config.BottleHitstopDuration,
                 _ => 0f
             };

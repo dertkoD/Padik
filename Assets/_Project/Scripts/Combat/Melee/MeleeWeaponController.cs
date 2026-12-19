@@ -32,7 +32,6 @@ namespace Padik.Combat
 
         private Action<float, bool> report;
 
-        private bool restoreHands;
         private bool final;
         private bool waiting;
 
@@ -142,9 +141,7 @@ namespace Padik.Combat
                 return false;
             }
 
-            restoreHands = hands.enabled;
-
-            hands.enabled = false;
+            hands.SetMeleeOverlayActive(true);
 
             equipment.MeleeInHands = true;
 
@@ -237,10 +234,8 @@ namespace Padik.Combat
             if (Active)
                 view.gameObject.SetActive(false);
 
-            if (restoreHands && hands != null)
-                hands.enabled = true;
-
-            restoreHands = false;
+            if (hands != null)
+                hands.SetMeleeOverlayActive(false);
         }
     }
 }

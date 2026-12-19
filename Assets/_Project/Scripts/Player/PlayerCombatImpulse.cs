@@ -57,11 +57,16 @@ namespace Padik.Player
             {
                 case AttackType.MeleeSweep:
                 case AttackType.Light:
+                case AttackType.KnifeMelee:
                     Emit(config.LightHit);
                     break;
                 case AttackType.MeleeFinisher:
                 case AttackType.Kick:
                     Emit(config.KickHit);
+                    break;
+                case AttackType.Uppercut:
+                    if (report.HitEnemy)
+                        Emit(config.UppercutHit);
                     break;
                 case AttackType.WeaponMelee:
                     Emit(config.BottleHit);

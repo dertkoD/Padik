@@ -9,28 +9,40 @@ namespace Padik.UI
     {
         [SerializeField] private PlayerCombat combat;
         [SerializeField] private Image fill;
+        [SerializeField] private Image kickCooldownFill;
 
         private void OnEnable()
         {
             combat.OnStateChanged += OnCombatStateChanged;
-            fill.fillAmount = combat.KickChargeProgress;
+            combat.OnKickCooldownChanged += UpdateKickCooldown;
+            fill.fillAmount = combat.ChargeProgress;
+            UpdateKickCooldown();
         }
 
         private void OnDisable()
         {
             combat.OnStateChanged -= OnCombatStateChanged;
+            combat.OnKickCooldownChanged -= UpdateKickCooldown;
             fill.fillAmount = 0f;
         }
 
         private void LateUpdate()
         {
-            if (combat.State == CombatState.Charging)
-                fill.fillAmount = combat.KickChargeProgress;
+            if (combat.State is CombatState.Charging or CombatState.WeaponCharging)
+                fill.fillAmount = combat.ChargeProgress;
+            if (kickCooldownFill != null && kickCooldownFill.fillAmount < 1f)
+                UpdateKickCooldown();
+        }
+
+        private void UpdateKickCooldown()
+        {
+            if (kickCooldownFill != null)
+                kickCooldownFill.fillAmount = combat.KickCooldownProgress;
         }
 
         private void OnCombatStateChanged(CombatState state)
         {
-            if (state != CombatState.Charging)
+            if (state is not (CombatState.Charging or CombatState.WeaponCharging))
                 fill.fillAmount = 0f;
         }
     }

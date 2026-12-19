@@ -9,7 +9,7 @@ namespace Padik.Combat
         [SerializeField] private PlayerWeapon player;
         [SerializeField] private Collider pickupTrigger;
         [SerializeField] private GameObject groundVisual;
-        [SerializeField] private BottleProjectile projectile;
+        [SerializeField] private WeaponProjectile projectile;
 
         private bool collected;
 

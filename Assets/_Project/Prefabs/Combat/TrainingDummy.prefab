@@ -358,6 +358,7 @@ MonoBehaviour:
   moving:
     Sprite: {fileID: 0}
     Tint: {r: 0, g: 0, b: 0, a: 0}
+  alternateWalkSprite: {fileID: 0}
   attackWindup:
     Sprite: {fileID: 0}
     Tint: {r: 1, g: 0.74509805, b: 0.2784314, a: 1}
@@ -612,6 +613,8 @@ GameObject:
   - component: {fileID: 7815882450969822343}
   - component: {fileID: 7147427452049380313}
   - component: {fileID: 8168793751772536883}
+  - component: {fileID: 981591312510839108}
+  - component: {fileID: 8647039492415605717}
   m_Layer: 0
   m_Name: TrainingDummy
   m_TagString: Untagged
@@ -637,6 +640,7 @@ Transform:
   - {fileID: 8568283038964705657}
   - {fileID: 4416239677376084823}
   - {fileID: 3178722095984871658}
+  - {fileID: 4333666259038007378}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &960605273284295136
@@ -653,6 +657,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Padik.Runtime::Padik.Combat.EnemyHealth
   maxHealth: 30
   config: {fileID: 0}
+  bleeding: {fileID: 8647039492415605717}
 --- !u!114 &7815882450969822343
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -706,6 +711,34 @@ MonoBehaviour:
   colliders:
   - {fileID: 7323898266052254729}
   - {fileID: 4707850973459922649}
+--- !u!114 &981591312510839108
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8494345989958369659}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 877a217114811ef4697aed5dc2924698, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Padik.Runtime::Padik.Combat.EnemyBloodVfx
+  health: {fileID: 960605273284295136}
+  config: {fileID: 11400000, guid: cb348e8d1b16904439557e905794c9f6, type: 2}
+  particles: {fileID: 6431123965949404759}
+--- !u!114 &8647039492415605717
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8494345989958369659}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d0bc0a67bdb2f6488be1963d64d76dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Padik.Runtime::Padik.Combat.EnemyBleeding
+  health: {fileID: 960605273284295136}
 --- !u!1 &8979046931260618317
 GameObject:
   m_ObjectHideFlags: 0
@@ -818,3 +851,70 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1001 &1432064211319171122
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6234458513223606701}
+    m_Modifications:
+    - target: {fileID: 3225006951998660932, guid: 6749fa4cb126aa949802ff6f52d4bb49, type: 3}
+      propertyPath: m_Name
+      value: BloodHit
+      objectReference: {fileID: 0}
+    - target: {fileID: 3457621367106885728, guid: 6749fa4cb126aa949802ff6f52d4bb49, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3457621367106885728, guid: 6749fa4cb126aa949802ff6f52d4bb49, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3457621367106885728, guid: 6749fa4cb126aa949802ff6f52d4bb49, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3457621367106885728, guid: 6749fa4cb126aa949802ff6f52d4bb49, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3457621367106885728, guid: 6749fa4cb126aa949802ff6f52d4bb49, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3457621367106885728, guid: 6749fa4cb126aa949802ff6f52d4bb49, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3457621367106885728, guid: 6749fa4cb126aa949802ff6f52d4bb49, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3457621367106885728, guid: 6749fa4cb126aa949802ff6f52d4bb49, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 3457621367106885728, guid: 6749fa4cb126aa949802ff6f52d4bb49, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3457621367106885728, guid: 6749fa4cb126aa949802ff6f52d4bb49, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 6749fa4cb126aa949802ff6f52d4bb49, type: 3}
+--- !u!4 &4333666259038007378 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3457621367106885728, guid: 6749fa4cb126aa949802ff6f52d4bb49, type: 3}
+  m_PrefabInstance: {fileID: 1432064211319171122}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &6431123965949404759 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 5395391503324466789, guid: 6749fa4cb126aa949802ff6f52d4bb49, type: 3}
+  m_PrefabInstance: {fileID: 1432064211319171122}
+  m_PrefabAsset: {fileID: 0}

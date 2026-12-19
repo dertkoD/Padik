@@ -2,29 +2,27 @@ using UnityEngine;
 
 namespace Padik.Player
 {
-    [CreateAssetMenu(menuName = "Padik/Player/Fisheye Experiment", fileName = "PlayerFisheyeConfig")]
+    [CreateAssetMenu(menuName = "Padik/Player/Fisheye", fileName = "PlayerFisheyeConfig")]
     public sealed class PlayerFisheyeConfig : ScriptableObject
     {
-        [field: Header("Experimental mode")]
-        [field: SerializeField, Tooltip("Allow switching to fisheye with the ToggleFisheye input action. The player always starts in Normal mode.")]
+        [field: Header("Field of view")]
+        [field: SerializeField, Tooltip("Enable fisheye for the player at scene start. Turn this off before entering Play Mode to use the normal camera setup.")]
         public bool Enabled { get; private set; } = true;
         [field: SerializeField, Range(1f, 179f), Tooltip("Vertical field of view in degrees when fisheye is active and the player is stationary.")]
-        public float IdleFieldOfView { get; private set; } = 80f;
+        public float IdleFieldOfView { get; private set; } = 85f;
         [field: SerializeField, Range(1f, 179f), Tooltip("Vertical field of view in degrees at full forward speed with fisheye active.")]
-        public float ForwardFieldOfView { get; private set; } = 92f;
-        [field: SerializeField, Min(0.01f), Tooltip("Scaled seconds to switch the field of view and distortion between Normal and Fisheye.")]
-        public float TransitionDuration { get; private set; } = 0.15f;
+        public float ForwardFieldOfView { get; private set; } = 100f;
 
         [field: Header("URP lens distortion")]
         [field: SerializeField, Range(-1f, 1f), Tooltip("Signed URP distortion strength. Positive values give barrel distortion, and negative values give pincushion distortion.")]
-        public float Intensity { get; private set; } = 0.37f;
+        public float Intensity { get; private set; } = 0.52f;
         [field: SerializeField, Range(0f, 1f), Tooltip("Horizontal share of the distortion strength, from 0 (off) to 1 (full).")]
         public float HorizontalMultiplier { get; private set; } = 1f;
         [field: SerializeField, Range(0f, 1f), Tooltip("Vertical share of the distortion strength, from 0 (off) to 1 (full).")]
         public float VerticalMultiplier { get; private set; } = 1f;
         [field: SerializeField, Tooltip("Distortion center in normalized viewport coordinates. (0.5, 0.5) keeps the image centered on the crosshair.")]
         public Vector2 Center { get; private set; } = new(0.5f, 0.5f);
-        [field: SerializeField, Range(0.01f, 5f), Tooltip("Screen scale in fisheye mode. Increase above 1 to crop the edges if they show distortion artifacts.")]
-        public float Scale { get; private set; } = 1.08f;
+        [field: SerializeField, Range(0.01f, 5f), Tooltip("Scene zoom in fisheye mode. Increase the scale to keep distorted samples inside the rendered image.")]
+        public float Scale { get; private set; } = 1.15f;
     }
 }

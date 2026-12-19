@@ -16,7 +16,15 @@ MonoBehaviour:
   <MeleeStunDuration>k__BackingField: 1
   <MeleeRecovery>k__BackingField: 0.2
   <MaximumMeleeUses>k__BackingField: 1
-  <ThrowSpeed>k__BackingField: 30
+  <MinThrowSpeed>k__BackingField: 26
+  <MaxThrowSpeed>k__BackingField: 32
+  <ThrowChargeDelay>k__BackingField: 0.65
+  <ThrowChargeDuration>k__BackingField: 0.65
+  <ThrowUpwardSpeed>k__BackingField: 2.5
+  <ThrowGravityAcceleration>k__BackingField: 20
+  <ThrowAngularVelocity>k__BackingField: {x: 720, y: 160, z: 0}
+  <ThrowCollisionRadius>k__BackingField: 0.085
   <MaximumThrowDistance>k__BackingField: 20
+  <MaxChargedThrowDistance>k__BackingField: 24
   <ThrowDamage>k__BackingField: 0
   <ThrowStunDuration>k__BackingField: 1.5

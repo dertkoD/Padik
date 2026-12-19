@@ -9,6 +9,7 @@ namespace Padik.Combat
     {
         [SerializeField, Min(0.01f)] private float maxHealth = 30f;
         [SerializeField] private EnemyConfig config;
+        [SerializeField] private EnemyBleeding bleeding;
 
         public float CurrentHealth { get; private set; }
         public float MaxHealth { get; private set; } = 30f;
@@ -21,6 +22,8 @@ namespace Padik.Combat
         public event Action<DamageInfo> OnDamageApplied;
         
         public event Action<float, Vector3, float> OnControlApplied;
+        internal event Action<Vector3, CombatConfig, DamageableRegistry> OnKicked;
+        internal event Action<CombatConfig> OnUppercut;
 
         private void Awake() => ResetHealth();
 
@@ -46,6 +49,8 @@ namespace Padik.Combat
             OnDamageApplied?.Invoke(damage);
             if (remaining == 0f)
                 OnDefeated?.Invoke();
+            else if (damage.Bleeding != null && damage.AttackType != AttackType.BleedTick && bleeding != null)
+                bleeding.Apply(damage.Bleeding, damage.HitPosition);
             return DamageResult.Applied(applied);
         }
 
@@ -58,6 +63,18 @@ namespace Padik.Combat
             OnHealthChanged?.Invoke(value, MaxHealth);
         }
         
+        internal void ApplyKickKnockback(Vector3 direction, CombatConfig kickConfig, DamageableRegistry damageables)
+        {
+            if (CanReceiveDamage)
+                OnKicked?.Invoke(direction, kickConfig, damageables);
+        }
+
+        internal void ApplyUppercutLaunch(CombatConfig settings)
+        {
+            if (CanReceiveDamage)
+                OnUppercut?.Invoke(settings);
+        }
+
         public void ApplyControl(float stunDuration, Vector3 pushDirection, float pushSpeed)
         {
             if (CanReceiveDamage)

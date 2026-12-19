@@ -14,13 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Padik.Runtime::Padik.Combat.CombatConfig
   lightDamage: 10
   lightRecovery: 0.2
-  uppercutChargeDuration: 0.7
+  uppercutChargeDuration: 0.35
   uppercutDamage: 8
   uppercutLaunchSpeed: 7.5
   uppercutGravity: 14
   uppercutRecovery: 0.25
   kickDamage: 20
-  kickCooldown: 5
+  kickCooldown: 1.5
   kickRecovery: 0.4
   enemyCollisionDamage: 15
   enemyCollisionStunDuration: 0.75

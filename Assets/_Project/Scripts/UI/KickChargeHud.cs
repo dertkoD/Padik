@@ -14,8 +14,7 @@ namespace Padik.UI
         private void OnEnable()
         {
             combat.OnStateChanged += OnCombatStateChanged;
-            combat.OnAttackExecuted += OnAttackExecuted;
-            combat.OnCombatReset += UpdateKickCooldown;
+            combat.OnKickCooldownChanged += UpdateKickCooldown;
             fill.fillAmount = combat.ChargeProgress;
             UpdateKickCooldown();
         }
@@ -23,8 +22,7 @@ namespace Padik.UI
         private void OnDisable()
         {
             combat.OnStateChanged -= OnCombatStateChanged;
-            combat.OnAttackExecuted -= OnAttackExecuted;
-            combat.OnCombatReset -= UpdateKickCooldown;
+            combat.OnKickCooldownChanged -= UpdateKickCooldown;
             fill.fillAmount = 0f;
         }
 
@@ -33,12 +31,6 @@ namespace Padik.UI
             if (combat.State is CombatState.Charging or CombatState.WeaponCharging)
                 fill.fillAmount = combat.ChargeProgress;
             if (kickCooldownFill != null && kickCooldownFill.fillAmount < 1f)
-                UpdateKickCooldown();
-        }
-
-        private void OnAttackExecuted(AttackType attackType, PunchHand hand)
-        {
-            if (attackType == AttackType.Kick)
                 UpdateKickCooldown();
         }
 

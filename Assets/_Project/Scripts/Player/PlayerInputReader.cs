@@ -20,6 +20,9 @@ namespace Padik.Player
         private InputAction attackAction;
         private InputAction blockAction;
         private InputAction kickAction;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        private InputAction kickCooldownToggleAction;
+#endif
         private enum CombatButton { Attack, Block, Kick }
         private readonly List<(CombatButton Button, bool Pressed, double Time)> combatChanges = new(16);
         private InputControl heldAttack;
@@ -42,6 +45,9 @@ namespace Padik.Player
         public event Action<double> OnAttackReleased;
         public event Action<bool, double> OnBlockChanged;
         public event Action<double> OnKickPressed;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        public event Action OnKickCooldownTogglePressed;
+#endif
         public event Action OnCombatInputCancelled;
 
         private void Awake()
@@ -54,6 +60,9 @@ namespace Padik.Player
             attackAction = gameplay.FindAction("Attack", throwIfNotFound: true);
             blockAction = gameplay.FindAction("Block", throwIfNotFound: true);
             kickAction = gameplay.FindAction("Kick", throwIfNotFound: true);
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            kickCooldownToggleAction = gameplay.AddAction("DebugToggleKickCooldown", InputActionType.Button, "<Keyboard>/l");
+#endif
         }
 
         private void OnEnable()
@@ -61,6 +70,9 @@ namespace Padik.Player
             attackAction.performed += ReadAttack;
             blockAction.performed += ReadBlock;
             kickAction.performed += ReadKick;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            kickCooldownToggleAction.performed += ReadKickCooldownToggle;
+#endif
             InputSystem.onActionChange += HandleActionChange;
             InputSystem.onDeviceChange += HandleDeviceChange;
             gameplay.Enable();
@@ -75,6 +87,9 @@ namespace Padik.Player
             attackAction.performed -= ReadAttack;
             blockAction.performed -= ReadBlock;
             kickAction.performed -= ReadKick;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            kickCooldownToggleAction.performed -= ReadKickCooldownToggle;
+#endif
         }
 
         // Pass-through bindings report both button values. Cancellation has its own path.
@@ -95,6 +110,14 @@ namespace Padik.Player
             if (ReadCombatButton(context, ref heldKick, ref suppressedKick, out bool pressed) && pressed)
                 combatChanges.Add((CombatButton.Kick, true, context.time));
         }
+
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        private void ReadKickCooldownToggle(InputAction.CallbackContext context)
+        {
+            if (combatInputFocused)
+                OnKickCooldownTogglePressed?.Invoke();
+        }
+#endif
 
         private void Update()
         {

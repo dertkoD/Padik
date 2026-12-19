@@ -42,6 +42,7 @@ namespace Padik.Combat
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         [SerializeField] private WeaponConfig debugKnife;
         [SerializeField] private WeaponProjectile[] debugKnifeProjectiles = Array.Empty<WeaponProjectile>();
+        private bool bypassKickCooldown;
 #endif
 
         private bool combatEnabled = true;
@@ -59,9 +60,20 @@ namespace Padik.Combat
         public float WeaponChargeProgress { get; private set; }
         public float UppercutChargeProgress { get; private set; }
         public float ChargeProgress => State == CombatState.WeaponCharging ? WeaponChargeProgress : UppercutChargeProgress;
-        public float KickCooldownProgress => config.KickCooldown <= 0f
+        public float KickCooldownProgress => !IsKickCooldownEnabled || config.KickCooldown <= 0f
             ? 1f
             : Mathf.Clamp01(1f - (float)((kickReadyAt - Time.timeAsDouble) / config.KickCooldown));
+        private bool IsKickCooldownEnabled
+        {
+            get
+            {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+                return !bypassKickCooldown;
+#else
+                return true;
+#endif
+            }
+        }
         private bool IsBlockStunned => Time.timeAsDouble < blockStunEnds;
         private bool CanFight => isActiveAndEnabled && combatEnabled && !health.IsDead && !IsBlockStunned;
 
@@ -69,6 +81,7 @@ namespace Padik.Combat
         public event Action<AttackType, PunchHand> OnAttackExecuted;
         public event Action<AttackReport> OnAttackResolved;
         public event Action OnCombatReset;
+        public event Action OnKickCooldownChanged;
         public int RemainingMeleeCharges => melee.Remaining;
         public bool HasMeleeWeapon => melee.Active;
 
@@ -85,6 +98,9 @@ namespace Padik.Combat
             input.OnAttackReleased += ReleaseCharge;
             input.OnBlockChanged += ChangeBlock;
             input.OnKickPressed += TryKick;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            input.OnKickCooldownTogglePressed += ToggleKickCooldown;
+#endif
             input.OnCombatInputCancelled += CancelActiveInput;
             health.OnDied += CancelActiveInput;
             playerBlock.OnBlockBroken += BreakBlock;
@@ -97,6 +113,9 @@ namespace Padik.Combat
             input.OnAttackReleased -= ReleaseCharge;
             input.OnBlockChanged -= ChangeBlock;
             input.OnKickPressed -= TryKick;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            input.OnKickCooldownTogglePressed -= ToggleKickCooldown;
+#endif
             input.OnCombatInputCancelled -= CancelActiveInput;
             health.OnDied -= CancelActiveInput;
             playerBlock.OnBlockBroken -= BreakBlock;
@@ -168,6 +187,13 @@ namespace Padik.Combat
         }
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
+        private void ToggleKickCooldown()
+        {
+            bypassKickCooldown = !bypassKickCooldown;
+            OnKickCooldownChanged?.Invoke();
+            Debug.Log(bypassKickCooldown ? "Kick cooldown disabled." : "Kick cooldown enabled.", this);
+        }
+
         private void EquipDebugKnife()
         {
             if (debugKnife == null || weapon.Equipped != null || melee.Active || Time.timeScale <= 0f)
@@ -221,26 +247,16 @@ namespace Padik.Combat
             }
 
             double heldFor = InputState.currentTime - chargeStarted;
-            if (heldFor >= config.UppercutChargeDuration)
-                ExecuteAttack(AttackType.Uppercut);
-            else
-                UppercutChargeProgress = Mathf.Clamp01((float)(heldFor / config.UppercutChargeDuration));
+            UppercutChargeProgress = Mathf.Clamp01((float)(heldFor / config.UppercutChargeDuration));
         }
 
-        private void TryKick(double pressedAt)
+        private void TryKick(double _)
         {
             if (!CanFight || Time.timeScale <= 0f || lastThrowFrame == Time.frameCount ||
                 State is not (CombatState.Idle or CombatState.Charging or CombatState.WeaponCharging))
                 return;
 
-            // Combat input is dispatched before Update. Respect an uppercut that was already charged at the kick timestamp.
-            if (State == CombatState.Charging && pressedAt - chargeStarted >= config.UppercutChargeDuration)
-            {
-                ExecuteAttack(AttackType.Uppercut);
-                return;
-            }
-
-            if (Time.timeAsDouble >= kickReadyAt)
+            if (!IsKickCooldownEnabled || Time.timeAsDouble >= kickReadyAt)
                 ExecuteAttack(AttackType.Kick);
         }
 
@@ -320,7 +336,10 @@ namespace Padik.Combat
             if (type == AttackType.Uppercut)
                 punchHand = PunchHand.Right;
             if (type == AttackType.Kick)
+            {
                 kickReadyAt = Time.timeAsDouble + config.KickCooldown;
+                OnKickCooldownChanged?.Invoke();
+            }
 
             OnAttackExecuted?.Invoke(type, punchHand);
             if (!CanFight || State != CombatState.Recovery)
@@ -426,6 +445,10 @@ namespace Padik.Combat
         {
             recoveryEnds = 0;
             kickReadyAt = 0d;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            bypassKickCooldown = false;
+#endif
+            OnKickCooldownChanged?.Invoke();
             lastThrowFrame = -1;
             LastAttack = null;
             nextPunchHand = PunchHand.Left;

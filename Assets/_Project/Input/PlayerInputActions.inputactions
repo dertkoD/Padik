@@ -124,7 +124,7 @@
                 {
                     "name": "",
                     "id": "037b2961-abb7-4fd2-a280-2959c322acce",
-                    "path": "<Mouse>/middleButton",
+                    "path": "<Keyboard>/space",
                     "action": "Kick",
                     "isComposite": false,
                     "isPartOfComposite": false

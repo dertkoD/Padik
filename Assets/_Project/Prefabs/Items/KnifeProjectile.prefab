@@ -139,7 +139,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Padik.Runtime::Padik.Combat.WeaponProjectile
   impactLayers:
     serializedVersion: 2
-    m_Bits: 4294967291
+    m_Bits: 51
   shatter: {fileID: 0}
 --- !u!1 &3389344705743335028
 GameObject:

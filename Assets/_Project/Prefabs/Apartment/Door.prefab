@@ -406,6 +406,9 @@ GameObject:
   - component: {fileID: 7649612966047173565}
   - component: {fileID: 8719140337127105063}
   - component: {fileID: 7163663263481030998}
+  - component: {fileID: 6949467963529440664}
+  - component: {fileID: 4167641805303316809}
+  - component: {fileID: 3908734591201028939}
   m_Layer: 0
   m_Name: Door
   m_TagString: Untagged
@@ -763,6 +766,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Padik.Runtime::Padik.Interaction.ApartmentDoor
   knockSource: {fileID: 7163663263481030998}
   knockClip: {fileID: 8300000, guid: 180b9ca270c5feb448c5c3667b74aac3, type: 3}
+  flight: {fileID: 3908734591201028939}
 --- !u!114 &8719140337127105063
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -876,6 +880,73 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!54 &6949467963529440664
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3754996542232275341}
+  serializedVersion: 5
+  m_Mass: 20
+  m_LinearDamping: 0.18
+  m_AngularDamping: 0.7
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 1
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!65 &4167641805303316809
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3754996542232275341}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 0
+  serializedVersion: 3
+  m_Size: {x: 4.74, y: 7.28, z: 0.2}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &3908734591201028939
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3754996542232275341}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e95d80c5803f6a846a73ef605c90c7e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Padik.Runtime::Padik.Interaction.DoorFlight
+  config: {fileID: 11400000, guid: 5a21863735ff0be48a8c5acc66a4148d, type: 2}
+  body: {fileID: 6949467963529440664}
+  flightCollider: {fileID: 4167641805303316809}
+  mountedColliders:
+  - {fileID: 7535155292298568403}
+  playerBody: {fileID: 0}
+  damageables: {fileID: 0}
 --- !u!1 &7819313240199434393
 GameObject:
   m_ObjectHideFlags: 0

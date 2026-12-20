@@ -11,6 +11,9 @@ namespace Padik.Combat
         [SerializeField] private GameObject groundVisual;
         [SerializeField] private WeaponProjectile projectile;
 
+        [Header("Melee Weapon")]
+        [SerializeField] private MeleeWeaponView meleeWeaponPrefab;
+
         private bool collected;
 
         private void OnTriggerEnter(Collider other)
@@ -19,7 +22,8 @@ namespace Padik.Combat
                 return;
 
             collected = true;
-            if (!player.TryEquip(config, projectile))
+
+            if (!TryEquip())
             {
                 collected = false;
                 return;
@@ -27,6 +31,19 @@ namespace Padik.Combat
 
             pickupTrigger.enabled = false;
             groundVisual.SetActive(false);
+        }
+
+        private bool TryEquip()
+        {
+            if (meleeWeaponPrefab != null)
+            {
+                if (!player.TryGetComponent<PlayerCombat>(out var combat))
+                    return false;
+
+                return combat.TryEquipMelee(meleeWeaponPrefab);
+            }
+
+            return player.TryEquip(config, projectile);
         }
     }
 }

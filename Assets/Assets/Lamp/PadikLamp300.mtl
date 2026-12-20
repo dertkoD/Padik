@@ -1,0 +1,17 @@
+newmtl Iron
+Kd 1 1 1
+Ks 0.18 0.18 0.18
+Ns 32
+map_Kd Iron.png
+newmtl AmberGlass
+Kd 1 1 1
+Ks 0.18 0.18 0.18
+Ns 32
+map_Kd AmberGlass.png
+Ke 1 1 1
+map_Ke AmberGlass.png
+newmtl Guard
+Kd 1 1 1
+Ks 0.18 0.18 0.18
+Ns 32
+map_Kd Guard.png

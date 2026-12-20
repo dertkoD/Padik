@@ -1,0 +1,17 @@
+newmtl Bakelite
+Kd 1 1 1
+Ks 0.18 0.18 0.18
+Ns 32
+map_Kd Bakelite.png
+newmtl StarGlass
+Kd 1 1 1
+Ks 0.18 0.18 0.18
+Ns 32
+map_Kd StarGlass.png
+Ke 1 1 1
+map_Ke StarGlass.png
+newmtl BrassClips
+Kd 1 1 1
+Ks 0.18 0.18 0.18
+Ns 32
+map_Kd BrassClips.png

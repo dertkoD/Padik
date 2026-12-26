@@ -16,8 +16,8 @@ MonoBehaviour:
   lightRecovery: 0.2
   uppercutChargeDuration: 0.35
   uppercutDamage: 8
-  uppercutLaunchSpeed: 7.5
-  uppercutGravity: 14
+  uppercutLaunchSpeed: 10
+  uppercutGravity: 25
   uppercutRecovery: 0.25
   kickDamage: 20
   kickCooldown: 1.5
@@ -25,8 +25,8 @@ MonoBehaviour:
   enemyCollisionDamage: 15
   enemyCollisionStunDuration: 0.75
   wallCollisionStunDuration: 0.75
-  kickKnockbackSpeed: 16
-  airborneKickKnockbackSpeed: 20
+  kickKnockbackSpeed: 24
+  airborneKickKnockbackSpeed: 28
   frontalBlockAngle: 120
   maximumBlockCharges: 2
   blockBreakStunDuration: 0.5

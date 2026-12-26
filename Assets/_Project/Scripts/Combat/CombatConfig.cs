@@ -14,9 +14,9 @@ namespace Padik.Combat
         [SerializeField, Min(0f), Tooltip("Enemy health points lost on a successful uppercut.")]
         private float uppercutDamage = 8f;
         [SerializeField, Min(0.01f), Tooltip("Initial upward speed in Unity units per scaled second when an uppercut launches an enemy.")]
-        private float uppercutLaunchSpeed = 7.5f;
+        private float uppercutLaunchSpeed = 10f;
         [SerializeField, Min(0.01f), Tooltip("Downward acceleration in Unity units per scaled second squared until the launched enemy lands.")]
-        private float uppercutGravity = 14f;
+        private float uppercutGravity = 25f;
         [SerializeField, Min(0f), Tooltip("Scaled seconds before the next attack is allowed after an uppercut.")]
         private float uppercutRecovery = 0.25f;
         [Header("Kick")]
@@ -27,9 +27,9 @@ namespace Padik.Combat
         [SerializeField, Tooltip("Scaled seconds of stun for each surviving enemy in a kick knockback collision."), Min(0f)] private float enemyCollisionStunDuration = 0.75f;
         [SerializeField, Tooltip("Scaled seconds of stun when a kicked enemy is stopped or slowed by a solid obstacle."), Min(0f)] private float wallCollisionStunDuration = 0.75f;
         [SerializeField, Tooltip("Initial horizontal kick speed in Unity units per scaled second for an enemy outside uppercut flight."), Min(0f)]
-        private float kickKnockbackSpeed = 16f;
+        private float kickKnockbackSpeed = 24f;
         [SerializeField, Tooltip("Initial horizontal kick speed in Unity units per scaled second while an enemy is airborne from an uppercut. Vertical velocity is preserved."), Min(0f)]
-        private float airborneKickKnockbackSpeed = 20f;
+        private float airborneKickKnockbackSpeed = 28f;
         [Header("Block")]
         [SerializeField, Tooltip("Full horizontal angle in degrees inside which the block catches normal attacks."), Range(0f, 180f)] private float frontalBlockAngle = 120f;
         [SerializeField, Tooltip("Number of front hits that can be absorbed before the next eligible hit breaks the block."), Min(1)] private int maximumBlockCharges = 2;

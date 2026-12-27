@@ -22,13 +22,13 @@ MonoBehaviour:
     LightAttack: {fileID: 0}
   leftTint: {r: 1, g: 1, b: 1, a: 1}
   rightTint: {r: 1, g: 1, b: 1, a: 1}
-  leftIdle: {x: -12, y: 52}
-  rightIdle: {x: 12, y: 52}
+  leftIdle: {x: -33, y: 36}
+  rightIdle: {x: 37, y: 27}
   leftBlock: {x: 118, y: 92}
   rightBlock: {x: -118, y: 92}
   lightDisplacement: {x: 137, y: 120}
   handSize: {x: 248, y: 248}
-  visualScale: 1
+  visualScale: 2
   lightDuration: 0.2
   lightExtensionFraction: 0.32
   uppercutWindupOffset: {x: 8, y: -38}

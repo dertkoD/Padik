@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Padik.Combat;
 using UnityEngine;
 
@@ -22,7 +23,11 @@ namespace Padik.Enemies
         [SerializeField] private EnemyTarget target;
         [SerializeField] private bool automaticAggression = true;
 
+        internal static readonly HashSet<EnemyStateMachine> ActiveEngagements = new();
+        internal static event Action<EnemyStateMachine> OnEngagementChanged;
+
         private Transform root;
+        internal EnemyTarget EngagedTarget { get; private set; }
         private double phaseEnds;
         private double recoveryEnds;
         private double nextHitReaction;
@@ -68,6 +73,7 @@ namespace Padik.Enemies
             health.OnKicked += BeginKickKnockback;
             health.OnUppercut += BeginUppercutLaunch;
             Group?.RefreshAttackSlots();
+            RefreshEngagement();
         }
 
         private void OnDisable()
@@ -85,6 +91,7 @@ namespace Padik.Enemies
                 if (State is not (EnemyState.Idle or EnemyState.Defeated or EnemyState.Stunned))
                     ChangeState(EnemyState.ReturnToSpawn, Time.timeAsDouble);
             }
+            RefreshEngagement();
         }
 
         public void SetAutomaticAggression(bool enabled) => automaticAggression = enabled;
@@ -96,6 +103,7 @@ namespace Padik.Enemies
             {
                 ChangeState(EnemyState.ReturnToSpawn, Time.timeAsDouble);
             }
+            RefreshEngagement();
         }
 
         public void SetHostile(EnemyTarget newTarget)
@@ -115,6 +123,7 @@ namespace Padik.Enemies
             attackIncapacitated = incapacitated;
             if (incapacitated && State is not (EnemyState.Idle or EnemyState.ReturnToSpawn or EnemyState.Defeated or EnemyState.Stunned))
                 ChangeState(EnemyState.HitReaction, Time.timeAsDouble);
+            RefreshEngagement();
         }
 
         internal bool TryJoinGroup(EnemyGroup group)
@@ -151,6 +160,7 @@ namespace Padik.Enemies
             {
                 target = newTarget;
                 resumeCombatAfterStun = true;
+                RefreshEngagement();
                 return;
             }
 
@@ -161,6 +171,7 @@ namespace Padik.Enemies
             detection.Clear();
             if (!attackIncapacitated)
                 ChangeState(EnemyState.Alert, Time.timeAsDouble);
+            RefreshEngagement();
         }
 
         private void Update()
@@ -556,6 +567,25 @@ namespace Padik.Enemies
                     break;
             }
             OnStateChanged?.Invoke(next);
+            RefreshEngagement();
+        }
+
+        private void RefreshEngagement()
+        {
+            bool engaged = State is not (EnemyState.Idle or EnemyState.ReturnToSpawn or EnemyState.Defeated)
+                && (State != EnemyState.Stunned || resumeCombatAfterStun);
+            var engagedTarget = engaged && IsAlive && autonomousCombat && !attackIncapacitated &&
+                target != null && target.IsAvailable ? target : null;
+            if (ReferenceEquals(EngagedTarget, engagedTarget))
+                return;
+
+            EngagedTarget = engagedTarget;
+            if (engagedTarget == null)
+                ActiveEngagements.Remove(this);
+            else
+                ActiveEngagements.Add(this);
+
+            OnEngagementChanged?.Invoke(this);
         }
     }
 }

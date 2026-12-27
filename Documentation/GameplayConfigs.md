@@ -66,6 +66,26 @@
 
 `SceneRestartOnDeath` подписывается на `PlayerHealth.OnDied` и заново загружает текущую сцену. Игрок, аптечки, враги и остальные объекты получают исходное состояние из сцены и префабов. В Editor для тестовой сцены вне списка сборки предусмотрена загрузка по пути.
 
+## AdaptiveMusicConfig
+
+Ассет `Assets/_Project/Configs/AdaptiveMusicConfig.asset` назначен `AdaptiveMusicController` на `Player.prefab`. Единственный 2D AudioSource зациклен, играет с Pitch 1 и направлен в группу `Music` микшера `Assets/_Project/Sound/PadikAudio.mixer`. Срез задаёт `AudioLowPassFilter` на том же объекте.
+
+| Поле | Значение | Влияние |
+|---|---|---|
+| Music Clip | Vodka Hardbass | Импортированный владельцем AudioClip. |
+| Master Music Volume | 1 | Общий множитель громкости музыки. |
+| Exploration Volume | 0,4 | 40% амплитуды относительно боевого режима при текущем Master. |
+| Combat Volume | 1 | 100% амплитуды при текущем Master. |
+| Exploration Cutoff Frequency | 800 Гц | Приглушает высокие частоты. |
+| Combat Cutoff Frequency | 22 000 Гц | Открывает фильтр в бою. |
+| Combat Enter Duration | 0,4 с | Переход в боевой режим. |
+| Combat Exit Duration | 1,5 с | Возвращение к приглушённому звучанию. |
+| Combat Exit Delay | 3 с | Ожидание после потери последней угрозы. |
+
+AI сообщает о появлении и исчезновении активных угроз. Фактическое попадание игрока по противнику тоже запускает переход, включая смертельный первый удар. Пока есть преследователи, боевой микс сохраняется. Новая угроза отменяет ожидание или разворачивает затухание от текущего значения. Переходы используют реальное время, исходное воспроизведение продолжается с прежнего места и не меняет скорость во время Hitstop. При повторной загрузке уровня создаётся один новый источник в режиме Exploration.
+
+**Музыка.** «Vodka Hardbass», автор под именем `u_d0r5az5lig`, опубликована 9 июня 2023 года. Исходная страница площадки указывает Pixabay Content License. Локальный ассет `Assets/Audio/Music/u_d0r5az5lig-vodka-hardbass-153014.mp3`. [Vodka Hardbass на Pixabay](https://pixabay.com/music/techno-trance-vodka-hardbass-153014/)
+
 ## KillCounterConfig
 
 Ассет `Assets/_Project/Configs/KillCounterConfig.asset` назначен `KillCounterHud` на GameplayHUD префаба игрока.

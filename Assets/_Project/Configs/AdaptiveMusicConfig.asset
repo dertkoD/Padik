@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a16e95c13a3c51b4797d2ed20bf4b0bf, type: 3}
+  m_Name: AdaptiveMusicConfig
+  m_EditorClassIdentifier: Padik.Runtime::Padik.Audio.AdaptiveMusicConfig
+  musicClip: {fileID: 8300000, guid: 62f0d38f9f03d6c449bf63f98f45123e, type: 3}
+  masterMusicVolume: 1
+  explorationVolume: 0.4
+  combatVolume: 1
+  explorationCutoffFrequency: 800
+  combatCutoffFrequency: 22000
+  combatEnterDuration: 0.4
+  combatExitDuration: 1.5
+  combatExitDelay: 3

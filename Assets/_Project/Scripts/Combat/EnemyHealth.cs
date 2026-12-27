@@ -18,6 +18,7 @@ namespace Padik.Combat
 
         public event Action<float, float> OnHealthChanged;
         public event Action OnDefeated;
+        internal static event Action<EnemyHealth> OnAnyDefeated;
         public event Action OnHealthReset;
         public event Action<DamageInfo> OnDamageApplied;
         
@@ -48,7 +49,10 @@ namespace Padik.Combat
             SetHealth(remaining);
             OnDamageApplied?.Invoke(damage);
             if (remaining == 0f)
+            {
                 OnDefeated?.Invoke();
+                OnAnyDefeated?.Invoke(this);
+            }
             else if (damage.Bleeding != null && damage.AttackType != AttackType.BleedTick && bleeding != null)
                 bleeding.Apply(damage.Bleeding, damage.HitPosition);
             return DamageResult.Applied(applied);

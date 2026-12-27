@@ -1,5 +1,20 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-6772742776955953650
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb9445976a8358841b52e7212190e7d2, type: 3}
+  m_Name: Pickup Outline
+  m_EditorClassIdentifier: Padik.Runtime::Padik.Rendering.PickupOutlineRendererFeature
+  m_Active: 1
+  config: {fileID: 11400000, guid: c2b777c553cb61545b453026bb3f193d, type: 2}
+  material: {fileID: 2100000, guid: e82d6970647f2c544a3b6fb42d49a30f, type: 2}
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27,7 +42,8 @@ MonoBehaviour:
   m_RendererFeatures:
   - {fileID: 7833122117494664109}
   - {fileID: 8312612178877574626}
-  m_RendererFeatureMap: ad6b866f10d7b46ce26d950dbc545c73
+  - {fileID: -6772742776955953650}
+  m_RendererFeatureMap: ad6b866f10d7b46ce26d950dbc545c730e9e72f0536202a2
   m_UseNativeRenderPass: 1
   xrSystemData: {fileID: 0}
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}

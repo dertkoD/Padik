@@ -26,7 +26,8 @@ MonoBehaviour:
     probeVolumeBlendStatesCS: {fileID: 0}
   m_RendererFeatures:
   - {fileID: 2974225672911506838}
-  m_RendererFeatureMap: 96cdbccb7d924629
+  - {fileID: 8883652305590990292}
+  m_RendererFeatureMap: 96cdbccb7d924629d4b5d44eb412497b
   m_UseNativeRenderPass: 1
   xrSystemData: {fileID: 0}
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
@@ -69,3 +70,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Padik.Runtime::Padik.Rendering.RadialBlurRendererFeature
   m_Active: 1
   material: {fileID: 2100000, guid: 672db2333e94f3e4785171349aef6ef4, type: 2}
+--- !u!114 &8883652305590990292
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb9445976a8358841b52e7212190e7d2, type: 3}
+  m_Name: Pickup Outline
+  m_EditorClassIdentifier: Padik.Runtime::Padik.Rendering.PickupOutlineRendererFeature
+  m_Active: 1
+  config: {fileID: 11400000, guid: c2b777c553cb61545b453026bb3f193d, type: 2}
+  material: {fileID: 2100000, guid: e82d6970647f2c544a3b6fb42d49a30f, type: 2}

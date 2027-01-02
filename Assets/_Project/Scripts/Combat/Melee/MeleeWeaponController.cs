@@ -20,6 +20,8 @@ namespace Padik.Combat
         [SerializeField] private Transform aim;
         [SerializeField] private DamageableRegistry registry;
         [SerializeField] private LayerMask layers;
+        [SerializeField, Tooltip("Inactive projectiles for quick throws. Each becomes reusable after impact or expiry.")]
+        private WeaponProjectile[] throwProjectiles = Array.Empty<WeaponProjectile>();
 
         private MeleeWeaponView view;
         private MeleeWeaponView source;
@@ -46,6 +48,8 @@ namespace Padik.Combat
 
         public bool CanBlock =>
             !Busy && config != null && config.canBlock;
+
+        internal bool CanThrow => Active && config.CanThrow && throwProjectiles.Length > 0;
 
         internal static bool ShortcutPressed =>
             Keyboard.current != null &&
@@ -148,6 +152,24 @@ namespace Padik.Combat
             view.Equip();
 
             return true;
+        }
+
+        internal bool TryThrow()
+        {
+            if (!CanThrow || Busy || Remaining <= 0 || Time.timeScale <= 0f)
+                return false;
+
+            foreach (var projectile in throwProjectiles)
+            {
+                if (projectile == null || projectile.gameObject.activeSelf)
+                    continue;
+
+                Close();
+                projectile.Launch(aim.position, aim.forward, weapon.Body, registry, config);
+                return true;
+            }
+
+            return false;
         }
 
         internal void Swing()

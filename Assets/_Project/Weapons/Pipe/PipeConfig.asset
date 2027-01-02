@@ -61,3 +61,12 @@ MonoBehaviour:
   strideRate: 1.65
   sway: 19
   volume: 0.7
+  <CanThrow>k__BackingField: 1
+  <ThrowDamage>k__BackingField: 15
+  <ThrowStunDuration>k__BackingField: 0.75
+  <ThrowSpeed>k__BackingField: 26
+  <MaximumThrowDistance>k__BackingField: 20
+  <ThrowUpwardSpeed>k__BackingField: 2.5
+  <ThrowGravityAcceleration>k__BackingField: 20
+  <ThrowAngularVelocity>k__BackingField: {x: 0, y: 0, z: 720}
+  <ThrowCollisionRadius>k__BackingField: 0.085

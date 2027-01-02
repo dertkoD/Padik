@@ -373,10 +373,7 @@ namespace Padik.Combat
 
         private void ChangeBlock(bool held, double inputTime)
         {
-            if (held && melee.Active && !melee.CanBlock)
-                return;
-
-            if (held && weapon.Equipped != null)
+            if (held && (melee.CanThrow || weapon.Equipped != null))
             {
                 if (CanFight &&
                     State is (CombatState.Idle or CombatState.WeaponCharging) &&
@@ -385,6 +382,9 @@ namespace Padik.Combat
 
                 return;
             }
+
+            if (held && melee.Active && !melee.CanBlock)
+                return;
 
             pendingBlock = held && CanFight;
 
@@ -403,7 +403,8 @@ namespace Padik.Combat
         private bool ThrowWeapon(double inputTime, float charge)
         {
             AttackType type = weapon.Equipped?.Kind == WeaponKind.Knife ? AttackType.KnifeProjectile : AttackType.Projectile;
-            if (!weapon.TryThrow(charge))
+            bool launched = melee.Active ? melee.TryThrow() : weapon.TryThrow(charge);
+            if (!launched)
                 return false;
 
             throwInputTime = inputTime;

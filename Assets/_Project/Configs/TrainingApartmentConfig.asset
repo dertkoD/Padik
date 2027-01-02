@@ -13,4 +13,5 @@ MonoBehaviour:
   m_Name: TrainingApartmentConfig
   m_EditorClassIdentifier: Padik.Runtime::Padik.Training.TrainingApartmentConfig
   weaponRespawnDelay: 1
+  enemyRespawnDelay: 1
   doorResetDelay: 5

@@ -3,6 +3,18 @@ using UnityEngine.Scripting.APIUpdating;
 
 namespace Padik.Combat
 {
+    internal interface IProjectileConfig
+    {
+        float ThrowSpeed(float charge);
+        float ThrowDistance(float charge);
+        float ThrowUpwardSpeed { get; }
+        float ThrowGravityAcceleration { get; }
+        Vector3 ThrowAngularVelocity { get; }
+        float ThrowCollisionRadius { get; }
+        float ThrowDamage { get; }
+        float ThrowStunDuration { get; }
+    }
+
     [DisallowMultipleComponent]
     [MovedFrom(true, "Padik.Combat", "Padik.Runtime", "BottleProjectile")]
     public sealed class WeaponProjectile : MonoBehaviour
@@ -12,7 +24,7 @@ namespace Padik.Combat
 
         private readonly RaycastHit[] sweepHits = new RaycastHit[16];
         private readonly Collider[] startingOverlaps = new Collider[16];
-        private WeaponConfig config;
+        private IProjectileConfig config;
         private DamageableRegistry damageables;
         private Collider thrower;
         private Vector3 origin;
@@ -20,15 +32,15 @@ namespace Padik.Combat
         private float distanceLeft;
 
         internal void Launch(Vector3 start, Vector3 aimDirection, Collider owner, DamageableRegistry registry,
-            WeaponConfig weapon, float charge)
+            IProjectileConfig weapon, float charge = 0f)
         {
             config = weapon;
             thrower = owner;
             damageables = registry;
             origin = start;
-            float speed = Mathf.Lerp(config.MinThrowSpeed, config.MaxThrowSpeed, charge);
+            float speed = config.ThrowSpeed(charge);
             velocity = aimDirection * speed + Vector3.up * config.ThrowUpwardSpeed;
-            distanceLeft = Mathf.Lerp(config.MaximumThrowDistance, config.MaxChargedThrowDistance, charge);
+            distanceLeft = config.ThrowDistance(charge);
             transform.SetPositionAndRotation(start, Quaternion.LookRotation(aimDirection));
             gameObject.SetActive(true);
 
@@ -121,10 +133,10 @@ namespace Padik.Combat
             if (!damageables.TryResolve(collider, out var target) || !IsEnemyTarget(target, weapon))
                 return;
 
-            if (weapon.Kind == WeaponKind.Knife)
+            if (weapon is WeaponConfig { Kind: WeaponKind.Knife } knife)
             {
                 target.ReceiveDamage(new DamageInfo(weapon.ThrowDamage, AttackType.KnifeProjectile, origin, point,
-                    velocity.normalized, false, thrower.transform, bleeding: weapon.Bleeding));
+                    velocity.normalized, false, thrower.transform, bleeding: knife.Bleeding));
             }
             else if (target is EnemyHealth enemy)
             {
@@ -136,8 +148,8 @@ namespace Padik.Combat
             }
         }
 
-        private static bool IsEnemyTarget(IDamageable target, WeaponConfig weapon) =>
-            target is EnemyHealth || (weapon.Kind == WeaponKind.Knife && target is TrainingDummyDamageReceiver);
+        private static bool IsEnemyTarget(IDamageable target, IProjectileConfig weapon) =>
+            target is EnemyHealth || (weapon is WeaponConfig { Kind: WeaponKind.Knife } && target is TrainingDummyDamageReceiver);
 
         internal void PlayShatter(Vector3 point)
         {

@@ -6,7 +6,7 @@ namespace Padik.Combat
     public enum WeaponKind { Bottle, Knife }
 
     [CreateAssetMenu(menuName = "Padik/Combat/Weapon", fileName = "WeaponConfig")]
-    public sealed class WeaponConfig : ScriptableObject
+    public sealed class WeaponConfig : ScriptableObject, IProjectileConfig
     {
         [field: Header("Weapon")]
         [field: SerializeField, Tooltip("Selects the input and presentation for this equipped weapon.")]
@@ -52,5 +52,8 @@ namespace Padik.Combat
         public float ThrowDamage { get; private set; }
         [field: SerializeField, Min(0f), Tooltip("Enemy stun duration in scaled seconds on projectile impact.")]
         public float ThrowStunDuration { get; private set; } = 1.5f;
+
+        float IProjectileConfig.ThrowSpeed(float charge) => Mathf.Lerp(MinThrowSpeed, MaxThrowSpeed, charge);
+        float IProjectileConfig.ThrowDistance(float charge) => Mathf.Lerp(MaximumThrowDistance, MaxChargedThrowDistance, charge);
     }
 }

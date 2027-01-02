@@ -5,6 +5,9 @@ namespace Padik.Training
     [DisallowMultipleComponent]
     public sealed class TrainingTargetRespawner : MonoBehaviour
     {
+        [SerializeField, Tooltip("Shared settings for the respawn delay of this training section.")]
+        private TrainingApartmentConfig config;
+
         [SerializeField, Tooltip("Targets in this section. One target resets alone. Multiple targets reset together after the last defeat.")]
         private TrainingTarget[] targets;
 
@@ -14,12 +17,17 @@ namespace Padik.Training
         {
             foreach (var target in targets)
                 target.Health.OnDefeated += CheckForReset;
+
+            if (resetPending)
+                CheckForReset();
         }
 
         private void OnDisable()
         {
             foreach (var target in targets)
                 target.Health.OnDefeated -= CheckForReset;
+
+            CancelInvoke(nameof(Respawn));
         }
 
         private void CheckForReset()
@@ -29,14 +37,11 @@ namespace Padik.Training
                     return;
 
             resetPending = true;
+            Invoke(nameof(Respawn), config.EnemyRespawnDelay);
         }
 
-        private void LateUpdate()
+        private void Respawn()
         {
-            // Let the hit, defeat listeners and kill counter finish before reusing these opponents.
-            if (!resetPending)
-                return;
-
             resetPending = false;
             foreach (var target in targets)
                 target.Respawn();

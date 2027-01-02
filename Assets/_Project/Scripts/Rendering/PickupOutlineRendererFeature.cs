@@ -32,6 +32,7 @@ namespace Padik.Rendering
         {
             private static readonly int Mask = Shader.PropertyToID("_PickupMask");
             private static readonly int Outline = Shader.PropertyToID("_PickupOutline");
+            private static readonly int Glow = Shader.PropertyToID("_PickupGlow");
             private static readonly int Region = Shader.PropertyToID("_PickupOutlineRegion");
             private static readonly int WeaponColor = Shader.PropertyToID("_WeaponOutlineColor");
             private static readonly int HealthColor = Shader.PropertyToID("_HealthOutlineColor");
@@ -71,6 +72,7 @@ namespace Padik.Rendering
                 public Color Weapon;
                 public Color Health;
                 public Vector4 Outline;
+                public Vector4 Glow;
                 public Vector4 Region;
             }
 
@@ -178,7 +180,9 @@ namespace Padik.Rendering
                 }
 
                 var cameraDescriptor = frameData.Get<UniversalCameraData>().cameraTargetDescriptor;
-                float width = config.OutlineWidth * (cameraDescriptor.height / 1080f);
+                float pixelScale = cameraDescriptor.height / 1080f;
+                float width = config.OutlineWidth * pixelScale;
+                float glowWidth = config.GlowOpacity > 0f ? config.GlowWidth * pixelScale : 0f;
                 using (var builder = graph.AddRasterRenderPass<OutlineData>("Pickup Outline Composite", out var data))
                 {
                     data.Material = material;
@@ -187,6 +191,7 @@ namespace Padik.Rendering
                     data.Weapon = config.WeaponOutlineColor;
                     data.Health = config.HealthOutlineColor;
                     data.Outline = new Vector4(width, config.OutlineOpacity, cameraDescriptor.width, cameraDescriptor.height);
+                    data.Glow = new Vector4(glowWidth, config.GlowOpacity, 0f, 0f);
                     data.Region = region;
                     builder.UseTexture(mask, AccessFlags.Read);
                     builder.UseTexture(sceneDepth, AccessFlags.Read);
@@ -197,6 +202,7 @@ namespace Padik.Rendering
                         data.Properties.SetColor(WeaponColor, data.Weapon);
                         data.Properties.SetColor(HealthColor, data.Health);
                         data.Properties.SetVector(Outline, data.Outline);
+                        data.Properties.SetVector(Glow, data.Glow);
                         data.Properties.SetVector(Region, data.Region);
                         context.cmd.DrawProcedural(Matrix4x4.identity, data.Material, 4,
                             MeshTopology.Triangles, 3, 1, data.Properties);

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace Padik.UI
 {
@@ -10,6 +11,8 @@ namespace Padik.UI
         private const float DirectionAlignment = 0.99999f;
 
         [SerializeField] private Transform targetCamera;
+        [SerializeField, Tooltip("Align a pickup sprite to the game camera, including pitch, before culling. Leave off for upright billboards.")]
+        private bool alignToGameCamera;
 
         private Transform visual;
         private Vector3 previousOffset;
@@ -17,9 +20,31 @@ namespace Padik.UI
 
         private void Awake() => visual = transform;
 
+        private void OnEnable()
+        {
+            if (alignToGameCamera)
+                RenderPipelineManager.beginCameraRendering += AlignSprite;
+        }
+
+        private void OnDisable()
+        {
+            if (alignToGameCamera)
+                RenderPipelineManager.beginCameraRendering -= AlignSprite;
+        }
+
+        private void AlignSprite(ScriptableRenderContext context, Camera camera)
+        {
+            if (camera.cameraType != CameraType.Game)
+                return;
+
+            Quaternion rotation = camera.transform.rotation;
+            if (visual.rotation != rotation)
+                visual.rotation = rotation;
+        }
+
         private void LateUpdate()
         {
-            if (targetCamera == null)
+            if (alignToGameCamera || targetCamera == null)
                 return;
 
             Vector3 offset = visual.position - targetCamera.position;

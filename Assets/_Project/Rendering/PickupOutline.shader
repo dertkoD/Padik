@@ -20,6 +20,7 @@ Shader "Hidden/Padik/Pickup Outline"
         half4 _WeaponOutlineColor;
         half4 _HealthOutlineColor;
         float4 _PickupOutline;
+        float2 _PickupGlow;
         float4 _PickupOutlineRegion;
 
         struct MaskAttributes
@@ -97,7 +98,8 @@ Shader "Hidden/Padik/Pickup Outline"
         half4 OutlineFragment(ScreenVaryings input) : SV_Target
         {
             float2 viewport = input.positionCS.xy / _PickupOutline.zw;
-            float2 padding = (_PickupOutline.x + 2.0) / _PickupOutline.zw;
+            float outerRadius = _PickupOutline.x + _PickupGlow.x;
+            float2 padding = (outerRadius + 2.0) / _PickupOutline.zw;
             if (any(viewport < _PickupOutlineRegion.xy - padding) || any(viewport > _PickupOutlineRegion.zw + padding))
                 return 0;
 
@@ -108,15 +110,18 @@ Shader "Hidden/Padik/Pickup Outline"
 
             float depth = EyeDepth(uint2(pixel));
             float radius = _PickupOutline.x;
-            int search = (int)ceil(radius);
-            float best = radius + 0.5;
+            int search = (int)ceil(outerRadius);
+            float best = outerRadius + 0.5;
             float kind = 0.0;
             float bestDepth = 1e10;
             int2 last = int2(_PickupOutline.zw) - 1;
 
             [loop] for (int y = -search; y <= search; ++y)
             {
-                [loop] for (int x = -search; x <= search; ++x)
+                if (abs(y) > best)
+                    continue;
+                int span = (int)sqrt(max(0.0, best * best - y * y));
+                [loop] for (int x = -span; x <= span; ++x)
                 {
                     float distanceSquared = x * x + y * y;
                     if (distanceSquared > best * best || distanceSquared == 0)
@@ -141,7 +146,10 @@ Shader "Hidden/Padik/Pickup Outline"
             }
 
             half3 color = kind == 2.0 ? _HealthOutlineColor.rgb : _WeaponOutlineColor.rgb;
-            return half4(color, kind > 0.0 ? _PickupOutline.y * saturate(radius + 0.5 - best) : 0.0);
+            float core = saturate(radius + 0.5 - best);
+            float glow = _PickupGlow.y * (1.0 - smoothstep(0.0, max(0.001, _PickupGlow.x), best - radius));
+            float opacity = _PickupGlow.x > 0.0 ? lerp(glow, 1.0, core) : core;
+            return half4(color, kind > 0.0 ? _PickupOutline.y * opacity : 0.0);
         }
         ENDHLSL
 

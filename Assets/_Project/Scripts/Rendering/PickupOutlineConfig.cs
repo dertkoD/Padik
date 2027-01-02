@@ -20,10 +20,19 @@ namespace Padik.Rendering
         [SerializeField, Range(0f, 1f), Tooltip("Opacity applied to both outline colors.")]
         private float outlineOpacity = 1f;
 
+        [Header("Soft Glow")]
+        [SerializeField, Range(0f, 5f), Tooltip("Soft falloff outside the outline in pixels at 1920 by 1080. Set to zero to disable the glow.")]
+        private float glowWidth = 3f;
+
+        [SerializeField, Range(0f, 1f), Tooltip("Peak glow opacity as a fraction of the outline opacity, from 0 to 1.")]
+        private float glowOpacity = 0.45f;
+
         public bool Enabled => enabled;
         public Color WeaponOutlineColor => weaponOutlineColor;
         public Color HealthOutlineColor => healthOutlineColor;
         public float OutlineWidth => outlineWidth;
         public float OutlineOpacity => outlineOpacity;
+        public float GlowWidth => glowWidth;
+        public float GlowOpacity => glowOpacity;
     }
 }

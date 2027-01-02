@@ -17,3 +17,5 @@ MonoBehaviour:
   healthOutlineColor: {r: 0.57254905, g: 0.8509804, b: 0.6313726, a: 1}
   outlineWidth: 3
   outlineOpacity: 1
+  glowWidth: 3
+  glowOpacity: 0.45

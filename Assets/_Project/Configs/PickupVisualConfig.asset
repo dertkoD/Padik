@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbff9802b2da2534d9465a38451ac573, type: 3}
+  m_Name: PickupVisualConfig
+  m_EditorClassIdentifier: Padik.Runtime::Padik.Interaction.PickupVisualConfig
+  weaponSpriteScale: 1.4
+  healthSpriteScale: 1.25
+  visualLift: 0.3
+  weaponTriggerScale: 1.5
+  healthTriggerScale: 1.3

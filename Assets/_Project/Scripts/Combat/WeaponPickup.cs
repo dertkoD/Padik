@@ -1,4 +1,5 @@
 using System;
+using Padik.Interaction;
 using UnityEngine;
 
 namespace Padik.Combat
@@ -8,7 +9,9 @@ namespace Padik.Combat
     {
         [SerializeField] private WeaponConfig config;
         [SerializeField] private PlayerWeapon player;
-        [SerializeField] private Collider pickupTrigger;
+        [SerializeField] private BoxCollider pickupTrigger;
+        [SerializeField, Tooltip("Ground sprite and trigger multipliers applied once on spawn.")]
+        private PickupVisualConfig presentation;
         [SerializeField] private GameObject groundVisual;
         [SerializeField] private WeaponProjectile projectile;
         [SerializeField, Tooltip("Optional inactive projectiles of the same weapon type for repeat pickups while a previous throw is in flight.")]
@@ -20,9 +23,12 @@ namespace Padik.Combat
         public bool IsCollected { get; private set; }
         public event Action OnCollected;
 
+        private void Awake() => presentation.Apply(groundVisual.transform, pickupTrigger, isHealth: false);
+
         private void OnTriggerEnter(Collider other)
         {
-            if (IsCollected || player == null || other != player.Body)
+            if (IsCollected || player == null || other != player.Body ||
+                player.Equipped != null || player.MeleeInHands || !PickupAccess.HasClearPath(other, groundVisual.transform))
                 return;
 
             IsCollected = true;

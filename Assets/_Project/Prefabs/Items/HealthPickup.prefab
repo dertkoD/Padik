@@ -98,6 +98,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Padik.Runtime::Padik.Health.HealthPickup
   config: {fileID: 11400000, guid: 66f9cad4a9f64feaa7f4c72c170577be, type: 2}
   player: {fileID: 0}
+  presentation: {fileID: 11400000, guid: 3bcd5b87ee536a34ba8c7c4e482ce4d8, type: 2}
+  groundVisual: {fileID: 2002}
+  pickupTrigger: {fileID: 1003}
 --- !u!114 &6274757732470293595
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -220,3 +223,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Padik.Runtime::Padik.UI.BillboardView
   targetCamera: {fileID: 0}
   alignToGameCamera: 1
+  maxCameraTurn: 180

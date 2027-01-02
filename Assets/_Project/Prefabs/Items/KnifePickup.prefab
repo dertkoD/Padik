@@ -99,8 +99,10 @@ MonoBehaviour:
   config: {fileID: 11400000, guid: 9e0f3147e95ef614c9440995c8a73270, type: 2}
   player: {fileID: 0}
   pickupTrigger: {fileID: 7565231378892982528}
+  presentation: {fileID: 11400000, guid: 3bcd5b87ee536a34ba8c7c4e482ce4d8, type: 2}
   groundVisual: {fileID: 6954689925897196671}
   projectile: {fileID: 196326590534297385}
+  reserveProjectiles: []
   meleeWeaponPrefab: {fileID: 0}
 --- !u!1 &6954689925897196671
 GameObject:
@@ -225,6 +227,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Padik.Runtime::Padik.UI.BillboardView
   targetCamera: {fileID: 0}
   alignToGameCamera: 1
+  maxCameraTurn: 180
 --- !u!1001 &8968200963968073982
 PrefabInstance:
   m_ObjectHideFlags: 0

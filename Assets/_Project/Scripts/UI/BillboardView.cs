@@ -14,11 +14,20 @@ namespace Padik.UI
         [SerializeField, Tooltip("Align a pickup sprite to the game camera, including pitch, before culling. Leave off for upright billboards.")]
         private bool alignToGameCamera;
 
+        [SerializeField, Range(0f, 180f), Tooltip("Maximum turn in degrees from the authored world rotation near walls or props. 180 allows full camera alignment.")]
+        private float maxCameraTurn = 180f;
+
         private Transform visual;
         private Vector3 previousOffset;
         private Vector3 previousDirection;
 
-        private void Awake() => visual = transform;
+        private Quaternion authoredRotation;
+
+        private void Awake()
+        {
+            visual = transform;
+            authoredRotation = visual.rotation;
+        }
 
         private void OnEnable()
         {
@@ -38,6 +47,8 @@ namespace Padik.UI
                 return;
 
             Quaternion rotation = camera.transform.rotation;
+            if (maxCameraTurn < 180f)
+                rotation = Quaternion.RotateTowards(authoredRotation, rotation, maxCameraTurn);
             if (visual.rotation != rotation)
                 visual.rotation = rotation;
         }

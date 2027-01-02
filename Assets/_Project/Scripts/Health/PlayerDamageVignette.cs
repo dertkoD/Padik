@@ -2,6 +2,7 @@ using Padik.Player;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.UI;
 
 namespace Padik.Health
 {
@@ -11,10 +12,13 @@ namespace Padik.Health
         [SerializeField] private PlayerGameFeelConfig config;
         [SerializeField] private PlayerHealth health;
         [SerializeField] private Volume volume;
+        [SerializeField, Tooltip("Transparent edge gradient behind the HUD. Used only for healing.")]
+        private Image healingEdges;
 
         private VolumeProfile instanceProfile;
         private Vignette vignette;
-        private bool healing;
+        private int lastDamageFrame = -1;
+        private float healingFadeStart;
 
         private void Awake()
         {
@@ -51,7 +55,8 @@ namespace Padik.Health
             if (!config.DamageVignetteEnabled || health.IsDead || vignette == null)
                 return;
 
-            healing = false;
+            lastDamageFrame = Time.frameCount;
+            HideHealing();
             vignette.color.Override(config.DamageVignetteColor);
             vignette.intensity.Override(config.DamageVignetteIntensity);
             volume.weight = 1f;
@@ -59,32 +64,44 @@ namespace Padik.Health
 
         private void FlashHealing()
         {
-            if (!config.HealingVignetteEnabled || health.IsDead || vignette == null)
+            if (!config.HealingVignetteEnabled || health.IsDead || !healingEdges ||
+                lastDamageFrame == Time.frameCount)
                 return;
 
-            // Never interrupt an active damage flash, regardless of event order.
-            if (!healing && volume.weight > 0f)
-                return;
-
-            healing = true;
-            vignette.color.Override(config.HealingVignetteColor);
-            vignette.intensity.Override(config.HealingVignetteIntensity);
-            volume.weight = 1f;
+            healingEdges.color = config.HealingVignetteColor;
+            healingEdges.enabled = true;
+            healingEdges.canvasRenderer.SetAlpha(config.HealingVignetteIntensity);
+            healingFadeStart = Time.unscaledTime + config.HealingVignetteHold;
         }
 
         private void Update()
         {
-            if (volume.weight <= 0f)
+            if (volume.weight > 0f)
+                volume.weight = config.DamageVignetteEnabled
+                    ? Mathf.MoveTowards(volume.weight, 0f, Time.deltaTime / config.DamageVignetteFade)
+                    : 0f;
+
+            if (!healingEdges || !healingEdges.enabled)
                 return;
 
-            bool effectEnabled = healing ? config.HealingVignetteEnabled : config.DamageVignetteEnabled;
-            float fade = healing ? config.HealingVignetteFade : config.DamageVignetteFade;
-            volume.weight = effectEnabled ? Mathf.MoveTowards(volume.weight, 0f, Time.deltaTime / fade) : 0f;
+            float elapsed = Time.unscaledTime - healingFadeStart;
+            if (!config.HealingVignetteEnabled || elapsed >= config.HealingVignetteFade)
+                HideHealing();
+            else if (elapsed > 0f)
+                healingEdges.canvasRenderer.SetAlpha(config.HealingVignetteIntensity *
+                    (1f - Mathf.SmoothStep(0f, 1f, elapsed / config.HealingVignetteFade)));
+        }
+
+        private void HideHealing()
+        {
+            if (healingEdges)
+                healingEdges.enabled = false;
         }
 
         private void Clear()
         {
-            healing = false;
+            HideHealing();
+            lastDamageFrame = -1;
             volume.weight = 0f;
         }
     }

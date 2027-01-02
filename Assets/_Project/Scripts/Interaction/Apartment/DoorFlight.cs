@@ -15,6 +15,7 @@ namespace Padik.Interaction
         [SerializeField] private DamageableRegistry damageables;
 
         private readonly HashSet<EnemyHealth> struckEnemies = new(8);
+        private readonly List<Collider> ignoredEnemies = new(4);
         private Transform source;
         private Vector3 launchDirection;
         private Vector3 incomingVelocity;
@@ -46,6 +47,32 @@ namespace Padik.Interaction
             incomingVelocity = body.linearVelocity;
             incomingSpin = body.angularVelocity;
             enabled = true;
+        }
+
+        internal void Remount(Pose pose)
+        {
+            enabled = false;
+            foreach (var other in ignoredEnemies)
+            {
+                if (other != null && other.enabled && other.gameObject.activeInHierarchy)
+                    Physics.IgnoreCollision(flightCollider, other, false);
+            }
+            ignoredEnemies.Clear();
+            struckEnemies.Clear();
+            contactedEnemy = contactedWall = false;
+            source = null;
+            activeUntil = 0;
+
+            flightCollider.enabled = false;
+            body.linearVelocity = Vector3.zero;
+            body.angularVelocity = Vector3.zero;
+            body.useGravity = false;
+            body.collisionDetectionMode = CollisionDetectionMode.Discrete;
+            body.isKinematic = true;
+            body.position = pose.position;
+            body.rotation = pose.rotation;
+            foreach (var mounted in mountedColliders)
+                mounted.enabled = true;
         }
 
         private void FixedUpdate()
@@ -83,6 +110,7 @@ namespace Padik.Interaction
                 return;
 
             Physics.IgnoreCollision(flightCollider, collision.collider);
+            ignoredEnemies.Add(collision.collider);
             contactedEnemy = true;
             if (!struckEnemies.Add(enemy))
                 return;

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace Padik.Combat
@@ -10,40 +11,56 @@ namespace Padik.Combat
         [SerializeField] private Collider pickupTrigger;
         [SerializeField] private GameObject groundVisual;
         [SerializeField] private WeaponProjectile projectile;
+        [SerializeField, Tooltip("Optional inactive projectiles of the same weapon type for repeat pickups while a previous throw is in flight.")]
+        private WeaponProjectile[] reserveProjectiles = Array.Empty<WeaponProjectile>();
 
         [Header("Melee Weapon")]
         [SerializeField] private MeleeWeaponView meleeWeaponPrefab;
 
-        private bool collected;
+        public bool IsCollected { get; private set; }
+        public event Action OnCollected;
 
         private void OnTriggerEnter(Collider other)
         {
-            if (collected || player == null || other != player.Body)
+            if (IsCollected || player == null || other != player.Body)
                 return;
 
-            collected = true;
+            IsCollected = true;
 
             if (!TryEquip())
             {
-                collected = false;
+                IsCollected = false;
                 return;
             }
 
             pickupTrigger.enabled = false;
             groundVisual.SetActive(false);
+            OnCollected?.Invoke();
+        }
+
+        public void Rearm()
+        {
+            if (!IsCollected)
+                return;
+
+            IsCollected = false;
+            groundVisual.SetActive(true);
+            pickupTrigger.enabled = true;
         }
 
         private bool TryEquip()
         {
             if (meleeWeaponPrefab != null)
-            {
-                if (!player.TryGetComponent<PlayerCombat>(out var combat))
-                    return false;
+                return player.TryEquipMelee(meleeWeaponPrefab);
 
-                return combat.TryEquipMelee(meleeWeaponPrefab);
-            }
+            if (projectile != null && !projectile.gameObject.activeSelf)
+                return player.TryEquip(config, projectile);
 
-            return player.TryEquip(config, projectile);
+            foreach (var reserve in reserveProjectiles)
+                if (reserve != null && !reserve.gameObject.activeSelf)
+                    return player.TryEquip(config, reserve);
+
+            return false;
         }
     }
 }

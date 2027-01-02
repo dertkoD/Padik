@@ -7,6 +7,7 @@
 - Keep project-owned assets under `Assets/_Project` and add folders as needed. Preserve imported source assets and existing scene content. Limit changes to the requested task.
 - Prefer straightforward code and Inspector-tunable gameplay values.
 - Keep the primary working directory at `D:\programs\Padik`. Create project working copies and backups on drive D.
+- Use `Assets/Scenes/MVPScene_EnvironmentAdded.unity` as the main working scene. Add new gameplay and objects there. Keep CombatLab closed unless the owner explicitly requests it.
 - Do not commit or push changes without the user's approval.
 
 ## Verification

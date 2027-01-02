@@ -475,9 +475,24 @@ namespace Padik.Enemies
         private void ResetAfterDefeat()
         {
             movement.CancelForcedMovement();
-            if (State != EnemyState.Defeated)
-                return;
+            if (State == EnemyState.Defeated)
+                RestoreCombatState();
+        }
 
+        internal void ResetAtSpawn()
+        {
+            movement.SetPhysicalPresence(false);
+            root.SetPositionAndRotation(movement.SpawnPosition, movement.SpawnRotation);
+
+            // A live target can also be reset while stunned or moving.
+            bool defeated = State == EnemyState.Defeated;
+            health.ResetHealth();
+            if (!defeated)
+                RestoreCombatState();
+        }
+
+        private void RestoreCombatState()
+        {
             registration.enabled = true;
             movement.SetPhysicalPresence(true);
             nextHitReaction = 0;
@@ -510,8 +525,13 @@ namespace Padik.Enemies
         
         private void BeginKickKnockback(Vector3 direction, CombatConfig kickConfig, DamageableRegistry damageables)
         {
-            if (movement.TryBeginKickKnockback(health, direction, kickConfig, damageables))
-                InterruptAttackForForcedMovement();
+            if (!movement.TryBeginKickKnockback(health, direction, kickConfig, damageables))
+                return;
+
+            InterruptAttackForForcedMovement();
+            // Forced movement takes priority until the push and any airborne motion finish.
+            if (!autonomousCombat && State == EnemyState.Idle)
+                ChangeState(EnemyState.ReturnToSpawn, Time.timeAsDouble);
         }
 
         private void BeginUppercutLaunch(CombatConfig settings)

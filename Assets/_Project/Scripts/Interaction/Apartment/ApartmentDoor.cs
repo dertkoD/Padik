@@ -1,3 +1,4 @@
+using System;
 using Padik.Combat;
 using UnityEngine;
 
@@ -13,6 +14,7 @@ namespace Padik.Interaction
         private bool kickedOut;
 
         public bool CanReceiveDamage => isActiveAndEnabled && !kickedOut;
+        public event Action OnKickedOut;
 
         public DamageResult ReceiveDamage(in DamageInfo damage)
         {
@@ -32,11 +34,24 @@ namespace Padik.Interaction
                         flight.Launch(damage);
                     else
                         gameObject.SetActive(false);
+                    OnKickedOut?.Invoke();
                     return DamageResult.Applied(0f);
                 
                 default:
                     return DamageResult.Rejected;
             }
+        }
+
+        internal void Remount(Pose pose)
+        {
+            if (!kickedOut)
+                return;
+
+            if (flight != null)
+                flight.Remount(pose);
+            else
+                gameObject.SetActive(true);
+            kickedOut = false;
         }
 
         private void Knock()

@@ -2301,6 +2301,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Padik.Runtime::Padik.Combat.PlayerWeapon
   health: {fileID: 1468769861230164328}
+  combat: {fileID: 6491800989595564960}
   aimPivot: {fileID: 225198196848854388}
   damageables: {fileID: 1576512378722114025}
 --- !u!114 &8343058322947361583

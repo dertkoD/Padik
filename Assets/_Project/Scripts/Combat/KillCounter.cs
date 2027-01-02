@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace Padik.Combat
@@ -7,9 +6,7 @@ namespace Padik.Combat
     [DisallowMultipleComponent]
     public sealed class KillCounter : MonoBehaviour
     {
-        private readonly HashSet<EnemyHealth> defeated = new();
-
-        public int Kills => defeated.Count;
+        public int Kills { get; private set; }
 
         public event Action<int> OnKillsChanged;
 
@@ -18,8 +15,12 @@ namespace Padik.Combat
 
         private void CountDefeat(EnemyHealth enemy)
         {
-            if (enemy.gameObject.scene == gameObject.scene && defeated.Add(enemy))
-                OnKillsChanged?.Invoke(Kills);
+            // EnemyHealth raises this once per life, including each life of a reused target.
+            if (enemy.gameObject.scene != gameObject.scene)
+                return;
+
+            Kills++;
+            OnKillsChanged?.Invoke(Kills);
         }
     }
 }

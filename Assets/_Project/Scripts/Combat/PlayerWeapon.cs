@@ -8,6 +8,8 @@ namespace Padik.Combat
     public sealed class PlayerWeapon : MonoBehaviour
     {
         [SerializeField] private PlayerHealth health;
+        [SerializeField, Tooltip("The player's combat component used to equip melee weapon pickups.")]
+        private PlayerCombat combat;
         [SerializeField] private Transform aimPivot;
         [SerializeField] private DamageableRegistry damageables;
 
@@ -18,6 +20,9 @@ namespace Padik.Combat
         public int RemainingMeleeUses { get; private set; }
         public Collider Body => health.Body;
         public event Action OnEquipmentChanged;
+
+        internal bool TryEquipMelee(MeleeWeaponView prefab) =>
+            combat != null && combat.TryEquipMelee(prefab);
 
         internal bool TryEquip(WeaponConfig config, WeaponProjectile throwable)
         {

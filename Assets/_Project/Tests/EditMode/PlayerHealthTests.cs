@@ -33,9 +33,9 @@ namespace Padik.Tests
         }
 
         [Test]
-        public void StartsWithEightOfTenHealth()
+        public void StartsWithFullHealth()
         {
-            Assert.That(health.CurrentHealth, Is.EqualTo(8));
+            Assert.That(health.CurrentHealth, Is.EqualTo(10));
             Assert.That(health.MaxHealth, Is.EqualTo(10));
             Assert.That(health.IsDead, Is.False);
         }
@@ -48,7 +48,7 @@ namespace Padik.Tests
         public void IncomingDamageRoundsUpToWholeCells(float damageUnits, int cells)
         {
             Assert.That(health.TakeDamage(damageUnits), Is.EqualTo(cells));
-            Assert.That(health.CurrentHealth, Is.EqualTo(8 - cells));
+            Assert.That(health.CurrentHealth, Is.EqualTo(10 - cells));
         }
 
         [TestCase(0f)]
@@ -61,17 +61,23 @@ namespace Padik.Tests
             health.OnHealthChanged += (_, _) => changes++;
 
             Assert.That(health.TakeDamage(damageUnits), Is.Zero);
-            Assert.That(health.CurrentHealth, Is.EqualTo(8));
+            Assert.That(health.CurrentHealth, Is.EqualTo(10));
             Assert.That(changes, Is.Zero);
         }
 
         [Test]
         public void RestorationReportsActualHealthGained()
         {
+            int restorations = 0;
+            health.OnHealthRestored += () => restorations++;
+            Assert.That(health.Restore(1), Is.Zero);
+            Assert.That(health.TakeDamage(20f), Is.EqualTo(2));
             Assert.That(health.Restore(-1), Is.Zero);
+            Assert.That(restorations, Is.Zero);
             Assert.That(health.Restore(1), Is.EqualTo(1));
             Assert.That(health.Restore(int.MaxValue), Is.EqualTo(1));
             Assert.That(health.Restore(1), Is.Zero);
+            Assert.That(restorations, Is.EqualTo(2));
             Assert.That(health.CurrentHealth, Is.EqualTo(10));
         }
 
@@ -93,7 +99,7 @@ namespace Padik.Tests
                 deaths++;
             };
 
-            Assert.That(health.TakeDamage(float.MaxValue), Is.EqualTo(8));
+            Assert.That(health.TakeDamage(float.MaxValue), Is.EqualTo(10));
             Assert.That(health.TakeDamage(10f), Is.Zero);
             Assert.That(health.Restore(10), Is.Zero);
             Assert.That(health.CurrentHealth, Is.Zero);
@@ -105,11 +111,13 @@ namespace Padik.Tests
         {
             using var settings = new SerializedObject(config);
             settings.FindProperty("maximumHealth").intValue = 6;
-            settings.FindProperty("startingHealth").intValue = 9;
             settings.FindProperty("damageUnitsPerHealthPoint").intValue = 5;
             settings.ApplyModifiedPropertiesWithoutUndo();
+            int restorations = 0;
+            health.OnHealthRestored += () => restorations++;
             InitializeHealth();
 
+            Assert.That(restorations, Is.Zero);
             Assert.That(health.MaxHealth, Is.EqualTo(6));
             Assert.That(health.CurrentHealth, Is.EqualTo(6));
             Assert.That(health.TakeDamage(10f), Is.EqualTo(2));
@@ -139,13 +147,13 @@ namespace Padik.Tests
                 var setBlocking = typeof(PlayerBlock).GetMethod("SetBlocking", BindingFlags.Instance | BindingFlags.NonPublic);
                 setBlocking.Invoke(block, new object[] { true });
                 Assert.That(receiver.ReceiveDamage(normalHit).Outcome, Is.EqualTo(DamageOutcome.Blocked));
-                Assert.That(health.CurrentHealth, Is.EqualTo(8));
+                Assert.That(health.CurrentHealth, Is.EqualTo(10));
 
                 setBlocking.Invoke(block, new object[] { false });
                 var result = receiver.ReceiveDamage(normalHit);
                 Assert.That(result.Outcome, Is.EqualTo(DamageOutcome.Applied));
                 Assert.That(result.AppliedDamage, Is.EqualTo(1));
-                Assert.That(health.CurrentHealth, Is.EqualTo(7));
+                Assert.That(health.CurrentHealth, Is.EqualTo(9));
             }
             finally
             {

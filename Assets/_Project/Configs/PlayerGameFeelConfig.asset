@@ -56,6 +56,10 @@ MonoBehaviour:
   <DamageVignetteColor>k__BackingField: {r: 0.64, g: 0.015, b: 0.019, a: 1}
   <DamageVignetteIntensity>k__BackingField: 0.42
   <DamageVignetteFade>k__BackingField: 0.35
+  <HealingVignetteEnabled>k__BackingField: 1
+  <HealingVignetteColor>k__BackingField: {r: 0.39607844, g: 0.83137256, b: 0.4862745, a: 1}
+  <HealingVignetteIntensity>k__BackingField: 0.25
+  <HealingVignetteFade>k__BackingField: 0.4
   <HitstopEnabled>k__BackingField: 1
   <HitstopTimeScale>k__BackingField: 0.15
   <LightHitstopDuration>k__BackingField: 0.04

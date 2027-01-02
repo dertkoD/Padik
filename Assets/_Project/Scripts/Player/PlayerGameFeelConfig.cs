@@ -82,6 +82,16 @@ namespace Padik.Player
         [field: SerializeField, Min(0.01f), Tooltip("Scaled seconds for the damage vignette to fade completely after a hit.")]
         public float DamageVignetteFade { get; private set; } = 0.35f;
 
+        [field: Header("Healing vignette")]
+        [field: SerializeField, Tooltip("Flash the screen edges when the player regains health. Damage feedback takes priority.")]
+        public bool HealingVignetteEnabled { get; private set; } = true;
+        [field: SerializeField, Tooltip("Screen edge color when health is restored.")]
+        public Color HealingVignetteColor { get; private set; } = new Color32(101, 212, 124, 255);
+        [field: SerializeField, Range(0f, 1f), Tooltip("Peak intensity of the healing vignette at full Volume weight, from 0 to 1.")]
+        public float HealingVignetteIntensity { get; private set; } = 0.25f;
+        [field: SerializeField, Min(0.01f), Tooltip("Scaled seconds for the healing vignette to fade completely after gaining HP.")]
+        public float HealingVignetteFade { get; private set; } = 0.4f;
+
         [field: Header("Melee hitstop")]
         [field: SerializeField, Tooltip("Briefly slow the game after a punch, kick, knife stab, or bottle melee strike damages an enemy.")]
         public bool HitstopEnabled { get; private set; } = true;

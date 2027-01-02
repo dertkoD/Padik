@@ -14,6 +14,7 @@ namespace Padik.Health
 
         private VolumeProfile instanceProfile;
         private Vignette vignette;
+        private bool healing;
 
         private void Awake()
         {
@@ -25,12 +26,14 @@ namespace Padik.Health
         {
             Clear();
             health.OnHealthLost += Flash;
+            health.OnHealthRestored += FlashHealing;
             health.OnDied += Clear;
         }
 
         private void OnDisable()
         {
             health.OnHealthLost -= Flash;
+            health.OnHealthRestored -= FlashHealing;
             health.OnDied -= Clear;
             Clear();
         }
@@ -48,18 +51,41 @@ namespace Padik.Health
             if (!config.DamageVignetteEnabled || health.IsDead || vignette == null)
                 return;
 
+            healing = false;
             vignette.color.Override(config.DamageVignetteColor);
             vignette.intensity.Override(config.DamageVignetteIntensity);
             volume.weight = 1f;
         }
 
-        private void Update()
+        private void FlashHealing()
         {
-            if (volume.weight > 0f)
-                volume.weight = config.DamageVignetteEnabled
-                    ? Mathf.MoveTowards(volume.weight, 0f, Time.deltaTime / config.DamageVignetteFade) : 0f;
+            if (!config.HealingVignetteEnabled || health.IsDead || vignette == null)
+                return;
+
+            // Never interrupt an active damage flash, regardless of event order.
+            if (!healing && volume.weight > 0f)
+                return;
+
+            healing = true;
+            vignette.color.Override(config.HealingVignetteColor);
+            vignette.intensity.Override(config.HealingVignetteIntensity);
+            volume.weight = 1f;
         }
 
-        private void Clear() => volume.weight = 0f;
+        private void Update()
+        {
+            if (volume.weight <= 0f)
+                return;
+
+            bool effectEnabled = healing ? config.HealingVignetteEnabled : config.DamageVignetteEnabled;
+            float fade = healing ? config.HealingVignetteFade : config.DamageVignetteFade;
+            volume.weight = effectEnabled ? Mathf.MoveTowards(volume.weight, 0f, Time.deltaTime / fade) : 0f;
+        }
+
+        private void Clear()
+        {
+            healing = false;
+            volume.weight = 0f;
+        }
     }
 }

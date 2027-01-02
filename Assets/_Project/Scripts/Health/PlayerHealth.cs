@@ -16,12 +16,13 @@ namespace Padik.Health
 
         public event Action<int, int> OnHealthChanged;
         public event Action OnHealthLost;
+        public event Action OnHealthRestored;
         public event Action OnDied;
 
         private void Awake()
         {
             MaxHealth = config.MaximumHealth;
-            CurrentHealth = config.StartingHealth;
+            CurrentHealth = MaxHealth;
         }
 
         public int TakeDamage(float damageUnits)
@@ -52,6 +53,7 @@ namespace Padik.Health
 
             CurrentHealth += restored;
             OnHealthChanged?.Invoke(CurrentHealth, MaxHealth);
+            OnHealthRestored?.Invoke();
             return restored;
         }
     }

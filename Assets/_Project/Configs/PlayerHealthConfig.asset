@@ -13,5 +13,4 @@ MonoBehaviour:
   m_Name: PlayerHealthConfig
   m_EditorClassIdentifier: Padik.Runtime::Padik.Health.PlayerHealthConfig
   maximumHealth: 10
-  startingHealth: 8
   damageUnitsPerHealthPoint: 10

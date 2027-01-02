@@ -10,6 +10,21 @@ namespace Padik.Enemies
         [field: SerializeField, Tooltip("Ground movement speed in Unity units per scaled second."), Min(0.01f)] public float MovementSpeed { get; private set; } = 7f;
         [field: SerializeField, Min(0.1f), Tooltip("Horizontal knockback deceleration in Unity units per scaled second squared.")]
         public float KnockbackDeceleration { get; private set; } = 16f;
+        [field: Header("Navigation")]
+        [field: SerializeField, Min(0.1f), Tooltip("Maximum search radius for a local NavMesh point at the character's feet, in world units.")]
+        public float NavigationSampleRadius { get; private set; } = 1.6f;
+        [field: SerializeField, Min(0.05f), Tooltip("Maximum vertical difference between the feet and the sampled floor. Keep below the floor spacing.")]
+        public float NavigationHeightTolerance { get; private set; } = 1f;
+        [field: SerializeField, Min(0.02f), Tooltip("Minimum scaled seconds between route updates for a moving target.")]
+        public float PathRefreshInterval { get; private set; } = 0.22f;
+        [field: SerializeField, Min(0.05f), Tooltip("Target displacement in world units that requires a new route.")]
+        public float TargetRepathDistance { get; private set; } = 1f;
+        [field: SerializeField, Min(0.05f), Tooltip("Scaled seconds to wait before retrying an incomplete or blocked path.")]
+        public float PathRetryDelay { get; private set; } = 0.65f;
+        [field: SerializeField, Min(0.05f), Tooltip("Scaled seconds without progress toward a corner before the enemy stops and retries.")]
+        public float PathStuckTimeout { get; private set; } = 0.45f;
+        [field: SerializeField, Min(0.02f), Tooltip("Horizontal distance at which a route corner is considered reached.")]
+        public float CornerReachDistance { get; private set; } = 0.18f;
         [field: Header("Detection")]
         [field: SerializeField, Tooltip("Maximum sight distance in Unity units before the line-of-sight check."), Min(0.01f)] public float DetectionDistance { get; private set; } = 20f;
         [field: SerializeField, Tooltip("Full horizontal detection angle in degrees while idle."), Range(1f, 360f)] public float FieldOfView { get; private set; } = 120f;

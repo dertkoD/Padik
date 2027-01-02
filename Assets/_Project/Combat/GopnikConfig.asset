@@ -15,6 +15,13 @@ MonoBehaviour:
   <MaxHealth>k__BackingField: 30
   <MovementSpeed>k__BackingField: 13
   <KnockbackDeceleration>k__BackingField: 16
+  <NavigationSampleRadius>k__BackingField: 1.6
+  <NavigationHeightTolerance>k__BackingField: 1
+  <PathRefreshInterval>k__BackingField: 0.22
+  <TargetRepathDistance>k__BackingField: 1
+  <PathRetryDelay>k__BackingField: 0.65
+  <PathStuckTimeout>k__BackingField: 0.45
+  <CornerReachDistance>k__BackingField: 0.18
   <DetectionDistance>k__BackingField: 20
   <FieldOfView>k__BackingField: 360
   <DetectionInterval>k__BackingField: 0.15

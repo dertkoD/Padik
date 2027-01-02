@@ -1,6 +1,7 @@
 using System;
 using Padik.Combat;
 using UnityEngine;
+using UnityEngine.AI;
 
 namespace Padik.Interaction
 {
@@ -10,11 +11,16 @@ namespace Padik.Interaction
         [SerializeField] private AudioSource knockSource;
         [SerializeField] private AudioClip knockClip;
         [SerializeField] private DoorFlight flight;
+        [SerializeField, Tooltip("Optional carving obstacle that blocks the doorway only while the door is mounted.")]
+        private NavMeshObstacle navigationObstacle;
+        [SerializeField, Tooltip("Optional stationary navigation link to activate only after this door leaves its frame.")]
+        private GameObject openPassageLink;
 
         private bool kickedOut;
 
         public bool CanReceiveDamage => isActiveAndEnabled && !kickedOut;
         public event Action OnKickedOut;
+        public static event Action<Vector3> NavigationChanged;
 
         public DamageResult ReceiveDamage(in DamageInfo damage)
         {
@@ -30,6 +36,7 @@ namespace Padik.Interaction
                 case AttackType.Heavy:
                 case AttackType.Kick:
                     kickedOut = true;
+                    SetObstacle(false, transform.position);
                     if (flight != null)
                         flight.Launch(damage);
                     else
@@ -52,6 +59,18 @@ namespace Padik.Interaction
             else
                 gameObject.SetActive(true);
             kickedOut = false;
+            SetObstacle(true, pose.position);
+        }
+
+        private void SetObstacle(bool mounted, Vector3 doorway)
+        {
+            if (navigationObstacle == null || navigationObstacle.enabled == mounted)
+                return;
+
+            navigationObstacle.enabled = mounted;
+            if (openPassageLink != null)
+                openPassageLink.SetActive(!mounted);
+            NavigationChanged?.Invoke(doorway);
         }
 
         private void Knock()

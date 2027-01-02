@@ -9,7 +9,16 @@ namespace Padik.Enemies
         [SerializeField] private EnemyGroupConfig config;
         [SerializeField] private EnemyStateMachine[] members = Array.Empty<EnemyStateMachine>();
 
-        private EnemyStateMachine[] roster;
+        private struct Member
+        {
+            public EnemyStateMachine Agent;
+            public Vector3 Approach;
+            public Vector3 Sidestep;
+            public bool SideClear;
+            public double NextSideCheck;
+        }
+
+        private Member[] roster;
         private int memberCount;
 
         public EnemyGroupConfig Config => config;
@@ -18,10 +27,10 @@ namespace Padik.Enemies
 
         private void Awake()
         {
-            roster = new EnemyStateMachine[members.Length];
+            roster = new Member[members.Length];
             foreach (EnemyStateMachine member in members)
                 if (member != null && member.TryJoinGroup(this))
-                    roster[memberCount++] = member;
+                    roster[memberCount++].Agent = member;
         }
 
         private void OnEnable() => RefreshAttackSlots();
@@ -34,7 +43,7 @@ namespace Padik.Enemies
 
             for (int i = 0; i < memberCount; i++)
             {
-                EnemyStateMachine member = roster[i];
+                EnemyStateMachine member = roster[i].Agent;
                 if (member != source && member.IsAlive)
                     member.AcceptGroupAlert(target);
             }
@@ -49,7 +58,7 @@ namespace Padik.Enemies
             int assigned = 0;
             for (int i = 0; i < memberCount; i++)
             {
-                EnemyStateMachine member = roster[i];
+                EnemyStateMachine member = roster[i].Agent;
                 if (member == null || !member.HasAttackSlot)
                     continue;
 
@@ -61,7 +70,7 @@ namespace Padik.Enemies
 
             for (int i = 0; i < memberCount && assigned < maximum; i++)
             {
-                EnemyStateMachine member = roster[i];
+                EnemyStateMachine member = roster[i].Agent;
                 if (member == null || member.HasAttackSlot || !member.CanHoldAttackSlot)
                     continue;
 
@@ -77,7 +86,7 @@ namespace Padik.Enemies
             alive = waiting = 0;
             for (int i = 0; i < memberCount; i++)
             {
-                EnemyStateMachine member = roster[i];
+                EnemyStateMachine member = roster[i].Agent;
                 if (member == null || !member.IsAlive)
                     continue;
 
@@ -101,7 +110,7 @@ namespace Padik.Enemies
             float distance = config.WaitingDistance;
             for (int i = 0; i < memberCount; i++)
             {
-                EnemyStateMachine member = roster[i];
+                EnemyStateMachine member = roster[i].Agent;
                 if (member == null || member == waiting || !member.HasAttackSlot)
                     continue;
 
@@ -114,11 +123,24 @@ namespace Padik.Enemies
             return target + direction * distance;
         }
 
-        internal Vector3 SeparateStep(EnemyMovement mover, Vector3 start, Vector3 step)
+        internal Vector3 SeparateStep(EnemyMovement mover, Vector3 start, Vector3 step, float maxStep = 0f)
         {
             for (int i = 0; i < memberCount; i++)
             {
-                EnemyStateMachine member = roster[i];
+                if (roster[i].Agent == null || roster[i].Agent.Movement != mover)
+                    continue;
+
+                step = MakeRoom(ref roster[i], start, step, maxStep);
+                break;
+            }
+
+            // Apply the usual separation to the final step, including any change of lane.
+            if (step.sqrMagnitude <= 0f)
+                return step;
+
+            for (int i = 0; i < memberCount; i++)
+            {
+                EnemyStateMachine member = roster[i].Agent;
                 if (member == null || !member.IsAlive || member.Movement == mover)
                     continue;
 
@@ -141,6 +163,67 @@ namespace Padik.Enemies
 
             return step;
         }
+
+        private Vector3 MakeRoom(ref Member self, Vector3 start, Vector3 step, float maxStep)
+        {
+            EnemyStateMachine agent = self.Agent;
+            bool waiting = agent.State == EnemyState.WaitingForAttack && !agent.HasAttackSlot;
+            bool pursuing = agent.State == EnemyState.Chase && agent.HasAttackSlot;
+            self.Approach = pursuing ? step.normalized : Vector3.zero;
+            if ((!waiting && !pursuing) || !agent.CanHoldAttackSlot || maxStep <= 0f)
+                return step;
+
+            EnemyMovement mover = agent.Movement;
+            Vector3 side = Vector3.zero;
+            float nearest = float.PositiveInfinity;
+            for (int i = 0; i < memberCount; i++)
+            {
+                EnemyStateMachine other = roster[i].Agent;
+                if (other == null || other == agent || !other.IsAlive)
+                    continue;
+                if (waiting && (!other.HasAttackSlot || other.State != EnemyState.Chase))
+                    continue;
+
+                // Waiting members clear an approaching attacker's lane even during an orbit pause.
+                Vector3 approach = waiting ? -roster[i].Approach : self.Approach;
+                Vector3 offset = start - other.Movement.Position;
+                if (Mathf.Abs(offset.y) >= Mathf.Max(mover.BodyHeight, other.Movement.BodyHeight))
+                    continue;
+
+                float ahead = -Vector3.Dot(approach, offset);
+                float clearance = mover.BodyRadius + other.Movement.BodyRadius;
+                float range = Mathf.Max(clearance, config.MinimumEnemySeparation) + mover.BodyRadius;
+                if (ahead <= 0f || ahead > range || ahead >= nearest)
+                    continue;
+
+                Vector3 right = new(approach.z, 0f, -approach.x);
+                float lateral = Vector3.Dot(offset, right);
+                if (Mathf.Abs(lateral) >= clearance)
+                    continue;
+
+                nearest = ahead;
+                side = lateral < 0f ? -right : right;
+            }
+
+            if (side == Vector3.zero)
+                return step;
+
+            // Probe a single side per interval. If blocked, try the other side next time.
+            double now = Time.timeAsDouble;
+            if (now >= self.NextSideCheck)
+            {
+                if (!self.SideClear && Vector3.Dot(self.Sidestep, side) > 0f)
+                    side = -side;
+                self.Sidestep = side;
+                self.SideClear = mover.CanSteerTo(start + side * mover.BodyRadius);
+                self.NextSideCheck = now + Mathf.Max(0.1f, config.WaitingOrbitPause);
+            }
+
+            if (!self.SideClear)
+                return step;
+
+            return self.Sidestep * (waiting ? maxStep : step.magnitude);
+        }
         
         internal int GetWaitingSide(EnemyStateMachine waiting)
         {
@@ -148,7 +231,7 @@ namespace Padik.Enemies
 
             for (int i = 0; i < memberCount; i++)
             {
-                EnemyStateMachine member = roster[i];
+                EnemyStateMachine member = roster[i].Agent;
                 if (member == waiting)
                     break;
 

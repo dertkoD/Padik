@@ -270,7 +270,10 @@ namespace Padik.Enemies
                     }
                     else
                     {
-                        movement.Step(Time.deltaTime, movement.SpawnPosition);
+                        if (autonomousCombat)
+                            movement.FollowPursuitPath(Time.deltaTime, now, movement.SpawnPosition);
+                        else
+                            movement.Step(Time.deltaTime, movement.SpawnPosition);
                     }
                     break;
             }
@@ -334,10 +337,11 @@ namespace Padik.Enemies
             {
                 hasWaitingOrbitPoint = false;
                 nextWaitingOrbit = now;
-                movement.FollowPursuitPath(Time.deltaTime, now, ground, stayOnNavMesh: true);
+                movement.FollowPursuitPath(Time.deltaTime, now, ground);
                 return;
             }
 
+            movement.InvalidatePath();
             if (hasWaitingOrbitPoint &&
                 (now >= waitingOrbitDeadline || movement.IsWithinHorizontalRange(waitingOrbitPoint, 0.2f)))
             {
@@ -558,6 +562,7 @@ namespace Padik.Enemies
             if (State == next)
                 return;
 
+            movement.InvalidatePath();
             State = next;
             hasWaitingOrbitPoint = false;
             nextWaitingOrbit = now;
